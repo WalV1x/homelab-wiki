@@ -335,7 +335,7 @@
         </figure>
         <figure>
           <a href="assets/images/web/nginx-proxy-manager.webp"><img src="assets/images/web/nginx-proxy-manager.webp" width="1012" height="834" loading="lazy" decoding="async" alt="Nginx Proxy Manager&nbsp;: 13 hôtes en ligne, domaines et destinations masqués"></a>
-          <figcaption>Nginx Proxy Manager, 22&nbsp;décembre 2026&nbsp;: les 13 hôtes web ont un certificat Let’s Encrypt et un accès limité au réseau local. Certains pointent vers Proxmox ou l’Orange Pi, et non vers un conteneur. Domaines et destinations masqués.</figcaption>
+          <figcaption>Nginx Proxy Manager, 22&nbsp;décembre 2026&nbsp;: les 13 hôtes web ont un certificat Let’s Encrypt et un accès limité au réseau local et au VPN. Certains pointent vers Proxmox ou l’Orange Pi, et non vers un conteneur. Domaines et destinations masqués.</figcaption>
         </figure>
       </div>
     </section>
@@ -484,7 +484,7 @@
           <div><dt>Conteneurs</dt><dd>Tous non privilégiés, avec un pare-feu Proxmox chacun. Un filtre empêche un conteneur d’usurper l’adresse IP d’un autre&nbsp;: testé en décembre 2026.</dd></div>
           <div><dt>SSH</dt><dd>Par clé uniquement, sur le serveur Proxmox, dans les conteneurs et sur le nœud réseau.</dd></div>
           <div><dt>Cloudflare</dt><dd>Double authentification sur le compte, qui gère mon domaine et le tunnel des sites web.</dd></div>
-          <div><dt>Domaine</dt><dd>Dans le DNS public, mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN, même depuis le réseau local. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
+          <div><dt>Domaine</dt><dd>Dans le DNS public, mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN. Depuis le réseau local, les services restent accessibles directement, sans passer par ces noms. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
           <div><dt>Fail2ban</dt><dd>Sur le serveur Proxmox et le nœud réseau, pour SSH. Protection complémentaire&nbsp;: ce port n’est pas exposé à Internet.</dd></div>
           <div><dt>Nœud réseau</dt><dd>Pare-feu UFW&nbsp;: joignable seulement depuis le réseau local et le VPN. Mises à jour de sécurité automatiques.</dd></div>
         </dl>
