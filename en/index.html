@@ -80,7 +80,7 @@
       <p class="author"><strong>Liandro Gameiro da Silva</strong>BSc in Business IT<br>HEG-Genève, 2024–2028<br><a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">LinkedIn&nbsp;↗<span class="visually-hidden"> (new tab)</span></a><br><a href="https://github.com/WalV1x/" target="_blank" rel="noopener">GitHub&nbsp;↗<span class="visually-hidden"> (new tab)</span></a></p>
       <div class="body">
         <h1>Proxmox homelab: virtualization, networking and security</h1>
-        <p>Since January 2026, I have been building this infrastructure with substantial help from AI, to learn system and network administration by doing. This page describes what runs, the choices made and what still needs work.</p>
+        <p>Since January 2026, I have been building this infrastructure and this site with help from AI, to learn system and network administration by doing. This page describes what runs, the choices made and what still needs work.</p>
         <dl id="overview">
           <div><dt>Hypervisor</dt><dd>Proxmox VE · Ryzen 7 5700U · 32&nbsp;GB RAM · 1&nbsp;TB NVMe</dd></div>
           <div><dt>Containers</dt><dd>11 LXC containers, one per tool</dd></div>
@@ -100,13 +100,13 @@
         <div class="diagram">
         <svg class="wide" viewBox="0 0 1030 590" role="img" aria-labelledby="archw-t archw-d">
           <title id="archw-t">Diagram of access flows into the homelab</title>
-          <desc id="archw-d">Public access: the internet goes through a Cloudflare tunnel to WordPress and FigCraft, and through playit.gg to the Minecraft and Satisfactory servers, on the Proxmox node. Private access: remote devices go through the Tailscale VPN to Nginx Proxy Manager and the private interfaces, and to the DNS of the Orange Pi node. The local network queries AdGuard Home, on the Orange Pi, which forwards to Cloudflare and Quad9.</desc>
+          <desc id="archw-d">Access from the internet: traffic goes through a Cloudflare tunnel to WordPress, restricted by Cloudflare Access, and FigCraft, and through playit.gg to the Minecraft and Satisfactory servers, on the Proxmox node. Private access: remote devices go through the Tailscale VPN to Nginx Proxy Manager and the private interfaces, and to the DNS of the Orange Pi node. The local network queries AdGuard Home, on the Orange Pi, which forwards to Cloudflare and Quad9.</desc>
           <g text-anchor="middle">
             <rect class="node" x="530" y="10" width="490" height="350"/><text class="t" x="546" y="37" text-anchor="start">Proxmox node</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
             <rect class="node" x="530" y="390" width="240" height="190"/><text class="t" x="546" y="417" text-anchor="start">Network node</text><text x="546" y="436" text-anchor="start">Orange Pi Zero 3</text>
-            <rect x="10" y="75" width="190" height="166"/><text class="t" x="105" y="154">Internet</text><text x="105" y="174">Public access</text>
+            <rect x="10" y="75" width="190" height="166"/><text class="t" x="105" y="154">Internet</text><text x="105" y="174">visitors</text>
             <rect x="260" y="75" width="190" height="68"/><text class="t" x="355" y="105">Cloudflare Tunnel</text><text x="355" y="125">websites</text>
-            <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, FigCraft</text><text x="775" y="125">2 LXC containers</text>
+            <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, FigCraft</text><text x="775" y="125">WordPress: Cloudflare Access</text>
             <rect x="260" y="173" width="190" height="68"/><text class="t" x="355" y="203">playit.gg</text><text x="355" y="223">game tunnel</text>
             <rect x="550" y="173" width="450" height="68"/><text class="t" x="775" y="203">Game servers</text><text x="775" y="223">Minecraft, Satisfactory</text>
             <rect x="10" y="271" width="190" height="68"/><text class="t" x="105" y="301">Remote devices</text><text x="105" y="321">away from home</text>
@@ -131,9 +131,9 @@
         </svg>
         <svg class="tall" viewBox="-10 0 360 880" role="img" aria-labelledby="archt-t archt-d">
           <title id="archt-t">Diagram of access flows into the homelab</title>
-          <desc id="archt-d">Public access: the internet goes through a Cloudflare tunnel to WordPress and FigCraft, and through playit.gg to the Minecraft and Satisfactory servers, on the Proxmox node. Private access: remote devices go through the Tailscale VPN to Nginx Proxy Manager and the private interfaces, and to the DNS of the Orange Pi node. The local network queries AdGuard Home, on the Orange Pi, which forwards to Cloudflare and Quad9.</desc>
+          <desc id="archt-d">Access from the internet: traffic goes through a Cloudflare tunnel to WordPress, restricted by Cloudflare Access, and FigCraft, and through playit.gg to the Minecraft and Satisfactory servers, on the Proxmox node. Private access: remote devices go through the Tailscale VPN to Nginx Proxy Manager and the private interfaces, and to the DNS of the Orange Pi node. The local network queries AdGuard Home, on the Orange Pi, which forwards to Cloudflare and Quad9.</desc>
           <g text-anchor="middle">
-            <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">Public access</text>
+            <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">visitors</text>
             <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Cloudflare Tunnel</text><text x="82" y="142">websites</text>
             <rect x="170" y="96" width="156" height="60"/><text class="t" x="248" y="122">playit.gg</text><text x="248" y="142">game tunnel</text>
             <rect class="node" x="4" y="188" width="322" height="232"/><text class="t" x="20" y="215" text-anchor="start">Proxmox node</text><text x="20" y="234" text-anchor="start">Ryzen 7 5700U</text>
@@ -161,7 +161,7 @@
           </g>
         </svg>
         </div>
-        <figcaption>Solid line: public or local path. Dashed green: VPN. From the local network, private interfaces also go through Nginx Proxy Manager.</figcaption>
+        <figcaption>WordPress is restricted by Cloudflare Access. Solid line: internet or local network. Dashed green: VPN.</figcaption>
       </figure>
       <div class="full">
         <table role="table" class="choices stack">
@@ -220,7 +220,7 @@
             <tr role="row">
               <th role="rowheader" scope="row">CPU</th>
               <td role="cell" data-label="Proxmox node"><span>AMD Ryzen 7 5700U, 8 cores, 16 threads</span></td>
-              <td role="cell" data-label="Network node"><span>Allwinner H618</span></td>
+              <td role="cell" data-label="Network node"><span>Allwinner H618, 4 Cortex-A53 cores</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Memory</th>
@@ -260,7 +260,7 @@
     <section id="services">
       <h2>Services</h2>
       <div class="body">
-        <p>Each tool has its own LXC container on the Proxmox node.</p>
+        <p>Each tool has its own LXC container on the Proxmox node. The WordPress sites share one, on Docker.</p>
       </div>
       <div class="full">
         <table role="table" class="services stack">
@@ -286,7 +286,7 @@
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">FigCraft</th>
-              <td role="cell" data-label="Role"><span>Subscription-free alternative to Figma, for my friends and me. Existing open source project, whose server I set up with help from AI and the <a href="https://craft.wiki/apps/figcraft/live-sessions/" target="_blank" rel="noopener">documentation&nbsp;↗<span class="visually-hidden"> (new tab)</span></a></span></td>
+              <td role="cell" data-label="Role"><span>Subscription-free alternative to Figma, for my friends and me. Existing open source project, whose server I set up using the <a href="https://craft.wiki/apps/figcraft/live-sessions/" target="_blank" rel="noopener">documentation&nbsp;↗<span class="visually-hidden"> (new tab)</span></a></span></td>
               <td role="cell" data-label="Access"><span>Public, publishing requires a key</span></td>
             </tr>
             <tr role="row">
@@ -335,7 +335,7 @@
         </figure>
         <figure>
           <a href="../assets/images/web/nginx-proxy-manager.webp"><img src="../assets/images/web/nginx-proxy-manager.webp" width="1012" height="834" loading="lazy" decoding="async" alt="Nginx Proxy Manager: 13 online hosts, domains and destinations masked"></a>
-          <figcaption>Nginx Proxy Manager, December&nbsp;22, 2026: all 13 web hosts have a Let’s Encrypt certificate and access restricted to the local network. Domains and destinations masked.</figcaption>
+          <figcaption>Nginx Proxy Manager, December&nbsp;22, 2026: all 13 web hosts have a Let’s Encrypt certificate and access restricted to the local network. Some point to Proxmox or the Orange Pi rather than a container. Domains and destinations masked.</figcaption>
         </figure>
       </div>
     </section>
@@ -418,18 +418,18 @@
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Checks blocked</th>
-              <td role="cell" class="mono measure" data-label="Value"><span>444/482</span></td>
-              <td role="cell" data-label="Source"><span>Adblock Test, earlier reading</span></td>
+              <td role="cell" class="mono measure" data-label="Value"><span>444/482 (92%)</span></td>
+              <td role="cell" data-label="Source"><span>Adblock Test, November&nbsp;21, 2026</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Protection score</th>
               <td role="cell" class="mono measure" data-label="Value"><span>89%</span></td>
-              <td role="cell" data-label="Source"><span>Adblock Test, earlier reading</span></td>
+              <td role="cell" data-label="Source"><span>Computed by Adblock Test, separate from the ratio above</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">AdGuard Home memory</th>
               <td role="cell" class="mono measure" data-label="Value"><span>about 150&nbsp;MB</span></td>
-              <td role="cell" data-label="Source"><span>All rules loaded, earlier reading</span></td>
+              <td role="cell" data-label="Source"><span>All rules loaded, November 2026</span></td>
             </tr>
           </tbody>
         </table>
@@ -442,18 +442,18 @@
             <tr><th scope="col">Category</th><th scope="col"><span class="visually-hidden">Share</span></th><th scope="col" class="num">Blocked</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Analytics</th><td class="bar"><span style="--v: 100%"></span></td><td class="num mono">67/67</td></tr>
-            <tr><th scope="row">Error trackers</th><td class="bar"><span style="--v: 100%"></span></td><td class="num mono">15/15</td></tr>
-            <tr><th scope="row">Risky hosts</th><td class="bar"><span style="--v: 100%"></span></td><td class="num mono">14/14</td></tr>
-            <tr><th scope="row">OEM vendor telemetry</th><td class="bar"><span style="--v: 99%"></span></td><td class="num mono">68/69</td></tr>
-            <tr><th scope="row">Ads</th><td class="bar"><span style="--v: 98%"></span></td><td class="num mono">157/160</td></tr>
-            <tr><th scope="row">Social trackers</th><td class="bar"><span style="--v: 96%"></span></td><td class="num mono">47/49</td></tr>
-            <tr><th scope="row">Tracking and fingerprinting</th><td class="bar"><span style="--v: 94%"></span></td><td class="num mono">30/32</td></tr>
-            <tr><th scope="row">A/B testing</th><td class="bar"><span style="--v: 86%"></span></td><td class="num mono">6/7</td></tr>
-            <tr><th scope="row">Video ads</th><td class="bar"><span style="--v: 82%"></span></td><td class="num mono">14/17</td></tr>
-            <tr><th scope="row">Affiliate networks</th><td class="bar"><span style="--v: 65%"></span></td><td class="num mono">15/23</td></tr>
-            <tr><th scope="row">Email tracking and live chat</th><td class="bar"><span style="--v: 64%"></span></td><td class="num mono">9/14</td></tr>
-            <tr><th scope="row">Consent management</th><td class="bar"><span style="--v: 13%"></span></td><td class="num mono">2/15</td></tr>
+            <tr><th scope="row">Analytics</th><td class="bar"><span aria-hidden="true" style="--v: 100%"></span></td><td class="num mono">67/67</td></tr>
+            <tr><th scope="row">Error trackers</th><td class="bar"><span aria-hidden="true" style="--v: 100%"></span></td><td class="num mono">15/15</td></tr>
+            <tr><th scope="row">Risky hosts</th><td class="bar"><span aria-hidden="true" style="--v: 100%"></span></td><td class="num mono">14/14</td></tr>
+            <tr><th scope="row">OEM vendor telemetry</th><td class="bar"><span aria-hidden="true" style="--v: 99%"></span></td><td class="num mono">68/69</td></tr>
+            <tr><th scope="row">Ads</th><td class="bar"><span aria-hidden="true" style="--v: 98%"></span></td><td class="num mono">157/160</td></tr>
+            <tr><th scope="row">Social trackers</th><td class="bar"><span aria-hidden="true" style="--v: 96%"></span></td><td class="num mono">47/49</td></tr>
+            <tr><th scope="row">Tracking and fingerprinting</th><td class="bar"><span aria-hidden="true" style="--v: 94%"></span></td><td class="num mono">30/32</td></tr>
+            <tr><th scope="row">A/B testing</th><td class="bar"><span aria-hidden="true" style="--v: 86%"></span></td><td class="num mono">6/7</td></tr>
+            <tr><th scope="row">Video ads</th><td class="bar"><span aria-hidden="true" style="--v: 82%"></span></td><td class="num mono">14/17</td></tr>
+            <tr><th scope="row">Affiliate networks</th><td class="bar"><span aria-hidden="true" style="--v: 65%"></span></td><td class="num mono">15/23</td></tr>
+            <tr><th scope="row">Email tracking and live chat</th><td class="bar"><span aria-hidden="true" style="--v: 64%"></span></td><td class="num mono">9/14</td></tr>
+            <tr><th scope="row">Consent management</th><td class="bar"><span aria-hidden="true" style="--v: 13%"></span></td><td class="num mono">2/15</td></tr>
           </tbody>
         </table>
         <p>What gets through is mainly consent management, email tracking and affiliate networks.</p>
@@ -470,7 +470,7 @@
         </figure>
         <figure>
           <a href="../assets/images/web/adblock-categories.webp"><img src="../assets/images/web/adblock-categories.webp" width="1211" height="765" loading="lazy" decoding="async" alt="Adblock Test: details by module and category"></a>
-          <figcaption>Adblock Test, earlier reading, reproduced in the table above.</figcaption>
+          <figcaption>Adblock Test, November&nbsp;21, 2026, reproduced in the table above.</figcaption>
         </figure>
       </div>
     </section>
@@ -482,10 +482,10 @@
         <dl class="defs">
           <div><dt>Remote access</dt><dd>No port is open on my router. Administration goes through a WireGuard tunnel, managed with Tailscale.</dd></div>
           <div><dt>Containers</dt><dd>All unprivileged, each with a Proxmox firewall. A filter prevents one container from spoofing another’s IP address: tested in December 2026.</dd></div>
-          <div><dt>SSH</dt><dd>Key required in the containers and on the network node.</dd></div>
+          <div><dt>SSH</dt><dd>Key only, on the Proxmox server, in the containers and on the network node.</dd></div>
           <div><dt>Cloudflare</dt><dd>Two-factor authentication on the account, which manages my domain and the website tunnel.</dd></div>
-          <div><dt>Domain</dt><dd>My private subdomains point to a Tailscale address, unreachable without the VPN. The CAA record restricts certificates to Let’s Encrypt. SPF and DMARC ask for any email sent in the domain’s name to be rejected.</dd></div>
-          <div><dt>Fail2ban</dt><dd>On SSH, as additional protection against brute force.</dd></div>
+          <div><dt>Domain</dt><dd>In public DNS, my private subdomains point to a Tailscale address, unreachable without the VPN, even from the local network. The CAA record restricts certificates to Let’s Encrypt. SPF and DMARC ask for any email sent in the domain’s name to be rejected.</dd></div>
+          <div><dt>Fail2ban</dt><dd>On the Proxmox server and the network node, for SSH. Additional protection: that port is not exposed to the internet.</dd></div>
           <div><dt>Network node</dt><dd>UFW firewall: reachable only from the local network and the VPN. Automatic security updates.</dd></div>
         </dl>
       </div>
@@ -494,6 +494,7 @@
     <section id="supervision">
       <h2>Monitoring and backups</h2>
       <div class="body">
+        <p>I monitor both machines and back up the containers every night.</p>
         <dl>
           <div><dt>Beszel</dt><dd>Monitors both nodes, combined with the Proxmox API. I check CPU, memory, disks and temperatures.</dd></div>
           <div><dt>Backups</dt><dd>Proxmox Backup Server: incremental, deduplicated backups, verified weekly. I keep 7 days, 4 weeks and 3 months. Restoring one container was tested in December 2026.</dd></div>
@@ -513,7 +514,7 @@
     <section id="futur">
       <h2>Limits and next steps</h2>
       <div class="body">
-        <p>What I want to fix or learn next. Nothing in this table is in place yet.</p>
+        <p>Two weak points today: backups have no copy outside the server, and a single Orange Pi handles DNS and DHCP. The table lists my projects, not yet in place.</p>
       </div>
       <div class="full">
         <table role="table" class="choices stack">
@@ -545,13 +546,13 @@
     <section id="contact">
       <h2>Contact</h2>
       <div class="body">
-        <p>For a question about this infrastructure or my background, message me on <a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">LinkedIn&nbsp;↗<span class="visually-hidden"> (new tab)</span></a>.</p>
+        <p>I am looking for a student job related to my BSc in Business IT. To discuss it, or for a question about this infrastructure, message me on <a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">LinkedIn&nbsp;↗<span class="visually-hidden"> (new tab)</span></a>.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">Homelab administered by Liandro Gameiro da Silva, HEG-Genève. Site built with the help of AI.<br><a href="https://github.com/WalV1x/homelab-wiki" target="_blank" rel="noopener">Site source code&nbsp;↗<span class="visually-hidden"> (new tab)</span></a></div>
+    <div class="wrap">Homelab administered by Liandro Gameiro da Silva, HEG-Genève.<br><a href="https://github.com/WalV1x/homelab-wiki" target="_blank" rel="noopener">Site source code&nbsp;↗<span class="visually-hidden"> (new tab)</span></a></div>
   </footer>
 </body>
 </html>

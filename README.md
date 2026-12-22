@@ -1,6 +1,6 @@
 # Homelab – Liandro Gameiro da Silva
 
-Site qui documente mon homelab Proxmox : architecture, matériel, services, filtrage DNS, sécurité et limites. Il s'adresse aux recruteurs et aux équipes IT, système et réseau. L'infrastructure et le site ont été réalisés avec une aide importante de l'IA.
+Site qui documente mon homelab Proxmox : architecture, matériel, services, filtrage DNS, sécurité et limites. Il s'adresse aux recruteurs et aux équipes IT, système et réseau. L'infrastructure et le site ont été réalisés avec l'aide de l'IA.
 
 **En ligne : <https://wiki.walvix.xyz/>** · [English version](https://wiki.walvix.xyz/en/)
 
