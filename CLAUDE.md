@@ -5,6 +5,7 @@ Portfolio homelab bilingue pour recruteurs IT, publié par GitHub Pages depuis `
 ## Avant de modifier
 
 - Lire `DESIGN.md` : il fait foi pour les couleurs, polices, espacements, mouvements et interdits. Le mettre à jour si une règle change.
+- Pour un ajustement ponctuel, préserver l'existant : pas de refonte ni de changement non demandé.
 - Modifier `index.html` (FR) et `en/index.html` (EN) ensemble : même structure, mêmes ancres, même contenu.
 - Ne pas toucher à `CNAME`, `.claude/skills/` ni `skills-lock.json`.
 

@@ -7,7 +7,7 @@ Documentation d'ingénierie sobre : fond charbon, texte dense mais aéré, filet
 | Jeton | Valeur | Usage | Sur `--bg` | Sur `--surface` |
 |---|---|---|---|---|
 | `--bg` | `#0e0e0f` | Fond de page | | |
-| `--surface` | `#151517` | Surfaces rares : cadre de schéma, code | | |
+| `--surface` | `#151517` | Cadre des schémas | | |
 | `--border` | `#242428` | Filets horizontaux de 1 px, décoratifs | 1,25:1 | 1,18:1 |
 | `--line` | `#6e6e74` | Tracés, flèches et contours porteurs de sens | 3,81:1 | 3,60:1 |
 | `--text` | `#ecece8` | Texte principal | 16,29:1 | 15,40:1 |
@@ -16,12 +16,12 @@ Documentation d'ingénierie sobre : fond charbon, texte dense mais aéré, filet
 
 Seuils visés : 4,5:1 pour le texte (WCAG 1.4.3), 3:1 pour les tracés utiles (WCAG 1.4.11).
 
-L'accent vert sauge garde un sens strict. Il n'est jamais seul à porter l'information : un tracé pointillé ou un texte dit la même chose. Le survol et le focus utilisent `--text`, pas l'accent.
+L'accent vert sauge garde un sens strict. Il n'est jamais seul à porter l'information : un tracé pointillé ou un texte dit la même chose. Le survol et le focus utilisent `--text`, pas l'accent. Seule exception : le fond de la favicon.
 
 ## Typographie
 
 - **IBM Plex Sans** (400, 600) : titres et corps. Corps de 16 px, interligne 1,6, 68 caractères par ligne au plus pour la prose.
-- **IBM Plex Mono** (400) : mesures, ports, unités, étiquettes techniques, sous-titres des schémas. Chiffres tabulaires.
+- **IBM Plex Mono** (400) : mesures, unités, étiquettes techniques, sous-titres des schémas. Chiffres tabulaires.
 - Fichiers WOFF2 hébergés dans `assets/fonts/`, sous-ensemble latin, `font-display: swap`. Aucun CDN.
 - 13 px minimum dans l'interface, 12 px rendus dans les schémas.
 - Titres en casse de phrase dans les deux langues, sans point final.
@@ -62,7 +62,7 @@ L'accent vert sauge garde un sens strict. Il n'est jamais seul à porter l'infor
 - Schémas : lecture seulement à l'écran, bouton de pause. Favicon : le L se retrace toutes les 5 secondes environ, arrêt si l'onglet est masqué.
 - Survol : couleur, contour et soulignement, en 150 ms au plus. Sur un schéma, seul le trafic qui traverse la boîte survolée reste visible.
 - Repères : section en cours soulignée dans le menu, ligne d'1 px pour l'avancée dans la page, fondu entre FR et EN.
-- `prefers-reduced-motion` coupe tout. Sans JavaScript, la page est fixe et complète.
+- `prefers-reduced-motion` coupe toutes les animations et transitions. Sans JavaScript, la page est fixe et complète.
 
 ## Interdits
 
