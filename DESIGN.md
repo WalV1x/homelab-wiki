@@ -60,4 +60,4 @@ L'accent vert sauge garde un sens strict. Il n'est jamais seul à porter l'infor
 
 - Badge ou pastille au-dessus du titre, étiquette encadrée par technologie, accueil centré, double bouton d'action.
 - Dégradé, néon, verre dépoli, 3D, grille de points, faux terminal, emoji.
-- Animation d'apparition ou soulèvement au survol. Seules les couleurs et les soulignements changent, en 150 ms au plus, et `prefers-reduced-motion` est respecté. Seule exception : les voyants de la favicon alternent chaque seconde, sauf onglet masqué ou animations réduites.
+- Animation d'apparition ou soulèvement au survol. Seules les couleurs et les soulignements changent, en 150 ms au plus, et `prefers-reduced-motion` est respecté. Seule exception : le L de la favicon se retrace toutes les 4 à 5 secondes, sauf onglet masqué ou animations réduites.
