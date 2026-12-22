@@ -483,6 +483,7 @@
           <div><dt>Accès distant</dt><dd>Aucun port n’est ouvert sur ma box. L’administration passe par un tunnel WireGuard, géré avec Tailscale.</dd></div>
           <div><dt>Conteneurs</dt><dd>Tous non privilégiés, avec un pare-feu Proxmox chacun. Un filtre empêche un conteneur d’usurper l’adresse IP d’un autre&nbsp;: testé en décembre 2026.</dd></div>
           <div><dt>SSH</dt><dd>Clé obligatoire dans les conteneurs et sur le nœud réseau.</dd></div>
+          <div><dt>Cloudflare</dt><dd>Double authentification sur le compte, qui gère mon domaine et le tunnel des sites web.</dd></div>
           <div><dt>Domaine</dt><dd>Mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
           <div><dt>Fail2ban</dt><dd>Sur SSH, en protection complémentaire contre la force brute.</dd></div>
           <div><dt>Nœud réseau</dt><dd>Pare-feu UFW&nbsp;: joignable seulement depuis le réseau local et le VPN. Mises à jour de sécurité automatiques.</dd></div>
