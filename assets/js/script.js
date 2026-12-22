@@ -1,5 +1,7 @@
 // La page est complète sans JavaScript : ce fichier n'ajoute que du confort.
 
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
 // Sommaire mobile : se ferme après un choix, un clic à l'extérieur ou Échap.
 const menu = document.querySelector(".menu");
 
@@ -103,10 +105,29 @@ document.querySelectorAll(".diagram svg").forEach(svg => {
   });
 });
 
+// Mesures DNS : les chiffres défilent jusqu'à leur valeur, à largeur constante.
+function countUp(value) {
+  if (reducedMotion.matches) return;
+  const final = value.textContent;
+  const start = performance.now();
+  requestAnimationFrame(function step(now) {
+    const progress = Math.min(Math.max(now - start, 0) / 900, 1);
+    const eased = 1 - (1 - progress) ** 3;
+    value.textContent = progress === 1 ? final : final.replace(/\d+(?:[\s,]\d{3})*/g, number => {
+      const digits = number.replace(/\D/g, "");
+      const current = String(Math.floor(digits * eased)).padStart(digits.length, "0");
+      let index = 0;
+      return number.replace(/\d/g, () => current[index++]);
+    });
+    if (progress < 1) requestAnimationFrame(step);
+  });
+}
+
 // Filets et barres DNS : se tracent une fois, à leur arrivée à l'écran.
 const arrivalObserver = new IntersectionObserver(entries => {
   entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
     target.classList.add("arrived");
+    if (target.matches(".measures")) target.querySelectorAll(".measure > span").forEach(countUp);
     arrivalObserver.unobserve(target);
   });
 }, { rootMargin: "0px 0px -15%" });
@@ -114,14 +135,13 @@ const arrivalObserver = new IntersectionObserver(entries => {
 document.querySelectorAll("dl > div").forEach(row => {
   row.style.setProperty("--step", [...row.parentElement.children].indexOf(row));
 });
-document.querySelectorAll("section, dl, .bars").forEach(element => arrivalObserver.observe(element));
+document.querySelectorAll("section, dl, .bars, .measures").forEach(element => arrivalObserver.observe(element));
 
 // Favicon en boucle : le L s'efface, le carré glisse au départ et retrace le L.
 // La première image, identique à l'icône fixe, reste 3 s.
 // À l'arrêt si l'onglet est masqué ou si le visiteur réduit les animations.
 const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
 const staticIcon = icon.href;
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const frames = [
   "M6 4h6v18h14v6H6zM18 8h8v8h-8z",
   "M6 10h6v12h14v6H6zM18 8h8v8h-8z",
