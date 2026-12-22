@@ -389,10 +389,6 @@ tbody th {
   font-weight: 600;
 }
 
-tbody tr:hover > * {
-  border-bottom-color: var(--line);
-}
-
 .full th:first-child {
   width: calc(var(--margin-col) + var(--gap));
 }
@@ -756,50 +752,9 @@ figcaption {
     animation-play-state: running;
   }
 
-  tbody tr > * {
-    transition: border-color 0.15s;
-  }
-
-  /* Filets : un trait clair les parcourt à l'arrivée, puis s'efface */
-  section,
-  dl > div {
-    position: relative;
-  }
-
-  section.arrived::before,
-  dl.arrived > div::before {
-    content: "";
-    position: absolute;
-    inset: -1px 0 auto;
-    height: 1px;
-    background: var(--muted);
-    transform-origin: left;
-    animation: trace 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--step, 0) * 0.15s) both;
-  }
-
-  section.arrived:first-child::before {
-    content: none;
-  }
-
   .bars.arrived .bar span {
     transform-origin: left;
     animation: fill 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-}
-
-/* Avancée dans la page, si le navigateur lie une animation au défilement */
-@supports (animation-timeline: scroll()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .site-header::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 -1px;
-      height: 1px;
-      background: var(--muted);
-      transform-origin: left;
-      animation: fill linear both;
-      animation-timeline: scroll();
-    }
   }
 }
 
@@ -829,21 +784,6 @@ figcaption {
 @keyframes traffic {
   to {
     stroke-dashoffset: -150;
-  }
-}
-
-@keyframes trace {
-  from {
-    transform: scaleX(0);
-  }
-
-  60% {
-    opacity: 1;
-    transform: none;
-  }
-
-  to {
-    opacity: 0;
   }
 }
 
