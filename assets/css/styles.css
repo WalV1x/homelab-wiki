@@ -116,7 +116,6 @@ a {
 
 a:hover {
   text-decoration-color: currentColor;
-  text-underline-offset: 0.15em;
 }
 
 :focus-visible {
@@ -732,7 +731,7 @@ figcaption {
 /* Classes posées par script.js : sans JavaScript, tout reste fixe et complet. */
 @media screen and (prefers-reduced-motion: no-preference) {
   a {
-    transition: color 0.15s, border-color 0.15s, text-decoration-color 0.15s, text-underline-offset 0.15s;
+    transition: color 0.15s, border-color 0.15s, text-decoration-color 0.15s;
   }
 
   .motion-toggle {
