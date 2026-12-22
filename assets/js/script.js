@@ -103,13 +103,18 @@ document.querySelectorAll(".diagram svg").forEach(svg => {
   });
 });
 
-// Barres DNS : se remplissent une fois, à leur arrivée à l'écran.
-const barsObserver = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  entry.target.classList.add("filling");
-  barsObserver.disconnect();
-}, { threshold: 0.15 });
-barsObserver.observe(document.querySelector(".bars"));
+// Filets et barres DNS : se tracent une fois, à leur arrivée à l'écran.
+const arrivalObserver = new IntersectionObserver(entries => {
+  entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+    target.classList.add("arrived");
+    arrivalObserver.unobserve(target);
+  });
+}, { rootMargin: "0px 0px -15%" });
+
+document.querySelectorAll("dl > div").forEach(row => {
+  row.style.setProperty("--step", [...row.parentElement.children].indexOf(row));
+});
+document.querySelectorAll("section, dl, .bars").forEach(element => arrivalObserver.observe(element));
 
 // Favicon en boucle : le L s'efface, le carré glisse au départ et retrace le L.
 // La première image, identique à l'icône fixe, reste 3 s.

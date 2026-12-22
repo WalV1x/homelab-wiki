@@ -50,6 +50,7 @@
           <li><a href="#dns">DNS</a></li>
           <li><a href="#securite">Security</a></li>
           <li><a href="#supervision">Monitoring</a></li>
+          <li><a href="#incident">Incident</a></li>
           <li><a href="#futur">Limits</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -62,6 +63,7 @@
             <li><a href="#dns">DNS</a></li>
             <li><a href="#securite">Security</a></li>
             <li><a href="#supervision">Monitoring</a></li>
+            <li><a href="#incident">Incident</a></li>
             <li><a href="#futur">Limits</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -522,6 +524,20 @@
           <a href="../assets/images/web/beszel-proxmox.webp"><img src="../assets/images/web/beszel-proxmox.webp" width="1226" height="254" loading="lazy" decoding="async" alt="CPU chart, below 1.8%, and memory chart of the Proxmox node over one hour"></a>
           <figcaption>Beszel, Proxmox node over one hour: CPU and memory. Interface in French.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="incident">
+      <h2>A resolved incident</h2>
+      <div class="body">
+        <p>Lost access to a machine without a screen, restored with help from AI.</p>
+        <dl class="defs">
+          <div><dt>Problem</dt><dd>The Orange Pi, which handles the household DNS and DHCP, rejected my PC’s SSH key. Its list still held an old key.</dd></div>
+          <div><dt>Constraint</dt><dd>Password login is disabled, and I had no micro-HDMI cable to connect a screen.</dd></div>
+          <div><dt>Preparation</dt><dd>Settings backed up, PC switched to another DNS, then a full copy of the microSD card made from the Proxmox server.</dd></div>
+          <div><dt>Repair</dt><dd>New key added directly to the card, followed by a file system check.</dd></div>
+          <div><dt>Result</dt><dd>Access restored without re-enabling passwords. Services checked after the restart.</dd></div>
+        </dl>
       </div>
     </section>
 
