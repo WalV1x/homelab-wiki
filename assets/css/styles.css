@@ -97,7 +97,6 @@ h2 {
 
 h3 {
   font-size: 1rem;
-  line-height: 1.6;
 }
 
 p,
@@ -140,10 +139,6 @@ code,
   font-family: var(--mono);
   font-size: 0.9375em;
   font-variant-numeric: tabular-nums;
-}
-
-.muted {
-  color: var(--muted);
 }
 
 .private,
@@ -244,7 +239,6 @@ code,
 }
 
 .lang i {
-  color: var(--muted);
   font-style: normal;
 }
 
@@ -404,10 +398,6 @@ tbody th {
   width: 224px;
 }
 
-.note {
-  margin-top: 12px;
-}
-
 .bars th,
 .bars td {
   padding-block: 5px;
@@ -529,17 +519,15 @@ figcaption {
 
 /* Trafic : un carré tous les 150 px, qui avance d'un intervalle par boucle.
    Tracé sous les boîtes, il disparaît à l'entrée et ressort de l'autre côté. */
-.diagram .packet {
+.diagram path.packet {
   display: none;
-  stroke: var(--text);
   stroke-width: 6;
   stroke-linecap: square;
   stroke-dasharray: 0.01 149.99;
 }
 
-.diagram .packet.private {
-  stroke: var(--accent);
-  stroke-dasharray: 0.01 149.99;
+.diagram .packet:not(.private) {
+  stroke: var(--text);
 }
 
 .diagram text,
@@ -553,6 +541,7 @@ figcaption {
 }
 
 .motion-toggle {
+  display: none;
   margin-top: 8px;
   padding: 4px 0;
   color: var(--muted);
@@ -722,36 +711,32 @@ figcaption {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Classes posées par script.js : sans JavaScript, tout reste fixe et complet. */
+@media screen and (prefers-reduced-motion: no-preference) {
   a {
     transition: color 0.15s, border-color 0.15s, text-decoration-color 0.15s;
   }
-}
 
-/* Classes posées par script.js : sans JavaScript, tout reste fixe et complet. */
-@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-toggle {
+    display: inline-block;
+  }
+
   .diagram rect {
     transition: stroke 0.15s;
   }
 
-  .diagram.animated .packet {
+  .diagram.animated path.packet {
     display: inline;
     animation: traffic 2s linear var(--delay) infinite paused;
   }
 
-  .diagram.animated.playing .packet {
+  .diagram.animated.playing path.packet {
     animation-play-state: running;
   }
 
   .bars.filling .bar span {
     transform-origin: left;
     animation: fill 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .motion-toggle {
-    display: none;
   }
 }
 
