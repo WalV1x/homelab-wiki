@@ -483,6 +483,7 @@
           <div><dt>Remote access</dt><dd>No port is open on my router. Administration goes through a WireGuard tunnel, managed with Tailscale.</dd></div>
           <div><dt>Containers</dt><dd>All unprivileged, each with a Proxmox firewall. A filter prevents one container from spoofing another’s IP address: tested in December 2026.</dd></div>
           <div><dt>SSH</dt><dd>Key required in the containers and on the network node.</dd></div>
+          <div><dt>Cloudflare</dt><dd>Two-factor authentication on the account, which manages my domain and the website tunnel.</dd></div>
           <div><dt>Domain</dt><dd>My private subdomains point to a Tailscale address, unreachable without the VPN. The CAA record restricts certificates to Let’s Encrypt. SPF and DMARC ask for any email sent in the domain’s name to be rejected.</dd></div>
           <div><dt>Fail2ban</dt><dd>On SSH, as additional protection against brute force.</dd></div>
           <div><dt>Network node</dt><dd>UFW firewall: reachable only from the local network and the VPN. Automatic security updates.</dd></div>
