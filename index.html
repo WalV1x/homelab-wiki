@@ -94,66 +94,74 @@
     <section id="architecture">
       <h2>Architecture</h2>
       <div class="body">
-        <p>Je sépare deux chemins. L’accès public traverse un reverse proxy. L’administration à distance passe par un VPN, et les interfaces web n’acceptent que les accès locaux. Le DNS du foyer tourne sur une autre machine.</p>
+        <p>Je sépare deux chemins. Les sites et les jeux publics passent par des tunnels. L’administration à distance passe par un VPN, puis par un reverse proxy fermé au public. Le DNS du foyer tourne sur une autre machine.</p>
       </div>
       <figure class="full">
         <div class="diagram">
-        <svg class="wide" viewBox="0 0 1030 520" role="img" aria-labelledby="archw-t archw-d">
+        <svg class="wide" viewBox="0 0 1030 590" role="img" aria-labelledby="archw-t archw-d">
           <title id="archw-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archw-d">Accès public&nbsp;: Internet, Cloudflare DNS, Nginx Proxy Manager, puis conteneurs LXC sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale pour administrer Proxmox et joindre le port DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archw-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le port DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
-            <rect class="node" x="530" y="10" width="490" height="280"/><text class="t" x="546" y="37" text-anchor="start">Nœud Proxmox</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
-            <rect class="node" x="530" y="320" width="240" height="190"/><text class="t" x="546" y="347" text-anchor="start">Nœud réseau</text><text x="546" y="366" text-anchor="start">Orange Pi Zero 3</text>
-            <rect x="10" y="75" width="190" height="68"/><text class="t" x="105" y="105">Internet</text><text x="105" y="125">Accès public</text>
-            <rect x="260" y="75" width="190" height="68"/><text class="t" x="355" y="105">Cloudflare DNS</text><text x="355" y="125">Résolution proxy</text>
-            <rect x="550" y="75" width="200" height="68"/><text class="t" x="650" y="105">Nginx Proxy Manager</text><text x="650" y="125">reverse proxy</text>
-            <rect x="810" y="75" width="190" height="68"/><text class="t" x="905" y="105">Conteneurs LXC</text><text x="905" y="125">11 actifs</text>
-            <rect x="10" y="195" width="190" height="68"/><text class="t" x="105" y="225">Appareils nomades</text><text x="105" y="245">hors du foyer</text>
-            <rect x="260" y="195" width="190" height="68"/><text class="t" x="355" y="225">Tailscale</text><text x="355" y="245">VPN WireGuard</text>
-            <rect x="550" y="195" width="200" height="68"/><text class="t" x="650" y="225">Administration</text><text x="650" y="245">SSH, Proxmox VE</text>
-            <rect x="10" y="410" width="190" height="68"/><text class="t" x="105" y="440">Réseau local</text><text x="105" y="460">PC, mobiles, TV</text>
-            <rect x="550" y="392" width="200" height="86"/><text class="t" x="650" y="431">AdGuard Home</text><text x="650" y="451">filtrage + DHCP</text>
-            <rect x="810" y="392" width="190" height="86"/><text class="t" x="905" y="431">Résolveurs publics</text><text x="905" y="451">Cloudflare, Quad9</text>
+            <rect class="node" x="530" y="10" width="490" height="350"/><text class="t" x="546" y="37" text-anchor="start">Nœud Proxmox</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
+            <rect class="node" x="530" y="390" width="240" height="190"/><text class="t" x="546" y="417" text-anchor="start">Nœud réseau</text><text x="546" y="436" text-anchor="start">Orange Pi Zero 3</text>
+            <rect x="10" y="75" width="190" height="166"/><text class="t" x="105" y="154">Internet</text><text x="105" y="174">Accès public</text>
+            <rect x="260" y="75" width="190" height="68"/><text class="t" x="355" y="105">Tunnel Cloudflare</text><text x="355" y="125">sites web</text>
+            <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, Figcraft</text><text x="775" y="125">2 conteneurs LXC</text>
+            <rect x="260" y="173" width="190" height="68"/><text class="t" x="355" y="203">playit.gg</text><text x="355" y="223">tunnel de jeu</text>
+            <rect x="550" y="173" width="450" height="68"/><text class="t" x="775" y="203">Serveurs de jeux</text><text x="775" y="223">Minecraft, Satisfactory</text>
+            <rect x="10" y="271" width="190" height="68"/><text class="t" x="105" y="301">Appareils nomades</text><text x="105" y="321">hors du foyer</text>
+            <rect x="260" y="271" width="190" height="68"/><text class="t" x="355" y="301">Tailscale</text><text x="355" y="321">VPN WireGuard</text>
+            <rect x="550" y="271" width="200" height="68"/><text class="t" x="650" y="301">Nginx Proxy Manager</text><text x="650" y="321">reverse proxy</text>
+            <rect x="810" y="271" width="190" height="68"/><text class="t" x="905" y="301">Interfaces</text><text x="905" y="321">privées</text>
+            <rect x="10" y="480" width="190" height="68"/><text class="t" x="105" y="510">Réseau local</text><text x="105" y="530">PC, mobiles, TV</text>
+            <rect x="550" y="462" width="200" height="86"/><text class="t" x="650" y="501">AdGuard Home</text><text x="650" y="521">filtrage + DHCP</text>
+            <rect x="810" y="462" width="190" height="86"/><text class="t" x="905" y="501">Résolveurs publics</text><text x="905" y="521">Cloudflare, Quad9</text>
             <path d="M200 109 L253 109"/><polygon points="253,104.5 253,113.5 260,109"/>
             <path d="M450 109 L543 109"/><polygon points="543,104.5 543,113.5 550,109"/>
-            <path d="M750 109 L803 109"/><polygon points="803,104.5 803,113.5 810,109"/>
-            <path class="private" d="M200 229 L253 229"/><polygon class="private" points="253,224.5 253,233.5 260,229"/>
-            <path class="private" d="M450 229 L543 229"/><polygon class="private" points="543,224.5 543,233.5 550,229"/>
-            <path class="private" d="M355 263 L355 415 L543 415"/><polygon class="private" points="543,410.5 543,419.5 550,415"/>
-            <text class="vpn" x="370" y="403" text-anchor="start">port DNS seul</text>
-            <path d="M200 455 L543 455"/><polygon points="543,450.5 543,459.5 550,455"/>
-            <path d="M750 435 L803 435"/><polygon points="803,430.5 803,439.5 810,435"/>
+            <path d="M200 207 L253 207"/><polygon points="253,202.5 253,211.5 260,207"/>
+            <path d="M450 207 L543 207"/><polygon points="543,202.5 543,211.5 550,207"/>
+            <path class="private" d="M200 305 L253 305"/><polygon class="private" points="253,300.5 253,309.5 260,305"/>
+            <path class="private" d="M450 305 L543 305"/><polygon class="private" points="543,300.5 543,309.5 550,305"/>
+            <path d="M750 305 L803 305"/><polygon points="803,300.5 803,309.5 810,305"/>
+            <path class="private" d="M355 339 L355 485 L543 485"/><polygon class="private" points="543,480.5 543,489.5 550,485"/>
+            <text class="vpn" x="370" y="473" text-anchor="start">port DNS seul</text>
+            <path d="M200 525 L543 525"/><polygon points="543,520.5 543,529.5 550,525"/>
+            <path d="M750 505 L803 505"/><polygon points="803,500.5 803,509.5 810,505"/>
           </g>
         </svg>
-        <svg class="tall" viewBox="-10 0 360 812" role="img" aria-labelledby="archt-t archt-d">
+        <svg class="tall" viewBox="-10 0 360 880" role="img" aria-labelledby="archt-t archt-d">
           <title id="archt-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archt-d">Accès public&nbsp;: Internet, Cloudflare DNS, Nginx Proxy Manager, puis conteneurs LXC sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale pour administrer Proxmox et joindre le port DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archt-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le port DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
-            <rect x="4" y="4" width="156" height="60"/><text class="t" x="82" y="30">Internet</text><text x="82" y="50">Accès public</text>
-            <rect x="178" y="4" width="156" height="60"/><text class="t" x="256" y="30">Appareils nomades</text><text x="256" y="50">hors du foyer</text>
-            <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Cloudflare DNS</text><text x="82" y="142">Résolution proxy</text>
-            <rect x="178" y="96" width="156" height="60"/><text class="t" x="256" y="122">Tailscale</text><text x="256" y="142">VPN WireGuard</text>
-            <rect class="node" x="4" y="192" width="322" height="258"/><text class="t" x="20" y="219" text-anchor="start">Nœud Proxmox</text><text x="20" y="238" text-anchor="start">Ryzen 7 5700U</text>
-            <rect x="14" y="256" width="162" height="60"/><text class="t" x="95" y="282">Nginx Proxy Manager</text><text x="95" y="302">reverse proxy</text>
-            <rect x="190" y="256" width="126" height="60"/><text class="t" x="253" y="282">Administration</text><text x="253" y="302">SSH, PVE</text>
-            <rect x="14" y="376" width="162" height="60"/><text class="t" x="95" y="402">Conteneurs LXC</text><text x="95" y="422">11 actifs</text>
-            <rect class="node" x="4" y="482" width="322" height="138"/><text class="t" x="20" y="509" text-anchor="start">Nœud réseau</text><text x="20" y="528" text-anchor="start">Orange Pi Zero 3</text>
-            <rect x="14" y="652" width="302" height="60"/><text class="t" x="165" y="678">Résolveurs publics</text><text x="165" y="698">Cloudflare, Quad9</text>
-            <rect x="14" y="546" width="302" height="60"/><text class="t" x="165" y="572">AdGuard Home</text><text x="165" y="592">filtrage + DHCP</text>
-            <rect x="14" y="742" width="302" height="60"/><text class="t" x="165" y="768">Réseau local</text><text x="165" y="788">PC, mobiles, TV</text>
-            <path d="M148 64 L148 89"/><polygon points="143.5,89 152.5,89 148,96"/>
-            <path class="private" d="M256 64 L256 89"/><polygon class="private" points="251.5,89 260.5,89 256,96"/>
-            <path d="M148 156 L148 249"/><polygon points="143.5,249 152.5,249 148,256"/>
-            <path class="private" d="M253 156 L253 249"/><polygon class="private" points="248.5,249 257.5,249 253,256"/>
-            <path d="M95 316 L95 369"/><polygon points="90.5,369 99.5,369 95,376"/>
-            <path class="private" d="M334 126 L342 126 L342 576 L323 576"/><polygon class="private" points="323,571.5 323,580.5 316,576"/>
-            <text class="vpn" x="322" y="536" text-anchor="end">port DNS seul</text>
-            <path d="M165 606 L165 645"/><polygon points="160.5,645 169.5,645 165,652"/>
-            <path d="M14 772 L-4 772 L-4 576 L7 576"/><polygon points="7,571.5 7,580.5 14,576"/>
+            <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">Accès public</text>
+            <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Tunnel Cloudflare</text><text x="82" y="142">sites web</text>
+            <rect x="170" y="96" width="156" height="60"/><text class="t" x="248" y="122">playit.gg</text><text x="248" y="142">tunnel de jeu</text>
+            <rect class="node" x="4" y="188" width="322" height="232"/><text class="t" x="20" y="215" text-anchor="start">Nœud Proxmox</text><text x="20" y="234" text-anchor="start">Ryzen 7 5700U</text>
+            <rect x="14" y="252" width="152" height="60"/><text class="t" x="90" y="278">WordPress</text><text x="90" y="298">et Figcraft</text>
+            <rect x="176" y="252" width="140" height="60"/><text class="t" x="246" y="278">Minecraft</text><text x="246" y="298">et Satisfactory</text>
+            <rect x="14" y="344" width="116" height="60"/><text class="t" x="72" y="370">Interfaces</text><text x="72" y="390">privées</text>
+            <rect x="154" y="344" width="162" height="60"/><text class="t" x="235" y="370">Nginx Proxy Manager</text><text x="235" y="390">reverse proxy</text>
+            <rect x="4" y="460" width="150" height="60"/><text class="t" x="79" y="486">Appareils nomades</text><text x="79" y="506">hors du foyer</text>
+            <rect x="176" y="460" width="150" height="60"/><text class="t" x="251" y="486">Tailscale</text><text x="251" y="506">VPN WireGuard</text>
+            <rect class="node" x="4" y="552" width="322" height="138"/><text class="t" x="20" y="579" text-anchor="start">Nœud réseau</text><text x="20" y="598" text-anchor="start">Orange Pi Zero 3</text>
+            <rect x="14" y="616" width="302" height="60"/><text class="t" x="165" y="642">AdGuard Home</text><text x="165" y="662">filtrage + DHCP</text>
+            <rect x="14" y="722" width="302" height="60"/><text class="t" x="165" y="748">Résolveurs publics</text><text x="165" y="768">Cloudflare, Quad9</text>
+            <rect x="14" y="812" width="302" height="60"/><text class="t" x="165" y="838">Réseau local</text><text x="165" y="858">PC, mobiles, TV</text>
+            <path d="M82 64 L82 89"/><polygon points="77.5,89 86.5,89 82,96"/>
+            <path d="M248 64 L248 89"/><polygon points="243.5,89 252.5,89 248,96"/>
+            <path d="M152 156 L152 245"/><polygon points="147.5,245 156.5,245 152,252"/>
+            <path d="M248 156 L248 245"/><polygon points="243.5,245 252.5,245 248,252"/>
+            <path class="private" d="M154 490 L169 490"/><polygon class="private" points="169,485.5 169,494.5 176,490"/>
+            <path class="private" d="M250 460 L250 411"/><polygon class="private" points="245.5,411 254.5,411 250,404"/>
+            <path d="M154 374 L137 374"/><polygon points="137,369.5 137,378.5 130,374"/>
+            <path class="private" d="M250 520 L250 609"/><polygon class="private" points="245.5,609 254.5,609 250,616"/>
+            <text class="vpn" x="242" y="540" text-anchor="end">port DNS seul</text>
+            <path d="M165 676 L165 715"/><polygon points="160.5,715 169.5,715 165,722"/>
+            <path d="M14 842 L-4 842 L-4 646 L7 646"/><polygon points="7,641.5 7,650.5 14,646"/>
           </g>
         </svg>
         </div>
-        <figcaption>Trait plein&nbsp;: chemin public ou local. Pointillé vert&nbsp;: tunnel chiffré. Règle d’accès&nbsp;: jeux publics, administration par VPN.</figcaption>
+        <figcaption>Trait plein&nbsp;: chemin public ou local. Pointillé vert&nbsp;: VPN. Depuis le réseau local, les interfaces privées passent aussi par Nginx Proxy Manager.</figcaption>
       </figure>
       <div class="full">
         <table role="table" class="choices stack">
@@ -164,8 +172,8 @@
           <tbody role="rowgroup">
             <tr role="row">
               <th role="rowheader" scope="row">Exposer un service sans exposer l’administration</th>
-              <td role="cell" data-label="Choix"><span>Cloudflare DNS et Nginx Proxy Manager pour l’accès public, Tailscale pour l’administration.</span></td>
-              <td role="cell" data-label="Limite"><span>Hors de chez moi, je ne peux rien administrer sans le VPN.</span></td>
+              <td role="cell" data-label="Choix"><span>Tunnel Cloudflare pour les sites web, playit.gg pour les jeux, Tailscale pour l’administration.</span></td>
+              <td role="cell" data-label="Limite"><span>L’accès public dépend de deux services tiers. Hors de chez moi, je ne peux rien administrer sans le VPN.</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Éviter qu’une panne touche tous les services</th>
@@ -176,6 +184,11 @@
               <th role="rowheader" scope="row">Filtrer le DNS de tout le foyer</th>
               <td role="cell" data-label="Choix"><span>Un nœud dédié, séparé de l’hyperviseur. Rien à installer sur les appareils.</span></td>
               <td role="cell" data-label="Limite"><span>1&nbsp;Go de RAM&nbsp;: j’utilise la liste TIF Mini, prévue pour cette contrainte.</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">Garder un DNS rapide</th>
+              <td role="cell" data-label="Choix"><span>J’ai retiré Unbound, qui ajoutait de la latence. AdGuard Home interroge Cloudflare et Quad9 en parallèle.</span></td>
+              <td role="cell" data-label="Limite"><span>La résolution dépend de DNS publics tiers.</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Sauvegarder les machines virtuelles et les conteneurs</th>
@@ -217,7 +230,7 @@
             <tr role="row">
               <th role="rowheader" scope="row">Stockage</th>
               <td role="cell" data-label="Nœud Proxmox"><span>SSD NVMe, 1&nbsp;To</span></td>
-              <td role="cell" data-label="Nœud réseau"><span>Non documenté</span></td>
+              <td role="cell" data-label="Nœud réseau"><span>Carte microSD SanDisk High Endurance, 64&nbsp;Go</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Système</th>
@@ -264,11 +277,21 @@
             <tr role="row">
               <th role="rowheader" scope="row">Pelican Wings</th>
               <td role="cell" data-label="Rôle"><span>Exécution des serveurs de jeux pilotés depuis Pelican Panel</span></td>
-              <td role="cell" data-label="Accès"><span>Jeux&nbsp;: public<br><span class="private">Agent&nbsp;: réseau local et VPN</span></span></td>
+              <td role="cell" data-label="Accès"><span>Jeux&nbsp;: public, via playit.gg<br><span class="private">Agent&nbsp;: réseau local et VPN</span></span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">WordPress</th>
+              <td role="cell" data-label="Rôle"><span>Sites Internet pour des clients, mes amis et moi</span></td>
+              <td role="cell" data-label="Accès"><span>Public, via le tunnel Cloudflare</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">Figcraft</th>
+              <td role="cell" data-label="Rôle"><span>Alternative à Figma sans abonnement, pour mes amis et moi</span></td>
+              <td role="cell" data-label="Accès"><span>Public, via le tunnel Cloudflare</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Nginx Proxy Manager</th>
-              <td role="cell" data-label="Rôle"><span>Reverse proxy, hôtes virtuels, certificats Let’s Encrypt automatisés</span></td>
+              <td role="cell" data-label="Rôle"><span>Reverse proxy des interfaces privées, certificats Let’s Encrypt automatisés</span></td>
               <td role="cell" class="private" data-label="Accès"><span>Réseau local et VPN</span></td>
             </tr>
             <tr role="row">
@@ -303,7 +326,6 @@
             </tr>
           </tbody>
         </table>
-        <p class="note muted">Deux autres conteneurs sont actifs&nbsp;: WordPress et <code>figcraft-server</code>.</p>
       </div>
       <h3>Captures</h3>
       <div class="body captures">
@@ -355,14 +377,13 @@
           </g>
         </svg>
         </div>
-        <figcaption>Trait plein&nbsp;: réseau local et Internet. Pointillé vert&nbsp;: tunnel chiffré.</figcaption>
+        <figcaption>Trait plein&nbsp;: réseau local et Internet. Pointillé vert&nbsp;: VPN.</figcaption>
       </figure>
       <h3>Mise en œuvre</h3>
       <div class="body">
         <dl>
           <div><dt>AdGuard Home</dt><dd>Serveur DNS et DHCP. Des baux statiques fixent l’adresse de chaque service.</dd></div>
           <div><dt>Serveurs amont</dt><dd>Cloudflare (<code>1.1.1.1</code>, <code>1.0.0.1</code>) et Quad9 (<code>9.9.9.9</code>), interrogés en parallèle.</dd></div>
-          <div><dt>Unbound</dt><dd>Résolveur récursif local avec validation DNSSEC, prévu sur <code>127.0.0.1:5335</code>. AdGuard Home ne l’utilisait pas en amont le 22&nbsp;décembre 2026.</dd></div>
           <div><dt>Listes HaGeZi</dt><dd>Pro++ · TIF Mini · Apple Tracker · LG webOS. Mises à jour automatiques. Une liste d’autorisation HaGeZi (966 règles) corrige des faux positifs.</dd></div>
           <div><dt>Hors du foyer</dt><dd>Mes appareils utilisent ce DNS à travers Tailscale. L’ACL n’autorise que le port DNS vers le serveur.</dd></div>
         </dl>
@@ -461,6 +482,7 @@
         <dl class="defs">
           <div><dt>Accès distant</dt><dd>Aucun port d’administration (SSH, Proxmox) n’est ouvert sur ma box. Tout passe par un tunnel WireGuard, géré avec Tailscale.</dd></div>
           <div><dt>Comptes</dt><dd>Double authentification (TOTP) sur tous les panneaux de contrôle. Connexion root par mot de passe désactivée, clés SSH à la place.</dd></div>
+          <div><dt>Domaine</dt><dd>Mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
           <div><dt>Fail2ban</dt><dd>Bannit les adresses IP qui tentent une attaque par force brute sur les services exposés.</dd></div>
           <div><dt>Nœud réseau</dt><dd>Pare-feu UFW&nbsp;: joignable seulement depuis le réseau local et le VPN. SSH par clé uniquement. Mises à jour de sécurité automatiques.</dd></div>
         </dl>
@@ -499,7 +521,7 @@
           </thead>
           <tbody role="rowgroup">
             <tr role="row">
-              <th role="rowheader" scope="row">Mon adresse IP résidentielle n’est pas masquée quand j’expose un service</th>
+              <th role="rowheader" scope="row">Mes services publics dépendent de relais tiers</th>
               <td role="cell" data-label="Projet"><span>Serveur relais (VPS)</span></td>
               <td role="cell" data-label="Mise en œuvre prévue"><span>Un VPS distant placé devant les services exposés</span></td>
             </tr>

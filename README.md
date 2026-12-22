@@ -7,7 +7,7 @@ Site qui documente mon homelab Proxmox : architecture, matériel, services, filt
 ## Ce que le site montre
 
 - Un hyperviseur Proxmox VE avec 11 conteneurs LXC
-- L'administration à distance par VPN (Tailscale)
+- Les accès publics par tunnels (Cloudflare, playit.gg) et l'administration à distance par VPN (Tailscale)
 - Un serveur DNS filtrant sur une machine séparée (AdGuard Home)
 - La supervision (Beszel) et les sauvegardes (Proxmox Backup Server)
 - Les choix techniques, leurs limites et les évolutions prévues

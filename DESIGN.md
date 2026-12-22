@@ -46,7 +46,7 @@ L'accent vert sauge garde un sens strict. Il n'est jamais seul à porter l'infor
 
 - SVG en ligne, avec `<title>` et `<desc>`.
 - Deux dessins par schéma : horizontal à partir de 1100 px, vertical en dessous.
-- Lignes orthogonales. Trait plein : chemin public ou local. Trait pointillé vert : chemin chiffré.
+- Lignes orthogonales. Trait plein : chemin public ou local. Trait pointillé vert : VPN.
 - Contour plein pour une machine physique. Le pointillé est réservé au VPN.
 
 ## Bilingue et ton
