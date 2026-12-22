@@ -28,6 +28,47 @@ languageLink.addEventListener("click", () => {
   languageLink.hash = current && current !== sections[0] ? current.id : "";
 });
 
+// Schémas : le trafic circule quand le schéma est visible, sauf mise en pause.
+const diagrams = [...document.querySelectorAll(".diagram")];
+const labels = document.documentElement.lang === "en"
+  ? { pause: "Pause animation", play: "Play animation" }
+  : { pause: "Mettre l’animation en pause", play: "Relancer l’animation" };
+const visible = new Set();
+let paused = false;
+
+const toggles = diagrams.map(diagram => {
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "motion-toggle";
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    updateDiagrams();
+  });
+  diagram.classList.add("animated");
+  diagram.parentElement.append(toggle);
+  return toggle;
+});
+
+function updateDiagrams() {
+  diagrams.forEach(diagram => diagram.classList.toggle("playing", visible.has(diagram) && !paused));
+  toggles.forEach(toggle => { toggle.textContent = paused ? labels.play : labels.pause; });
+}
+
+const diagramObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => visible[entry.isIntersecting ? "add" : "delete"](entry.target));
+  updateDiagrams();
+});
+diagrams.forEach(diagram => diagramObserver.observe(diagram));
+updateDiagrams();
+
+// Barres DNS : se remplissent une fois, à leur arrivée à l'écran.
+const barsObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  entry.target.classList.add("filling");
+  barsObserver.disconnect();
+}, { threshold: 0.15 });
+barsObserver.observe(document.querySelector(".bars"));
+
 // Favicon en boucle : le L s'efface, le carré glisse au départ et retrace le L.
 // La première image, identique à l'icône fixe, reste 3 s.
 // À l'arrêt si l'onglet est masqué ou si le visiteur réduit les animations.
