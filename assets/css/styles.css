@@ -116,7 +116,6 @@ a {
 
 a:hover {
   text-decoration-color: currentColor;
-  text-underline-offset: 0.15em;
 }
 
 :focus-visible {
@@ -301,16 +300,6 @@ section {
 section:first-child {
   padding-block: 56px 64px;
   border-top: 0;
-}
-
-/* Le titre accompagne la lecture dans la colonne de repères */
-@media screen and (min-width: 960px) {
-  section > h2,
-  section > h3 {
-    position: sticky;
-    top: calc(var(--header) + 24px);
-    align-self: start;
-  }
 }
 
 .full {
@@ -742,7 +731,7 @@ figcaption {
 /* Classes posées par script.js : sans JavaScript, tout reste fixe et complet. */
 @media screen and (prefers-reduced-motion: no-preference) {
   a {
-    transition: color 0.15s, border-color 0.15s, text-decoration-color 0.15s, text-underline-offset 0.15s;
+    transition: color 0.15s, border-color 0.15s, text-decoration-color 0.15s;
   }
 
   .motion-toggle {
