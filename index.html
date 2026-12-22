@@ -161,7 +161,7 @@
           </g>
         </svg>
         </div>
-        <figcaption>WordPress est restreint par Cloudflare Access. Trait plein&nbsp;: Internet ou réseau local. Pointillé vert&nbsp;: VPN. Depuis le réseau local, les interfaces privées passent aussi par Nginx Proxy Manager.</figcaption>
+        <figcaption>WordPress est restreint par Cloudflare Access. Trait plein&nbsp;: Internet ou réseau local. Pointillé vert&nbsp;: VPN.</figcaption>
       </figure>
       <div class="full">
         <table role="table" class="choices stack">
@@ -482,9 +482,9 @@
         <dl class="defs">
           <div><dt>Accès distant</dt><dd>Aucun port n’est ouvert sur ma box. L’administration passe par un tunnel WireGuard, géré avec Tailscale.</dd></div>
           <div><dt>Conteneurs</dt><dd>Tous non privilégiés, avec un pare-feu Proxmox chacun. Un filtre empêche un conteneur d’usurper l’adresse IP d’un autre&nbsp;: testé en décembre 2026.</dd></div>
-          <div><dt>SSH</dt><dd>Clé obligatoire dans les conteneurs et sur le nœud réseau.</dd></div>
+          <div><dt>SSH</dt><dd>Par clé uniquement, sur le serveur Proxmox, dans les conteneurs et sur le nœud réseau.</dd></div>
           <div><dt>Cloudflare</dt><dd>Double authentification sur le compte, qui gère mon domaine et le tunnel des sites web.</dd></div>
-          <div><dt>Domaine</dt><dd>Dans le DNS public, mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
+          <div><dt>Domaine</dt><dd>Dans le DNS public, mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN, même depuis le réseau local. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
           <div><dt>Fail2ban</dt><dd>Sur le serveur Proxmox et le nœud réseau, pour SSH. Protection complémentaire&nbsp;: ce port n’est pas exposé à Internet.</dd></div>
           <div><dt>Nœud réseau</dt><dd>Pare-feu UFW&nbsp;: joignable seulement depuis le réseau local et le VPN. Mises à jour de sécurité automatiques.</dd></div>
         </dl>
@@ -546,7 +546,7 @@
     <section id="contact">
       <h2>Contact</h2>
       <div class="body">
-        <p>Pour une question sur cette infrastructure ou sur mon parcours, écrivez-moi sur <a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">LinkedIn&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+        <p>Je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion. Pour en parler, ou pour une question sur cette infrastructure, écrivez-moi sur <a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">LinkedIn&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
       </div>
     </section>
   </main>
