@@ -582,6 +582,10 @@ figcaption {
 }
 
 @media (max-width: 1099px) {
+  .brand {
+    flex-basis: auto;
+  }
+
   .diagram .wide {
     display: none;
   }
