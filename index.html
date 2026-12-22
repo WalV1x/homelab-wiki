@@ -100,13 +100,13 @@
         <div class="diagram">
         <svg class="wide" viewBox="0 0 1030 590" role="img" aria-labelledby="archw-t archw-d">
           <title id="archw-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archw-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archw-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et FigCraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
             <rect class="node" x="530" y="10" width="490" height="350"/><text class="t" x="546" y="37" text-anchor="start">Nœud Proxmox</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
             <rect class="node" x="530" y="390" width="240" height="190"/><text class="t" x="546" y="417" text-anchor="start">Nœud réseau</text><text x="546" y="436" text-anchor="start">Orange Pi Zero 3</text>
             <rect x="10" y="75" width="190" height="166"/><text class="t" x="105" y="154">Internet</text><text x="105" y="174">Accès public</text>
             <rect x="260" y="75" width="190" height="68"/><text class="t" x="355" y="105">Tunnel Cloudflare</text><text x="355" y="125">sites web</text>
-            <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, Figcraft</text><text x="775" y="125">2 conteneurs LXC</text>
+            <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, FigCraft</text><text x="775" y="125">2 conteneurs LXC</text>
             <rect x="260" y="173" width="190" height="68"/><text class="t" x="355" y="203">playit.gg</text><text x="355" y="223">tunnel de jeu</text>
             <rect x="550" y="173" width="450" height="68"/><text class="t" x="775" y="203">Serveurs de jeux</text><text x="775" y="223">Minecraft, Satisfactory</text>
             <rect x="10" y="271" width="190" height="68"/><text class="t" x="105" y="301">Appareils nomades</text><text x="105" y="321">hors du foyer</text>
@@ -131,13 +131,13 @@
         </svg>
         <svg class="tall" viewBox="-10 0 360 880" role="img" aria-labelledby="archt-t archt-d">
           <title id="archt-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archt-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archt-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et FigCraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
             <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">Accès public</text>
             <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Tunnel Cloudflare</text><text x="82" y="142">sites web</text>
             <rect x="170" y="96" width="156" height="60"/><text class="t" x="248" y="122">playit.gg</text><text x="248" y="142">tunnel de jeu</text>
             <rect class="node" x="4" y="188" width="322" height="232"/><text class="t" x="20" y="215" text-anchor="start">Nœud Proxmox</text><text x="20" y="234" text-anchor="start">Ryzen 7 5700U</text>
-            <rect x="14" y="252" width="152" height="60"/><text class="t" x="90" y="278">WordPress</text><text x="90" y="298">et Figcraft</text>
+            <rect x="14" y="252" width="152" height="60"/><text class="t" x="90" y="278">WordPress</text><text x="90" y="298">et FigCraft</text>
             <rect x="176" y="252" width="140" height="60"/><text class="t" x="246" y="278">Minecraft</text><text x="246" y="298">et Satisfactory</text>
             <rect x="14" y="344" width="116" height="60"/><text class="t" x="72" y="370">Interfaces</text><text x="72" y="390">privées</text>
             <rect x="154" y="344" width="162" height="60"/><text class="t" x="235" y="370">Nginx Proxy Manager</text><text x="235" y="390">reverse proxy</text>
@@ -285,8 +285,8 @@
               <td role="cell" data-label="Accès"><span>Restreint, via Cloudflare Access</span></td>
             </tr>
             <tr role="row">
-              <th role="rowheader" scope="row">Figcraft</th>
-              <td role="cell" data-label="Rôle"><span>Alternative à Figma sans abonnement, pour mes amis et moi. Projet existant, dont j’ai monté le serveur avec l’aide de l’IA et de la documentation</span></td>
+              <th role="rowheader" scope="row">FigCraft</th>
+              <td role="cell" data-label="Rôle"><span>Alternative à Figma sans abonnement, pour mes amis et moi. Projet open source existant, dont j’ai monté le serveur avec l’aide de l’IA et de la <a href="https://craft.wiki/apps/figcraft/live-sessions/" target="_blank" rel="noopener">documentation&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></span></td>
               <td role="cell" data-label="Accès"><span>Public, publication protégée par clé</span></td>
             </tr>
             <tr role="row">
