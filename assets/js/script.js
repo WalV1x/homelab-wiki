@@ -16,17 +16,39 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// Changement de langue : conserve la section affichée.
-const languageLink = document.querySelector(".lang a");
+// Section affichée, vide pour l'accueil.
 const sections = [...document.querySelectorAll("main section")];
 
-languageLink.addEventListener("click", () => {
+function currentSection() {
   const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  // En bas de page, plusieurs sections sont visibles : celle de l'adresse l'emporte.
+  const target = sections.find(section => `#${section.id}` === location.hash);
   const current = atEnd
-    ? sections.at(-1)
+    ? (target?.getBoundingClientRect().top >= 0 ? target : sections.at(-1))
     : sections.findLast(section => section.getBoundingClientRect().top < innerHeight / 2);
-  languageLink.hash = current && current !== sections[0] ? current.id : "";
-});
+  return current && current !== sections[0] ? current.id : "";
+}
+
+// Changement de langue : conserve la section affichée.
+const languageLink = document.querySelector(".lang a");
+languageLink.addEventListener("click", () => { languageLink.hash = currentSection(); });
+
+// Menus : signale la section affichée.
+const sectionLinks = document.querySelectorAll(".site-header nav li a");
+let shownSection = "";
+
+function updateMenu() {
+  const id = currentSection();
+  if (id === shownSection) return;
+  shownSection = id;
+  sectionLinks.forEach(link => {
+    if (link.hash === `#${id}`) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+document.addEventListener("scroll", updateMenu, { passive: true });
+addEventListener("hashchange", updateMenu);
 
 // Schémas : le trafic circule quand le schéma est visible, sauf mise en pause.
 const diagrams = [...document.querySelectorAll(".diagram")];
@@ -60,6 +82,26 @@ const diagramObserver = new IntersectionObserver(entries => {
 });
 diagrams.forEach(diagram => diagramObserver.observe(diagram));
 updateDiagrams();
+
+// Survol d'une boîte : seul le trafic qui la traverse reste visible.
+document.querySelectorAll(".diagram svg").forEach(svg => {
+  const packets = [...svg.querySelectorAll(".packet")];
+  const crosses = (packet, { x, y, width, height }) => {
+    for (let step = 0; step <= packet.getTotalLength(); step += 5) {
+      const point = packet.getPointAtLength(step);
+      if (point.x > x && point.x < x + width && point.y > y && point.y < y + height) return true;
+    }
+    return false;
+  };
+  svg.querySelectorAll("rect:not(.node)").forEach(box => {
+    box.addEventListener("pointerenter", () => {
+      packets.forEach(packet => packet.classList.toggle("dimmed", !crosses(packet, box.getBBox())));
+    });
+    box.addEventListener("pointerleave", () => {
+      packets.forEach(packet => packet.classList.remove("dimmed"));
+    });
+  });
+});
 
 // Barres DNS : se remplissent une fois, à leur arrivée à l'écran.
 const barsObserver = new IntersectionObserver(([entry]) => {

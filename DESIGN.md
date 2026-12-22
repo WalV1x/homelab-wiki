@@ -60,7 +60,8 @@ L'accent vert sauge garde un sens strict. Il n'est jamais seul à porter l'infor
 
 - Il montre une donnée ou un flux : trafic sur les schémas (blanc pour Internet et le réseau local, vert pour le VPN), remplissage unique des barres DNS.
 - Schémas : lecture seulement à l'écran, bouton de pause. Favicon : le L se retrace toutes les 5 secondes environ, arrêt si l'onglet est masqué.
-- Survol : couleur, contour et soulignement, en 150 ms au plus.
+- Survol : couleur, contour et soulignement, en 150 ms au plus. Sur un schéma, seul le trafic qui traverse la boîte survolée reste visible.
+- Repères : section en cours soulignée dans le menu, ligne d'1 px pour l'avancée dans la page, fondu entre FR et EN.
 - `prefers-reduced-motion` coupe tout. Sans JavaScript, la page est fixe et complète.
 
 ## Interdits
