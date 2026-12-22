@@ -303,16 +303,6 @@ section:first-child {
   border-top: 0;
 }
 
-/* Le titre accompagne la lecture dans la colonne de repères */
-@media screen and (min-width: 960px) {
-  section > h2,
-  section > h3 {
-    position: sticky;
-    top: calc(var(--header) + 24px);
-    align-self: start;
-  }
-}
-
 .full {
   grid-column: 1 / -1;
 }
