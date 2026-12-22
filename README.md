@@ -22,6 +22,7 @@ Site qui documente mon homelab Proxmox : architecture, matériel, services, filt
 | `assets/fonts/` | IBM Plex Sans et IBM Plex Mono, licence OFL |
 | `assets/images/` | Photos, captures, favicon et images de partage |
 | `DESIGN.md` | Direction artistique : palette, typographie, composition, ton |
+| `CLAUDE.md` | Consignes pour les modifications faites avec Claude Code |
 | `CNAME`, `robots.txt`, `sitemap.xml` | Domaine et référencement |
 
 Le site est en HTML, CSS et JavaScript, sans framework ni étape de build. Toute modification de contenu se fait dans les deux pages.
