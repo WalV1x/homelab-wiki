@@ -80,11 +80,11 @@
       <p class="author"><strong>Liandro Gameiro da Silva</strong>HEG-Genève<br><a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">LinkedIn&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a><br><a href="https://github.com/WalV1x/" target="_blank" rel="noopener">GitHub&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
       <div class="body">
         <h1>Homelab Proxmox&nbsp;: virtualisation, réseau et sécurité</h1>
-        <p>J’ai monté cette infrastructure de A à Z pour apprendre l’administration système et réseau par la pratique. Cette page décrit ce qui tourne, pourquoi je l’ai construit ainsi et ce qui reste à améliorer.</p>
+        <p>J’ai monté cette infrastructure avec une aide importante de l’IA, pour apprendre l’administration système et réseau par la pratique. Cette page décrit ce qui tourne, les choix faits et ce qui reste à améliorer.</p>
         <dl id="overview">
           <div><dt>Hyperviseur</dt><dd>Proxmox VE · Ryzen 7 5700U · 32&nbsp;Go de RAM · 1&nbsp;To NVMe</dd></div>
           <div><dt>Conteneurs</dt><dd>11 conteneurs LXC, un par outil</dd></div>
-          <div><dt>Accès à distance</dt><dd><span class="private">VPN Tailscale</span>&nbsp;; aucun port d’administration ouvert sur la box</dd></div>
+          <div><dt>Accès à distance</dt><dd><span class="private">VPN Tailscale</span>&nbsp;; aucun port ouvert sur la box</dd></div>
           <div><dt>DNS</dt><dd>AdGuard Home, sur un Orange Pi Zero 3 séparé</dd></div>
           <div><dt>Exploitation</dt><dd>Beszel pour la supervision, Proxmox Backup Server pour les sauvegardes</dd></div>
         </dl>
@@ -94,13 +94,13 @@
     <section id="architecture">
       <h2>Architecture</h2>
       <div class="body">
-        <p>Je sépare deux chemins. Les sites et les jeux publics passent par des tunnels. L’administration à distance passe par un VPN, puis par un reverse proxy fermé au public. Le DNS du foyer tourne sur une autre machine.</p>
+        <p>Je sépare deux chemins. Les sites et les jeux passent par des tunnels. L’administration à distance passe par un VPN, puis par un reverse proxy fermé au public. Le DNS du foyer tourne sur une autre machine.</p>
       </div>
       <figure class="full">
         <div class="diagram">
         <svg class="wide" viewBox="0 0 1030 590" role="img" aria-labelledby="archw-t archw-d">
           <title id="archw-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archw-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le port DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archw-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
             <rect class="node" x="530" y="10" width="490" height="350"/><text class="t" x="546" y="37" text-anchor="start">Nœud Proxmox</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
             <rect class="node" x="530" y="390" width="240" height="190"/><text class="t" x="546" y="417" text-anchor="start">Nœud réseau</text><text x="546" y="436" text-anchor="start">Orange Pi Zero 3</text>
@@ -124,14 +124,14 @@
             <path class="private" d="M450 305 L543 305"/><polygon class="private" points="543,300.5 543,309.5 550,305"/>
             <path d="M750 305 L803 305"/><polygon points="803,300.5 803,309.5 810,305"/>
             <path class="private" d="M355 339 L355 485 L543 485"/><polygon class="private" points="543,480.5 543,489.5 550,485"/>
-            <text class="vpn" x="370" y="473" text-anchor="start">port DNS seul</text>
+            <text class="vpn" x="370" y="473" text-anchor="start">DNS</text>
             <path d="M200 525 L543 525"/><polygon points="543,520.5 543,529.5 550,525"/>
             <path d="M750 505 L803 505"/><polygon points="803,500.5 803,509.5 810,505"/>
           </g>
         </svg>
         <svg class="tall" viewBox="-10 0 360 880" role="img" aria-labelledby="archt-t archt-d">
           <title id="archt-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archt-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le port DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archt-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et Figcraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
             <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">Accès public</text>
             <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Tunnel Cloudflare</text><text x="82" y="142">sites web</text>
@@ -155,7 +155,7 @@
             <path class="private" d="M250 460 L250 411"/><polygon class="private" points="245.5,411 254.5,411 250,404"/>
             <path d="M154 374 L137 374"/><polygon points="137,369.5 137,378.5 130,374"/>
             <path class="private" d="M250 520 L250 609"/><polygon class="private" points="245.5,609 254.5,609 250,616"/>
-            <text class="vpn" x="242" y="540" text-anchor="end">port DNS seul</text>
+            <text class="vpn" x="242" y="540" text-anchor="end">DNS</text>
             <path d="M165 676 L165 715"/><polygon points="160.5,715 169.5,715 165,722"/>
             <path d="M14 842 L-4 842 L-4 646 L7 646"/><polygon points="7,641.5 7,650.5 14,646"/>
           </g>
@@ -176,14 +176,14 @@
               <td role="cell" data-label="Limite"><span>L’accès public dépend de deux services tiers. Hors de chez moi, je ne peux rien administrer sans le VPN.</span></td>
             </tr>
             <tr role="row">
-              <th role="rowheader" scope="row">Éviter qu’une panne touche tous les services</th>
-              <td role="cell" data-label="Choix"><span>Un conteneur LXC indépendant par outil.</span></td>
-              <td role="cell" data-label="Limite"><span>Les 11 conteneurs dépendent du même serveur physique.</span></td>
+              <th role="rowheader" scope="row">Isoler les services les uns des autres</th>
+              <td role="cell" data-label="Choix"><span>Un conteneur LXC non privilégié par outil, avec un pare-feu par conteneur.</span></td>
+              <td role="cell" data-label="Limite"><span>Les 11 conteneurs dépendent du même serveur physique. Les sites WordPress partagent le même conteneur.</span></td>
             </tr>
             <tr role="row">
-              <th role="rowheader" scope="row">Filtrer le DNS de tout le foyer</th>
+              <th role="rowheader" scope="row">Filtrer le DNS du foyer</th>
               <td role="cell" data-label="Choix"><span>Un nœud dédié, séparé de l’hyperviseur. Rien à installer sur les appareils.</span></td>
-              <td role="cell" data-label="Limite"><span>1&nbsp;Go de RAM&nbsp;: j’utilise la liste TIF Mini, prévue pour cette contrainte.</span></td>
+              <td role="cell" data-label="Limite"><span>Un seul nœud&nbsp;: s’il s’arrête, le foyer perd le DNS et le DHCP. Avec 1&nbsp;Go de RAM, j’utilise la liste TIF Mini.</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Garder un DNS rapide</th>
@@ -191,9 +191,9 @@
               <td role="cell" data-label="Limite"><span>La résolution dépend de DNS publics tiers.</span></td>
             </tr>
             <tr role="row">
-              <th role="rowheader" scope="row">Sauvegarder les machines virtuelles et les conteneurs</th>
+              <th role="rowheader" scope="row">Revenir en arrière après une erreur</th>
               <td role="cell" data-label="Choix"><span>Proxmox Backup Server, en sauvegardes incrémentales et dédupliquées.</span></td>
-              <td role="cell" data-label="Limite"><span>Il tourne dans un conteneur du serveur qu’il sauvegarde.</span></td>
+              <td role="cell" data-label="Limite"><span>Il tourne dans un conteneur du serveur qu’il sauvegarde&nbsp;: il ne protège pas d’une panne de ce serveur.</span></td>
             </tr>
           </tbody>
         </table>
@@ -203,7 +203,7 @@
     <section id="noeuds">
       <h2>Matériel</h2>
       <div class="body">
-        <p>Deux machines compactes et économes, en service 24/7.</p>
+        <p>Deux machines compactes&nbsp;: une pour les services, une pour le réseau.</p>
       </div>
       <div class="full">
         <table role="table" class="nodes stack">
@@ -281,13 +281,13 @@
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">WordPress</th>
-              <td role="cell" data-label="Rôle"><span>Sites Internet pour des clients, mes amis et moi</span></td>
-              <td role="cell" data-label="Accès"><span>Public, via le tunnel Cloudflare</span></td>
+              <td role="cell" data-label="Rôle"><span>Sites Internet pour des clients, mes amis et moi, sous Docker avec Dockge</span></td>
+              <td role="cell" data-label="Accès"><span>Restreint, via Cloudflare Access</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Figcraft</th>
               <td role="cell" data-label="Rôle"><span>Alternative à Figma sans abonnement, pour mes amis et moi</span></td>
-              <td role="cell" data-label="Accès"><span>Public, via le tunnel Cloudflare</span></td>
+              <td role="cell" data-label="Accès"><span>Public, publication protégée par clé</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Nginx Proxy Manager</th>
@@ -296,7 +296,7 @@
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Proxmox Backup Server</th>
-              <td role="cell" data-label="Rôle"><span>Sauvegarde des machines virtuelles et des conteneurs LXC</span></td>
+              <td role="cell" data-label="Rôle"><span>Sauvegarde des conteneurs LXC</span></td>
               <td role="cell" class="private" data-label="Accès"><span>Réseau local et VPN</span></td>
             </tr>
             <tr role="row">
@@ -343,7 +343,7 @@
     <section id="dns">
       <h2>Filtrage DNS</h2>
       <div class="body">
-        <p>Un serveur DNS maison bloque publicités, trackers et domaines malveillants pour tous les appareils du foyer. Je n’installe rien sur chacun d’eux.</p>
+        <p>Un serveur DNS maison bloque publicités, trackers et domaines malveillants pour les appareils du foyer. Je n’installe rien sur chacun d’eux.</p>
       </div>
       <figure class="full">
         <div class="diagram">
@@ -385,7 +385,7 @@
           <div><dt>AdGuard Home</dt><dd>Serveur DNS et DHCP. Des baux statiques fixent l’adresse de chaque service.</dd></div>
           <div><dt>Serveurs amont</dt><dd>Cloudflare (<code>1.1.1.1</code>, <code>1.0.0.1</code>) et Quad9 (<code>9.9.9.9</code>), interrogés en parallèle.</dd></div>
           <div><dt>Listes HaGeZi</dt><dd>Pro++ · TIF Mini · Apple Tracker · LG webOS. Mises à jour automatiques. Une liste d’autorisation HaGeZi (966 règles) corrige des faux positifs.</dd></div>
-          <div><dt>Hors du foyer</dt><dd>Mes appareils utilisent ce DNS à travers Tailscale. L’ACL n’autorise que le port DNS vers le serveur.</dd></div>
+          <div><dt>Hors du foyer</dt><dd>Mes appareils utilisent ce DNS à travers Tailscale. Les règles d’accès n’ouvrent que les ports utiles.</dd></div>
         </dl>
       </div>
       <h3>Mesures</h3>
@@ -480,11 +480,12 @@
       <div class="body">
         <p>Un serveur relié à Internet comporte des risques. Voici les règles que je m’impose.</p>
         <dl class="defs">
-          <div><dt>Accès distant</dt><dd>Aucun port d’administration (SSH, Proxmox) n’est ouvert sur ma box. Tout passe par un tunnel WireGuard, géré avec Tailscale.</dd></div>
-          <div><dt>Comptes</dt><dd>Double authentification (TOTP) sur tous les panneaux de contrôle. Connexion root par mot de passe désactivée, clés SSH à la place.</dd></div>
+          <div><dt>Accès distant</dt><dd>Aucun port n’est ouvert sur ma box. L’administration passe par un tunnel WireGuard, géré avec Tailscale.</dd></div>
+          <div><dt>Conteneurs</dt><dd>Tous non privilégiés, avec un pare-feu Proxmox chacun. Un filtre empêche un conteneur d’usurper l’adresse IP d’un autre&nbsp;: testé en décembre 2026.</dd></div>
+          <div><dt>SSH</dt><dd>Clé obligatoire dans les conteneurs et sur le nœud réseau.</dd></div>
           <div><dt>Domaine</dt><dd>Mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
-          <div><dt>Fail2ban</dt><dd>Bannit les adresses IP qui tentent une attaque par force brute sur les services exposés.</dd></div>
-          <div><dt>Nœud réseau</dt><dd>Pare-feu UFW&nbsp;: joignable seulement depuis le réseau local et le VPN. SSH par clé uniquement. Mises à jour de sécurité automatiques.</dd></div>
+          <div><dt>Fail2ban</dt><dd>Sur SSH, en protection complémentaire contre la force brute.</dd></div>
+          <div><dt>Nœud réseau</dt><dd>Pare-feu UFW&nbsp;: joignable seulement depuis le réseau local et le VPN. Mises à jour de sécurité automatiques.</dd></div>
         </dl>
       </div>
     </section>
@@ -493,8 +494,8 @@
       <h2>Supervision et sauvegardes</h2>
       <div class="body">
         <dl>
-          <div><dt>Beszel</dt><dd>Surveille les deux nœuds, couplé à l’API de Proxmox. Je suis chaque jour le processeur, la mémoire, les disques et les températures.</dd></div>
-          <div><dt>Sauvegardes</dt><dd>Proxmox Backup Server&nbsp;: sauvegardes incrémentales et dédupliquées.</dd></div>
+          <div><dt>Beszel</dt><dd>Surveille les deux nœuds, couplé à l’API de Proxmox. J’y suis le processeur, la mémoire, les disques et les températures.</dd></div>
+          <div><dt>Sauvegardes</dt><dd>Proxmox Backup Server&nbsp;: sauvegardes incrémentales et dédupliquées, vérifiées chaque semaine. Je garde 7 jours, 4 semaines et 3 mois. Restauration d’un conteneur testée en décembre 2026.</dd></div>
           <div><dt>Connexion</dt><dd>Speedtest-tracker garde un historique du débit et de la stabilité.</dd></div>
         </dl>
         <figure>
@@ -554,7 +555,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">Conçu et administré par Liandro Gameiro da Silva, HEG-Genève.<br><a href="https://github.com/WalV1x/homelab-wiki" target="_blank" rel="noopener">Code source du site&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></div>
+    <div class="wrap">Homelab administré par Liandro Gameiro da Silva, HEG-Genève. Site réalisé avec l’aide de l’IA.<br><a href="https://github.com/WalV1x/homelab-wiki" target="_blank" rel="noopener">Code source du site&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></div>
   </footer>
 </body>
 </html>
