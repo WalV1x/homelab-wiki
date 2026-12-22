@@ -1,405 +1,583 @@
 <!doctype html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio d'infrastructure IT : présentation de mon homelab Proxmox, de mes services et de mes apprentissages.">
-  <meta name="theme-color" content="#08111f">
-  <title>Portfolio Homelab - Liandro Gameiro da Silva</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
-  <link rel="shortcut icon" href="favicon.ico">
+  <title>Homelab Proxmox – Liandro Gameiro da Silva</title>
+  <meta name="description" content="Homelab de Liandro Gameiro da Silva&nbsp;: Proxmox VE, 11 conteneurs LXC, administration par VPN uniquement et filtrage DNS mesuré. Architecture, choix et résultats.">
+  <meta name="author" content="Liandro Gameiro da Silva">
+  <meta name="theme-color" content="#09090b">
+
+  <link rel="canonical" href="https://wiki.walvix.xyz/">
+  <link rel="alternate" hreflang="fr" href="https://wiki.walvix.xyz/">
+  <link rel="alternate" hreflang="en" href="https://wiki.walvix.xyz/en/">
+  <link rel="alternate" hreflang="x-default" href="https://wiki.walvix.xyz/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Homelab – Liandro Gameiro da Silva">
+  <meta property="og:title" content="Homelab Proxmox – Liandro Gameiro da Silva">
+  <meta property="og:description" content="Homelab de Liandro Gameiro da Silva&nbsp;: Proxmox VE, 11 conteneurs LXC, administration par VPN uniquement et filtrage DNS mesuré. Architecture, choix et résultats.">
+  <meta property="og:url" content="https://wiki.walvix.xyz/">
+  <meta property="og:image" content="https://wiki.walvix.xyz/assets/images/og/homelab-fr.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Homelab Proxmox de Liandro Gameiro da Silva&nbsp;: virtualisation, réseau et sécurité">
+  <meta property="og:locale" content="fr_CH">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Homelab Proxmox – Liandro Gameiro da Silva">
+  <meta name="twitter:description" content="Homelab de Liandro Gameiro da Silva&nbsp;: Proxmox VE, 11 conteneurs LXC, administration par VPN uniquement et filtrage DNS mesuré. Architecture, choix et résultats.">
+  <meta name="twitter:image" content="https://wiki.walvix.xyz/assets/images/og/homelab-fr.png">
+  <meta name="twitter:image:alt" content="Homelab Proxmox de Liandro Gameiro da Silva&nbsp;: virtualisation, réseau et sécurité">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/script.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://wiki.walvix.xyz/","inLanguage":"fr","mainEntity":{"@type":"Person","name":"Liandro Gameiro da Silva","sameAs":["https://www.linkedin.com/in/lndr/","https://github.com/WalV1x/"]}}</script>
 </head>
 <body>
+  <!-- Icônes&nbsp;: Lucide (https://lucide.dev), licence ISC -->
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<a class="skip-link" href="#contenu">Aller au contenu</a>
-<header>
-  <nav>
-    <a href="#hero" class="brand">Liandro / Homelab</a>
-    <div class="nav-links" id="primary-navigation">
-      <a href="#overview" class="nav-link" data-i18n="nav_overview">Vue d'ensemble</a>
-      <a href="#architecture" class="nav-link" data-i18n="nav_arch">Architecture</a>
-      <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
-      <a href="#dns" class="nav-link" data-i18n="nav_dns">Filtrage DNS</a>
-      <a href="#securite" class="nav-link" data-i18n="nav_security">Sécurité</a>
-      <a href="#supervision" class="nav-link" data-i18n="nav_monitoring">Supervision</a>
-      <a href="#futur" class="nav-link" data-i18n="nav_future">Projets futurs</a>
-    </div>
-    <div class="lang-switcher">
-      <button class="lang-btn active" type="button" data-lang="fr" aria-pressed="true">FR</button>
-      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-    <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Ouvrir le menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-  </nav>
-</header>
-
-<main id="contenu">
-  <!-- HERO -->
-  <section id="hero" class="hero-section">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="hero_eyebrow">Portfolio · Projet Personnel</span>
-      <h1 data-i18n="hero_title">Mon Homelab<br>Proxmox.</h1>
-      <p class="lead" data-i18n="hero_lead">Un environnement que j'ai monté de A à Z pour expérimenter la virtualisation, l’administration système et la sécurité réseau par la pratique.</p>
-      <a class="btn" href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener noreferrer" data-i18n="hero_btn">Consulter mon profil LinkedIn</a>
-    </div>
-  </section>
-
-  <!-- VUE D'ENSEMBLE -->
-  <section id="overview" class="section-left overview-section">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="overview_eyebrow">En un coup d'œil</span>
-      <h2 data-i18n="overview_title">Un laboratoire pensé pour apprendre.</h2>
-      <p class="body-text" data-i18n="overview_desc">Une infrastructure personnelle où chaque service répond à un objectif concret : héberger, sécuriser, sauvegarder et observer.</p>
-      <span class="status-line" data-i18n="hero_status">Homelab actif · documentation en évolution</span>
-    </div>
-    <div class="stats-grid">
-      <article class="stat-card reveal">
-        <strong>08</strong>
-        <span data-i18n="overview_stat_services">services hébergés</span>
-      </article>
-      <article class="stat-card reveal delay-1">
-        <strong>LXC</strong>
-        <span data-i18n="overview_stat_virtualization">conteneurs virtualisés</span>
-      </article>
-      <article class="stat-card reveal delay-2">
-        <strong>24/7</strong>
-        <span data-i18n="overview_stat_monitoring">supervision active</span>
-      </article>
-    </div>
-    <div class="tech-list reveal">
-      <span data-i18n="overview_stack_label">Stack principale</span>
-      <div class="tech-pills" aria-label="Technologies utilisées">
-        <span>Proxmox VE</span><span>Cloudflare</span><span>Nginx Proxy Manager</span>
-        <span>Tailscale</span><span>Fail2ban</span><span>Beszel</span>
-        <span>AdGuard Home</span><span>Unbound</span>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#hero" translate="no">Liandro / Homelab</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#dns">Filtrage DNS</a></li>
+          <li><a href="#securite">Sécurité</a></li>
+          <li><a href="#supervision">Supervision</a></li>
+          <li><a href="#futur">Évolutions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <details class="menu">
+          <summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></summary>
+          <ul class="nav-links">
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#dns">Filtrage DNS</a></li>
+            <li><a href="#securite">Sécurité</a></li>
+            <li><a href="#supervision">Supervision</a></li>
+            <li><a href="#futur">Évolutions</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </details>
+      </nav>
+      <div class="lang" role="group" aria-label="Langue">
+        <span aria-current="true">FR</span>
+        <a href="en/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ARCHITECTURE -->
-  <section id="architecture">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="arch_eyebrow">Conception & Hyperviseur</span>
-      <h2 data-i18n="arch_title">Architecture logique.</h2>
-      <p class="lead" data-i18n="arch_lead">Ma démarche pour isoler le réseau privé et sécuriser l'exposition de certains services sur internet.</p>
-    </div>
-
-    <!-- Schéma SVG -->
-    <div class="media-container arch-svg reveal delay-1">
-      <svg viewBox="0 0 900 420" role="img">
-        <defs>
-          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#86868b"/></marker>
-        </defs>
-        <g font-family="Inter, sans-serif" text-anchor="middle">
-          <rect x="20" y="34" width="160" height="66" />
-          <text x="100" y="62" font-size="14" fill="#f5f5f7">Internet</text>
-          <text x="100" y="81" font-size="11" data-i18n="svg_public_access">Accès public</text>
-
-          <rect x="230" y="34" width="180" height="66" />
-          <text x="320" y="62" font-size="14" fill="#f5f5f7">Cloudflare DNS</text>
-          <text x="320" y="81" font-size="11" data-i18n="svg_proxy_res">Résolution proxy</text>
-
-          <rect x="460" y="34" width="205" height="66" />
-          <text x="562" y="61" font-size="14" fill="#f5f5f7">Nginx Proxy Manager</text>
-          <text x="562" y="81" font-size="11">Reverse proxy</text>
-
-          <rect x="715" y="34" width="165" height="66" />
-          <text x="797" y="61" font-size="14" fill="#f5f5f7" data-i18n="svg_lxc">Conteneurs LXC</text>
-          <text x="797" y="81" font-size="11" data-i18n="svg_hosted_services">Mes services hébergés</text>
-
-          <path d="M180 67 H225" fill="none" marker-end="url(#arrow)"/>
-          <path d="M410 67 H455" fill="none" marker-end="url(#arrow)"/>
-          <path d="M665 67 H710" fill="none" marker-end="url(#arrow)"/>
-
-          <rect x="230" y="175" width="435" height="92" stroke-dasharray="4 4"/>
-          <text x="447" y="202" font-size="11" letter-spacing="1.3" data-i18n="svg_physical_server">SERVEUR PHYSIQUE</text>
-          <rect x="257" y="216" width="381" height="34" />
-          <text x="447" y="238" font-size="13" fill="#f5f5f7">Proxmox VE (Hyperviseur)</text>
-
-          <path d="M797 101 V146 H638 V232" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow)"/>
-
-          <rect x="20" y="305" width="260" height="77" />
-          <text x="150" y="333" font-size="14" fill="#f5f5f7">Tailscale VPN</text>
-          <text x="150" y="354" font-size="12" data-i18n="svg_encrypted_access">Mon accès chiffré</text>
-
-          <path d="M280 343 H350 V267" fill="none" marker-end="url(#arrow)"/>
-
-          <rect x="480" y="305" width="400" height="77" />
-          <text x="680" y="333" font-size="13" fill="#f5f5f7" data-i18n="svg_access_policy_title">Politique d'accès</text>
-          <text x="680" y="354" font-size="12" data-i18n="svg_access_policy_desc">Jeux : Publics | Administration : VPN</text>
-        </g>
-      </svg>
-    </div>
-
-    <!-- Nœud Proxmox : Matériel physique & Hyperviseur -->
-    <div class="media-grid reveal delay-2">
-      <div class="media-container aspect-square">
-        <img src="assets/images/mini-pc/minipc-hardware.jpg" alt="Nœud physique Proxmox - Mini PC AMD Ryzen 7" id="img-minipc-alt" loading="lazy" decoding="async" data-i18n-alt="pve_hw_alt">
-        <div class="image-caption" data-i18n="pve_hw_caption">Nœud physique Proxmox : Mini PC AMD Ryzen 7 5700U (8c/16t, 32 Go RAM, 1 To SSD NVMe), compact et économe pour une virtualisation 24/7.</div>
+  <main id="contenu" class="wrap" tabindex="-1">
+    <section id="hero">
+      <div class="hero">
+        <div>
+          <p class="author"><strong>Liandro Gameiro da Silva</strong><br>HEG-Genève</p>
+          <h1>Homelab Proxmox&nbsp;: virtualisation, réseau et sécurité par la pratique</h1>
+          <p class="lead">Une infrastructure personnelle que j’ai montée de A à Z. Chaque service y répond à un objectif concret&nbsp;: héberger, sécuriser, sauvegarder, observer.</p>
+          <div class="links">
+            <a class="button primary" href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">Voir mon profil LinkedIn<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg><span class="visually-hidden">(nouvel onglet)</span></a>
+            <a class="button" href="https://github.com/WalV1x/" target="_blank" rel="noopener">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg><span class="visually-hidden">(nouvel onglet)</span></a>
+          </div>
+        </div>
+        <dl class="specs" id="overview">
+          <div>
+            <dt>Hyperviseur</dt>
+            <dd>Proxmox VE<span>Ryzen 7 5700U, 32&nbsp;Go de RAM, 1&nbsp;To NVMe</span></dd>
+          </div>
+          <div>
+            <dt>Services</dt>
+            <dd>11 conteneurs LXC actifs<span>Un conteneur indépendant par outil</span></dd>
+          </div>
+          <div>
+            <dt>Administration</dt>
+            <dd>À distance, par VPN uniquement<span>Aucun port d’administration ouvert sur la box</span></dd>
+          </div>
+          <div>
+            <dt>Réseau</dt>
+            <dd>DNS filtrant sur un nœud dédié<span>AdGuard Home et Unbound, Orange Pi Zero 3</span></dd>
+          </div>
+          <div>
+            <dt>Exploitation</dt>
+            <dd>Supervision et sauvegardes<span>Beszel, Proxmox Backup Server</span></dd>
+          </div>
+        </dl>
       </div>
-      <div class="media-container aspect-square">
-        <img src="assets/images/mini-pc/pve-dashboard.png" alt="Tableau de bord de gestion Proxmox VE" id="img-pve-alt" loading="lazy" decoding="async" data-i18n-alt="pve_alt">
-        <div class="image-caption" data-i18n="pve_caption">L'interface centrale de mon hyperviseur Proxmox VE : vue synthétique des ressources de l'hôte et orchestration des conteneurs LXC isolés.</div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture</h2>
+      <p class="lead">Deux chemins d’accès séparés&nbsp;: le public traverse un reverse proxy, l’administration passe par un VPN. Le DNS du foyer tourne sur un nœud à part.</p>
+      <figure>
+        <div class="diagram">
+        <svg class="wide" viewBox="0 0 1030 520" role="img" aria-labelledby="archw-t archw-d">
+          <title id="archw-t">Schéma des flux d’accès au homelab</title>
+          <desc id="archw-d">Accès public&nbsp;: Internet, Cloudflare DNS, Nginx Proxy Manager, puis conteneurs LXC sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale pour administrer Proxmox et joindre le port DNS du nœud Orange Pi. Le réseau local utilise AdGuard Home puis Unbound sur l’Orange Pi.</desc>
+          <g text-anchor="middle">
+            <rect class="node" x="530" y="10" width="490" height="280" rx="6"/><text class="t" x="546" y="37" text-anchor="start">Nœud Proxmox</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
+            <rect class="node" x="530" y="320" width="490" height="190" rx="6"/><text class="t" x="546" y="347" text-anchor="start">Nœud réseau</text><text x="546" y="366" text-anchor="start">Orange Pi Zero 3</text>
+            <rect x="10" y="75" width="190" height="68" rx="4"/><text class="t" x="105" y="105">Internet</text><text x="105" y="125">Accès public</text>
+            <rect x="260" y="75" width="190" height="68" rx="4"/><text class="t" x="355" y="105">Cloudflare DNS</text><text x="355" y="125">Résolution proxy</text>
+            <rect x="550" y="75" width="200" height="68" rx="4"/><text class="t" x="650" y="105">Nginx Proxy Manager</text><text x="650" y="125">reverse proxy</text>
+            <rect x="810" y="75" width="190" height="68" rx="4"/><text class="t" x="905" y="105">Conteneurs LXC</text><text x="905" y="125">11 actifs</text>
+            <rect x="10" y="195" width="190" height="68" rx="4"/><text class="t" x="105" y="225">Appareils nomades</text><text x="105" y="245">hors du foyer</text>
+            <rect x="260" y="195" width="190" height="68" rx="4"/><text class="t" x="355" y="225">Tailscale</text><text x="355" y="245">VPN WireGuard</text>
+            <rect x="550" y="195" width="200" height="68" rx="4"/><text class="t" x="650" y="225">Administration</text><text x="650" y="245">SSH, Proxmox VE</text>
+            <rect x="10" y="410" width="190" height="68" rx="4"/><text class="t" x="105" y="440">Réseau local</text><text x="105" y="460">PC, mobiles, TV</text>
+            <rect x="550" y="392" width="200" height="86" rx="4"/><text class="t" x="650" y="431">AdGuard Home</text><text x="650" y="451">filtrage + DHCP</text>
+            <rect x="810" y="392" width="190" height="86" rx="4"/><text class="t" x="905" y="431">Unbound</text><text x="905" y="451">résolveur DNSSEC</text>
+            <path class="flow" d="M200 109 L253 109"/><polygon class="head" points="253,104.5 253,113.5 260,109"/>
+            <path class="flow" d="M450 109 L543 109"/><polygon class="head" points="543,104.5 543,113.5 550,109"/>
+            <path class="flow" d="M750 109 L803 109"/><polygon class="head" points="803,104.5 803,113.5 810,109"/>
+            <path class="flow private" d="M200 229 L253 229"/><polygon class="head private" points="253,224.5 253,233.5 260,229"/>
+            <path class="flow private" d="M450 229 L543 229"/><polygon class="head private" points="543,224.5 543,233.5 550,229"/>
+            <path class="flow private" d="M355 263 L355 415 L543 415"/><polygon class="head private" points="543,410.5 543,419.5 550,415"/>
+            <text class="private-label" x="370" y="403" text-anchor="start">port DNS seul</text>
+            <path class="flow" d="M200 455 L543 455"/><polygon class="head" points="543,450.5 543,459.5 550,455"/>
+            <path class="flow" d="M750 435 L803 435"/><polygon class="head" points="803,430.5 803,439.5 810,435"/>
+          </g>
+        </svg>
+        <svg class="tall" viewBox="-10 0 360 812" role="img" aria-labelledby="archt-t archt-d">
+          <title id="archt-t">Schéma des flux d’accès au homelab</title>
+          <desc id="archt-d">Accès public&nbsp;: Internet, Cloudflare DNS, Nginx Proxy Manager, puis conteneurs LXC sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale pour administrer Proxmox et joindre le port DNS du nœud Orange Pi. Le réseau local utilise AdGuard Home puis Unbound sur l’Orange Pi.</desc>
+          <g text-anchor="middle">
+            <rect x="4" y="4" width="156" height="60" rx="4"/><text class="t" x="82" y="30">Internet</text><text x="82" y="50">Accès public</text>
+            <rect x="178" y="4" width="156" height="60" rx="4"/><text class="t" x="256" y="30">Appareils nomades</text><text x="256" y="50">hors du foyer</text>
+            <rect x="4" y="96" width="156" height="60" rx="4"/><text class="t" x="82" y="122">Cloudflare DNS</text><text x="82" y="142">Résolution proxy</text>
+            <rect x="178" y="96" width="156" height="60" rx="4"/><text class="t" x="256" y="122">Tailscale</text><text x="256" y="142">VPN WireGuard</text>
+            <rect class="node" x="4" y="192" width="322" height="258" rx="6"/><text class="t" x="20" y="219" text-anchor="start">Nœud Proxmox</text><text x="20" y="238" text-anchor="start">Ryzen 7 5700U</text>
+            <rect x="14" y="256" width="162" height="60" rx="4"/><text class="t" x="95" y="282">Nginx Proxy Manager</text><text x="95" y="302">reverse proxy</text>
+            <rect x="190" y="256" width="126" height="60" rx="4"/><text class="t" x="253" y="282">Administration</text><text x="253" y="302">SSH, PVE</text>
+            <rect x="14" y="376" width="162" height="60" rx="4"/><text class="t" x="95" y="402">Conteneurs LXC</text><text x="95" y="422">11 actifs</text>
+            <rect class="node" x="4" y="482" width="322" height="226" rx="6"/><text class="t" x="20" y="509" text-anchor="start">Nœud réseau</text><text x="20" y="528" text-anchor="start">Orange Pi Zero 3</text>
+            <rect x="14" y="634" width="302" height="60" rx="4"/><text class="t" x="165" y="660">Unbound</text><text x="165" y="680">résolveur DNSSEC</text>
+            <rect x="14" y="546" width="302" height="60" rx="4"/><text class="t" x="165" y="572">AdGuard Home</text><text x="165" y="592">filtrage + DHCP</text>
+            <rect x="14" y="742" width="302" height="60" rx="4"/><text class="t" x="165" y="768">Réseau local</text><text x="165" y="788">PC, mobiles, TV</text>
+            <path class="flow" d="M148 64 L148 89"/><polygon class="head" points="143.5,89 152.5,89 148,96"/>
+            <path class="flow private" d="M256 64 L256 89"/><polygon class="head private" points="251.5,89 260.5,89 256,96"/>
+            <path class="flow" d="M148 156 L148 249"/><polygon class="head" points="143.5,249 152.5,249 148,256"/>
+            <path class="flow private" d="M253 156 L253 249"/><polygon class="head private" points="248.5,249 257.5,249 253,256"/>
+            <path class="flow" d="M95 316 L95 369"/><polygon class="head" points="90.5,369 99.5,369 95,376"/>
+            <path class="flow private" d="M334 126 L342 126 L342 576 L323 576"/><polygon class="head private" points="323,571.5 323,580.5 316,576"/>
+            <text class="private-label" x="322" y="536" text-anchor="end">port DNS seul</text>
+            <path class="flow" d="M165 606 L165 627"/><polygon class="head" points="160.5,627 169.5,627 165,634"/>
+            <path class="flow" d="M14 772 L-4 772 L-4 576 L7 576"/><polygon class="head" points="7,571.5 7,580.5 14,576"/>
+          </g>
+        </svg>
+        </div>
+        <figcaption>Trait plein&nbsp;: accès public ou local. Pointillé vert&nbsp;: tunnel chiffré. Politique d’accès&nbsp;: jeux publics, administration par VPN.</figcaption>
+      </figure>
+      <div class="block">
+        <h3>Choix d’architecture</h3>
+        <table class="stack decisions">
+          <thead>
+            <tr><th scope="col">Problème</th><th scope="col">Choix</th><th scope="col">Résultat</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row" data-label="Problème">Rendre un service joignable depuis Internet sans exposer l’administration</th>
+            <td data-label="Choix">Cloudflare DNS et Nginx Proxy Manager pour l’accès public, Tailscale pour l’administration</td>
+            <td class="strong" data-label="Résultat">Aucun port d’administration (SSH, Proxmox) ouvert sur la box</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Problème">Éviter qu’une panne touche tous les services</th>
+            <td data-label="Choix">Un conteneur LXC indépendant par outil</td>
+            <td class="strong" data-label="Résultat">Pannes compartimentées et ressources du serveur mieux utilisées</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Problème">Filtrer publicités, trackers et domaines malveillants pour tout le foyer</th>
+            <td data-label="Choix">Un serveur DNS dédié, sur un nœud distinct de l’hyperviseur</td>
+            <td class="strong" data-label="Résultat">1&nbsp;504 requêtes bloquées sur 12&nbsp;437 en 24&nbsp;h, sans rien installer sur les appareils</td>
+          </tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SERVICES -->
-  <section id="services" class="section-left">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="services_eyebrow">Administration système & Réseau</span>
-      <h2 data-i18n="services_title">Les services que j'héberge.</h2>
-      <p class="body-text" data-i18n="services_desc">J'ai fait le choix de virtualiser chaque outil dans des conteneurs LXC indépendants afin de compartimenter les pannes et d'optimiser les ressources de mon serveur.</p>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento-card reveal">
-        <span class="tag red" data-i18n="tag_public">Exposé publiquement</span>
-        <h3>Pelican Panel</h3>
-        <p data-i18n="pelican_panel_desc">Interface d'administration de mon infrastructure de serveurs de jeux Minecraft et Satisfactory.</p>
+    <section id="noeuds">
+      <h2>Deux nœuds physiques</h2>
+      <div class="pair block">
+        <div>
+          <figure>
+          <a class="shot" href="assets/images/web/mini-pc.webp">
+            <img src="assets/images/web/mini-pc.webp" width="1040" height="780" loading="lazy" decoding="async" alt="Mini PC noir posé sur un bureau, voyant d’alimentation allumé">
+          </a>
+          <figcaption>Compact et économe, pour une virtualisation 24/7.</figcaption>
+        </figure>
+          <h3>Nœud Proxmox</h3>
+          <dl class="specs">
+            <div>
+              <dt>Processeur</dt>
+              <dd>AMD Ryzen 7 5700U<span>8 cœurs, 16 threads</span></dd>
+            </div>
+            <div>
+              <dt>Mémoire</dt>
+              <dd>32&nbsp;Go</dd>
+            </div>
+            <div>
+              <dt>Stockage</dt>
+              <dd>SSD NVMe 1&nbsp;To</dd>
+            </div>
+            <div>
+              <dt>Rôle</dt>
+              <dd>Hyperviseur Proxmox VE, 11 conteneurs</dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <figure>
+          <a class="shot" href="assets/images/web/orange-pi.webp">
+            <img src="assets/images/web/orange-pi.webp" width="1040" height="780" loading="lazy" decoding="async" alt="Orange Pi Zero 3 sous un dissipateur noir, câble Ethernet branché">
+          </a>
+          <figcaption>Sobre, pour le DNS et le routage Tailscale 24/7.</figcaption>
+        </figure>
+          <h3>Nœud réseau</h3>
+          <dl class="specs">
+            <div>
+              <dt>Processeur</dt>
+              <dd>Allwinner H618<span>Orange Pi Zero 3</span></dd>
+            </div>
+            <div>
+              <dt>Mémoire</dt>
+              <dd>1&nbsp;Go</dd>
+            </div>
+            <div>
+              <dt>Système</dt>
+              <dd>Armbian 26.11</dd>
+            </div>
+            <div>
+              <dt>Rôle</dt>
+              <dd>AdGuard Home, Unbound, Tailscale</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-      <div class="bento-card reveal delay-1">
-        <span class="tag green" data-i18n="tag_vpn">Protégé par VPN</span>
-        <h3>Pelican Wings</h3>
-        <p data-i18n="pelican_wings_desc">Agent d'exécution qui lance et gère les serveurs de jeux pilotés depuis Pelican Panel.</p>
+      <div class="block">
+        <figure>
+          <a class="shot" href="assets/images/web/proxmox.webp">
+            <img src="assets/images/web/proxmox.webp" width="599" height="327" loading="lazy" decoding="async" alt="Proxmox VE&nbsp;: liste des 11 conteneurs LXC actifs, avec leur usage du disque, de la mémoire et du processeur">
+          </a>
+          <figcaption>Les 11 conteneurs actifs dans Proxmox VE, 22&nbsp;décembre 2026.</figcaption>
+        </figure>
       </div>
-      <div class="bento-card reveal delay-2">
-        <span class="tag green" data-i18n="tag_vpn">Protégé par VPN</span>
-        <h3>Nginx Proxy Manager</h3>
-        <p data-i18n="npm_desc">Gestionnaire de routage. Il sécurise mes connexions externes, configure mes hôtes virtuels et gère automatiquement mes certificats SSL Let's Encrypt.</p>
+    </section>
+
+    <section id="services">
+      <h2>Services hébergés</h2>
+      <p class="lead">Chaque outil a son propre conteneur LXC, pour compartimenter les pannes.</p>
+      <div class="block">
+        <table class="stack services">
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">Rôle</th><th scope="col">Accès</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">Pelican Panel</th>
+            <td>Interface d’administration des serveurs de jeux Minecraft et Satisfactory</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Pelican Wings</th>
+            <td>Agent qui lance et gère les serveurs de jeux pilotés depuis Pelican Panel</td>
+            <td><span class="access public"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>Jeux&nbsp;: public</span><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Nginx Proxy Manager</th>
+            <td>Reverse proxy&nbsp;: hôtes virtuels et certificats Let’s Encrypt automatisés</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Proxmox Backup Server</th>
+            <td>Sauvegardes incrémentales et dédupliquées des machines virtuelles et des conteneurs LXC</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Beszel</th>
+            <td>Supervision de la santé du serveur, de ses ressources et de son activité réseau</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Glance</th>
+            <td>Tableau de bord, page d’accueil du homelab</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Immich</th>
+            <td>Alternative auto-hébergée à Google Photos&nbsp;: stockage intensif et traitement d’images par IA locale</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Filebrowser</th>
+            <td>Navigation, gestion et partage de fichiers distants depuis le navigateur</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Speedtest-tracker</th>
+            <td>Historique automatisé du débit et de la stabilité de la connexion Internet</td>
+            <td><span class="access private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Réseau local et VPN</span></td>
+          </tr>
+          </tbody>
+        </table>
+        <p class="note">Deux autres conteneurs sont actifs&nbsp;: WordPress et <code>figcraft-server</code>.</p>
       </div>
-      <div class="bento-card reveal">
-        <span class="tag green" data-i18n="tag_vpn">Protégé par VPN</span>
-        <h3>Beszel</h3>
-        <p data-i18n="beszel_desc">Outil de supervision utilisé pour suivre la santé du serveur, ses ressources et son activité réseau.</p>
+      <div class="block">
+        <figure>
+          <a class="shot" href="assets/images/web/nginx-proxy-manager.webp">
+            <img src="assets/images/web/nginx-proxy-manager.webp" width="1088" height="549" loading="lazy" decoding="async" alt="Nginx Proxy Manager&nbsp;: six hôtes en ligne, domaines et destinations masqués">
+          </a>
+          <figcaption>Extrait de Nginx Proxy Manager, décembre 2026. Chaque hôte affiché a un certificat Let’s Encrypt et un accès limité au réseau local.</figcaption>
+        </figure>
       </div>
-      <div class="bento-card reveal delay-1">
-        <span class="tag green" data-i18n="tag_vpn">Protégé par VPN</span>
-        <h3>Proxmox Backup Server</h3>
-        <p data-i18n="pbs_desc">Ma solution de sauvegarde. Je l'ai configurée pour effectuer des sauvegardes incrémentales et dédupliquées de mes machines virtuelles.</p>
+    </section>
+
+    <section id="dns">
+      <h2>Filtrage DNS du réseau</h2>
+      <p class="lead">Un serveur DNS maison bloque publicités, trackers et domaines malveillants pour tous les appareils du foyer, y compris en déplacement.</p>
+      <figure>
+        <div class="diagram">
+        <svg class="wide" viewBox="0 0 1030 250" role="img" aria-labelledby="dnsw-t dnsw-d">
+          <title id="dnsw-t">Schéma du filtrage DNS</title>
+          <desc id="dnsw-d">Les appareils du réseau, directement, et les appareils nomades, via Tailscale, interrogent AdGuard Home. AdGuard Home transmet à Unbound, qui résout depuis les serveurs DNS racine. AdGuard Home et Unbound tournent sur l’Orange Pi Zero 3.</desc>
+          <g text-anchor="middle">
+            <rect class="node" x="290" y="10" width="500" height="170" rx="6"/><text class="t" x="306" y="37" text-anchor="start">Orange Pi Zero 3</text><text x="306" y="56" text-anchor="start">Requête filtrée, puis résolue localement</text>
+            <rect x="10" y="82" width="190" height="72" rx="4"/><text class="t" x="105" y="114">Réseau local</text><text x="105" y="134">PC, mobiles, TV</text>
+            <rect x="310" y="82" width="200" height="72" rx="4"/><text class="t" x="410" y="114">AdGuard Home</text><text x="410" y="134">filtrage + DHCP</text>
+            <rect x="580" y="82" width="190" height="72" rx="4"/><text class="t" x="675" y="114">Unbound</text><text x="675" y="134">résolveur DNSSEC</text>
+            <rect x="860" y="82" width="160" height="72" rx="4"/><text class="t" x="940" y="114">Internet</text><text x="940" y="134">DNS racine</text>
+            <rect x="10" y="178" width="190" height="66" rx="4"/><text class="t" x="105" y="207">Appareils nomades</text><text x="105" y="227">via Tailscale</text>
+            <path class="flow" d="M200 118 L303 118"/><polygon class="head" points="303,113.5 303,122.5 310,118"/>
+            <path class="flow" d="M510 118 L573 118"/><polygon class="head" points="573,113.5 573,122.5 580,118"/>
+            <path class="flow" d="M770 118 L853 118"/><polygon class="head" points="853,113.5 853,122.5 860,118"/>
+            <path class="flow private" d="M200 211 L410 211 L410 161"/><polygon class="head private" points="405.5,161 414.5,161 410,154"/>
+          </g>
+        </svg>
+        <svg class="tall" viewBox="0 0 350 424" role="img" aria-labelledby="dnst-t dnst-d">
+          <title id="dnst-t">Schéma du filtrage DNS</title>
+          <desc id="dnst-d">Les appareils du réseau, directement, et les appareils nomades, via Tailscale, interrogent AdGuard Home. AdGuard Home transmet à Unbound, qui résout depuis les serveurs DNS racine. AdGuard Home et Unbound tournent sur l’Orange Pi Zero 3.</desc>
+          <g text-anchor="middle">
+            <rect x="4" y="4" width="162" height="60" rx="4"/><text class="t" x="85" y="30">Réseau local</text><text x="85" y="50">PC, mobiles, TV</text>
+            <rect x="180" y="4" width="162" height="60" rx="4"/><text class="t" x="261" y="30">Appareils nomades</text><text x="261" y="50">via Tailscale</text>
+            <rect class="node" x="4" y="104" width="338" height="228" rx="6"/><text class="t" x="20" y="131" text-anchor="start">Orange Pi Zero 3</text><text x="20" y="150" text-anchor="start">filtrage puis résolution</text>
+            <rect x="18" y="166" width="310" height="60" rx="4"/><text class="t" x="173" y="192">AdGuard Home</text><text x="173" y="212">filtrage + DHCP</text>
+            <rect x="18" y="258" width="310" height="60" rx="4"/><text class="t" x="173" y="284">Unbound</text><text x="173" y="304">résolveur DNSSEC</text>
+            <rect x="18" y="360" width="310" height="60" rx="4"/><text class="t" x="173" y="386">Internet</text><text x="173" y="406">DNS racine</text>
+            <path class="flow" d="M56 64 L56 84 L230 84 L230 159"/><polygon class="head" points="225.5,159 234.5,159 230,166"/>
+            <path class="flow private" d="M290 64 L290 159"/><polygon class="head private" points="285.5,159 294.5,159 290,166"/>
+            <path class="flow" d="M173 226 L173 251"/><polygon class="head" points="168.5,251 177.5,251 173,258"/>
+            <path class="flow" d="M173 318 L173 353"/><polygon class="head" points="168.5,353 177.5,353 173,360"/>
+          </g>
+        </svg>
+        </div>
+      </figure>
+      <div class="block">
+        <h3>Mise en œuvre</h3>
+        <dl class="defs">
+          <div>
+            <dt>AdGuard Home</dt>
+            <dd>Serveur DNS et DHCP du réseau. Des baux statiques donnent une adresse fixe à chaque service.</dd>
+          </div>
+          <div>
+            <dt>Unbound</dt>
+            <dd>Résolveur récursif local avec validation DNSSEC, configuré en amont d’AdGuard Home sur <code>127.0.0.1:5335</code>.</dd>
+          </div>
+          <div>
+            <dt>Listes HaGeZi</dt>
+            <dd>Pro++, TIF Mini, Apple Tracker et LG webOS, mises à jour automatiquement. TIF Mini est choisie pour tenir dans 1&nbsp;Go de RAM. Une liste d’autorisation corrige les faux positifs.</dd>
+          </div>
+          <div>
+            <dt>Empreinte mémoire</dt>
+            <dd>Environ 150&nbsp;Mo pour AdGuard Home, toutes règles chargées.</dd>
+          </div>
+        </dl>
       </div>
-      <div class="bento-card reveal delay-2">
-        <span class="tag green" data-i18n="tag_vpn">Protégé par VPN</span>
-        <h3>Immich</h3>
-        <p data-i18n="immich_desc">Une alternative à Google Photos que j'auto-héberge. Cela me permet de tester la gestion de stockage intensif et le traitement d'images par IA locale.</p>
+      <div class="block">
+        <h3>Mesures</h3>
+        <dl class="figures">
+          <div>
+            <dt>règles de blocage actives</dt>
+            <dd>483&nbsp;605</dd>
+          </div>
+          <div>
+            <dt>requêtes DNS en 24&nbsp;h</dt>
+            <dd>12&nbsp;437</dd>
+          </div>
+          <div>
+            <dt>requêtes bloquées, soit 12&nbsp;%</dt>
+            <dd>1&nbsp;504</dd>
+          </div>
+          <div>
+            <dt>contrôles bloqués, Adblock Test</dt>
+            <dd>444/482</dd>
+          </div>
+        </dl>
       </div>
-      <div class="bento-card reveal delay-1">
-        <span class="tag green" data-i18n="tag_vpn">Protégé par VPN</span>
-        <h3>Filebrowser</h3>
-        <p data-i18n="filebrowser_desc">Une interface web allégée et ultra-rapide pour la gestion, le partage et la navigation dans mes fichiers distants en toute sécurité.</p>
+      <div class="block">
+        <figure>
+          <a class="shot" href="assets/images/web/adguard-stats.webp">
+            <img src="assets/images/web/adguard-stats.webp" width="1135" height="250" loading="lazy" decoding="async" alt="AdGuard Home&nbsp;: 12&nbsp;437 requêtes DNS et 1&nbsp;504 annonces bloquées sur 24 heures">
+          </a>
+          <figcaption>Statistiques AdGuard Home sur 24&nbsp;heures.</figcaption>
+        </figure>
       </div>
-      <div class="bento-card reveal delay-2">
-        <span class="tag green" data-i18n="tag_vpn">Protégé par VPN</span>
-        <h3>Speedtest-tracker</h3>
-        <p data-i18n="speedtest_desc">Un outil automatisé que j'ai mis en place pour générer un historique constant de la stabilité et du débit de ma connexion internet.</p>
+      <div class="bench block">
+        <div>
+          <h3 id="bench-title">Blocage par catégorie</h3>
+          <table class="bars" aria-labelledby="bench-title">
+            <thead>
+              <tr><th scope="col">Catégorie</th><th scope="col"><span class="visually-hidden">Proportion</span></th><th scope="col" class="num">Bloqués</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Mesure d’audience</th><td class="bar"><i style="--v:100%"></i></td><td class="num mono">67/67</td></tr>
+              <tr><th scope="row">Suivi d’erreurs</th><td class="bar"><i style="--v:100%"></i></td><td class="num mono">15/15</td></tr>
+              <tr><th scope="row">Hôtes à risque</th><td class="bar"><i style="--v:100%"></i></td><td class="num mono">14/14</td></tr>
+              <tr><th scope="row">Télémétrie constructeurs</th><td class="bar"><i style="--v:99%"></i></td><td class="num mono">68/69</td></tr>
+              <tr><th scope="row">Publicité</th><td class="bar"><i style="--v:98%"></i></td><td class="num mono">157/160</td></tr>
+              <tr><th scope="row">Traceurs sociaux</th><td class="bar"><i style="--v:96%"></i></td><td class="num mono">47/49</td></tr>
+              <tr><th scope="row">Pistage et empreinte</th><td class="bar"><i style="--v:94%"></i></td><td class="num mono">30/32</td></tr>
+              <tr><th scope="row">Tests A/B</th><td class="bar"><i style="--v:86%"></i></td><td class="num mono">6/7</td></tr>
+              <tr><th scope="row">Publicité vidéo</th><td class="bar"><i style="--v:82%"></i></td><td class="num mono">14/17</td></tr>
+              <tr><th scope="row">Réseaux d’affiliation</th><td class="bar"><i style="--v:65%"></i></td><td class="num mono">15/23</td></tr>
+              <tr><th scope="row">Suivi de courriels et chat</th><td class="bar"><i style="--v:64%"></i></td><td class="num mono">9/14</td></tr>
+              <tr><th scope="row">Gestion du consentement</th><td class="bar"><i style="--v:13%"></i></td><td class="num mono">2/15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <figure>
+          <a class="shot" href="assets/images/web/adblock-score.webp">
+            <img src="assets/images/web/adblock-score.webp" width="463" height="584" loading="lazy" decoding="async" alt="Adblock Test&nbsp;: score de protection de 89&nbsp;%, 444 contrôles bloqués et 38 accessibles">
+          </a>
+          <figcaption>Score calculé par Adblock Test&nbsp;: 89&nbsp;%. Ce qui passe encore&nbsp;: surtout la gestion du consentement, le suivi de courriels et l’affiliation.</figcaption>
+        </figure>
+        </div>
       </div>
-    </div>
-
-    <!-- Image NPM (Réseau) -->
-    <div class="media-container npm-media reveal">
-      <img src="assets/images/mini-pc/npm-dashboard.png" alt="Tableau de bord Nginx Proxy Manager" id="img-npm-alt" loading="lazy" decoding="async">
-      <div class="image-caption" data-i18n="npm_caption">Configuration de Nginx Proxy Manager : gestion du routage DNS et génération automatisée de certificats SSL Let's Encrypt.</div>
-    </div>
-  </section>
-
-  <!-- FILTRAGE DNS -->
-  <section id="dns">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="dns_eyebrow">Réseau & Confidentialité</span>
-      <h2 data-i18n="dns_title">Filtrage DNS du réseau.</h2>
-      <p class="lead" data-i18n="dns_lead">Un serveur DNS maison qui bloque publicités, trackers et domaines malveillants pour tous les appareils du foyer, sans rien installer sur chacun d'eux.</p>
-    </div>
-
-    <!-- Schéma SVG -->
-    <div class="media-container arch-svg reveal delay-1">
-      <svg viewBox="0 0 900 270" role="img" aria-label="Schéma du filtrage DNS : appareils, AdGuard Home, Unbound, Internet">
-        <defs>
-          <marker id="arrow-dns" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#86868b"/></marker>
-        </defs>
-        <g font-family="Inter, sans-serif" text-anchor="middle">
-          <rect x="245" y="12" width="470" height="108" stroke-dasharray="4 4" />
-          <text x="480" y="138" font-size="11" letter-spacing="1.3">ORANGE PI ZERO 3</text>
-
-          <rect x="20" y="34" width="190" height="66" />
-          <text x="115" y="62" font-size="14" fill="#f5f5f7" data-i18n="svg_dns_devices">Appareils du réseau</text>
-          <text x="115" y="81" font-size="11" data-i18n="svg_dns_devices_sub">PC, mobiles, TV</text>
-
-          <rect x="260" y="34" width="200" height="66" />
-          <text x="360" y="62" font-size="14" fill="#f5f5f7">AdGuard Home</text>
-          <text x="360" y="81" font-size="11" data-i18n="svg_dns_filter_sub">Filtrage + DHCP</text>
-
-          <rect x="510" y="34" width="190" height="66" />
-          <text x="605" y="62" font-size="14" fill="#f5f5f7">Unbound</text>
-          <text x="605" y="81" font-size="11" data-i18n="svg_dns_resolver_sub">Résolveur DNSSEC</text>
-
-          <rect x="750" y="34" width="130" height="66" />
-          <text x="815" y="62" font-size="14" fill="#f5f5f7">Internet</text>
-          <text x="815" y="81" font-size="11" data-i18n="svg_dns_internet_sub">DNS racine</text>
-
-          <path d="M210 67 H255" fill="none" marker-end="url(#arrow-dns)"/>
-          <path d="M460 67 H505" fill="none" marker-end="url(#arrow-dns)"/>
-          <path d="M700 67 H745" fill="none" marker-end="url(#arrow-dns)"/>
-
-          <rect x="20" y="170" width="190" height="66" />
-          <text x="115" y="198" font-size="14" fill="#f5f5f7" data-i18n="svg_dns_remote">Appareils nomades</text>
-          <text x="115" y="217" font-size="11" data-i18n="svg_dns_remote_sub">Via Tailscale</text>
-
-          <path d="M210 203 H360 V104" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-dns)"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento-card wide reveal">
-        <span class="tag green" data-i18n="tag_lan">Réseau local & VPN</span>
-        <h3>AdGuard Home</h3>
-        <p data-i18n="dns_adguard_desc">Serveur DNS et DHCP de mon réseau. Il bloque publicités, trackers, télémétrie et domaines malveillants pour tous mes appareils, et attribue des adresses fixes à mes services grâce aux baux statiques.</p>
+      <div class="pair block">
+        <figure>
+          <a class="shot" href="assets/images/web/adguard-lists.webp">
+            <img src="assets/images/web/adguard-lists.webp" width="1095" height="440" loading="lazy" decoding="async" alt="Les quatre listes HaGeZi actives dans AdGuard Home, avec leur nombre de règles">
+          </a>
+          <figcaption>Listes de blocage actives, 21&nbsp;novembre 2026.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="assets/images/web/adblock-categories.webp">
+            <img src="assets/images/web/adblock-categories.webp" width="1211" height="765" loading="lazy" decoding="async" alt="Détail du test par module et par catégorie">
+          </a>
+          <figcaption>Détail d’origine du test, repris dans le tableau ci-dessus.</figcaption>
+        </figure>
       </div>
-      <div class="bento-card reveal delay-1">
-        <h3>Unbound</h3>
-        <p data-i18n="dns_unbound_desc">Résolveur récursif local avec validation DNSSEC : mes requêtes ne dépendent d'aucun DNS public tiers.</p>
+    </section>
+
+    <section id="securite">
+      <h2>Mesures de sécurité</h2>
+      <p class="lead">Un serveur relié à Internet comporte des risques. Voici les règles que je m’impose.</p>
+      <dl class="defs block">
+        <div>
+          <dt>Accès distant par VPN</dt>
+          <dd>Aucun port d’administration (SSH, Proxmox) n’est ouvert sur ma box. Tout accès distant passe par un tunnel WireGuard, géré avec Tailscale, selon une approche Zero Trust.</dd>
+        </div>
+        <div>
+          <dt>Double authentification et clés SSH</dt>
+          <dd>Double authentification (TOTP) sur tous les panneaux de contrôle. Connexion root par mot de passe désactivée au profit de clés SSH.</dd>
+        </div>
+        <div>
+          <dt>Fail2ban</dt>
+          <dd>Bannit automatiquement les adresses IP qui tentent une attaque par force brute sur les services exposés.</dd>
+        </div>
+        <div>
+          <dt>Serveur DNS durci</dt>
+          <dd>Pare-feu UFW restrictif&nbsp;: joignable depuis le réseau local et le VPN seulement. SSH par clé uniquement, mises à jour de sécurité automatiques.</dd>
+        </div>
+        <div>
+          <dt>Accès DNS limité à un port</dt>
+          <dd>Pour les appareils nomades, la politique d’accès Tailscale (ACL) n’autorise que le port DNS vers le serveur.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="supervision">
+      <h2>Supervision et sauvegardes</h2>
+      <div class="pair block">
+        <dl class="specs">
+          <div>
+            <dt>Beszel</dt>
+            <dd>Couplé à l’API de Proxmox pour suivre la santé du serveur au quotidien<span>CPU, RAM, disques, températures, réseau</span></dd>
+          </div>
+          <div>
+            <dt>Backup Server</dt>
+            <dd>Sauvegardes incrémentales et dédupliquées<span>Machines virtuelles et conteneurs LXC</span></dd>
+          </div>
+          <div>
+            <dt>Speedtest</dt>
+            <dd>Débit et stabilité de la connexion Internet<span>Historique automatisé</span></dd>
+          </div>
+        </dl>
+        <figure>
+          <a class="shot" href="assets/images/web/beszel-cpu.webp">
+            <img src="assets/images/web/beszel-cpu.webp" width="676" height="283" loading="lazy" decoding="async" alt="Courbe d’utilisation du processeur dans Beszel, sous 12&nbsp;%">
+          </a>
+          <figcaption>Charge du processeur en temps réel dans Beszel.</figcaption>
+        </figure>
       </div>
-      <div class="bento-card reveal">
-        <h3 data-i18n="dns_lists_title">Listes de blocage HaGeZi</h3>
-        <p data-i18n="dns_lists_desc">Listes maintenues par la communauté (publicités, trackers, menaces), mises à jour automatiquement. Les faux positifs sont corrigés avec une liste d'autorisation.</p>
+    </section>
+
+    <section id="futur">
+      <h2>Évolutions prévues</h2>
+      <div class="block">
+        <table class="stack decisions">
+          <thead>
+            <tr><th scope="col">Objectif</th><th scope="col">Projet</th><th scope="col">Mise en œuvre prévue</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row" data-label="Objectif">Masquer mon adresse IP résidentielle lorsque j’expose un service</th>
+            <td class="strong" data-label="Projet">Serveur relais (VPS)</td>
+            <td data-label="Mise en œuvre prévue">Un VPS distant placé en frontal</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Objectif">Pratiquer la redondance matérielle et sécuriser les données familiales</th>
+            <td class="strong" data-label="Projet">NAS personnel</td>
+            <td data-label="Mise en œuvre prévue">TrueNAS avec une grappe RAID de 2&nbsp;disques (4&nbsp;To)</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Objectif">Supporter la charge des futurs conteneurs</th>
+            <td class="strong" data-label="Projet">Mise à niveau du serveur</td>
+            <td data-label="Mise en œuvre prévue">Mémoire portée à 64&nbsp;Go et disques NVMe supplémentaires</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Objectif">Expérimenter l’hébergement local de modèles de langage (LLM)</th>
+            <td class="strong" data-label="Projet">Infrastructure IA</td>
+            <td data-label="Mise en œuvre prévue">Une partie des ressources dédiée à Ollama</td>
+          </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="bento-card reveal delay-1">
-        <h3 data-i18n="dns_ts_title">Filtrage en déplacement</h3>
-        <p data-i18n="dns_ts_desc">Mes appareils nomades utilisent ce DNS à travers Tailscale, avec une politique d'accès (ACL) qui n'autorise que le port DNS vers le serveur.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lead">Une question sur cette infrastructure ou sur mon parcours&nbsp;? Écrivez-moi sur LinkedIn.</p>
+      <div class="links">
+        <a class="button primary" href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">Voir mon profil LinkedIn<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg><span class="visually-hidden">(nouvel onglet)</span></a>
+        <a class="button" href="https://github.com/WalV1x/" target="_blank" rel="noopener">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg><span class="visually-hidden">(nouvel onglet)</span></a>
       </div>
-      <div class="bento-card reveal delay-2">
-        <h3 data-i18n="dns_hw_title">Matériel sobre</h3>
-        <p data-i18n="dns_hw_desc">Le tout tourne sur un Orange Pi Zero 3 d'1 Go de RAM : environ 150 Mo pour AdGuard Home avec plus de 500 000 règles chargées.</p>
-      </div>
-    </div>
+    </section>
+  </main>
 
-    <!-- Tableau de bord AdGuard Home -->
-    <div class="media-container reveal delay-1">
-      <img src="assets/images/orange-pi-zero-3/adguard-home-dashboard.png" alt="Tableau de bord AdGuard Home en production" id="img-adguard-alt" loading="lazy" decoding="async" data-i18n-alt="dns_adguard_alt">
-      <div class="image-caption" data-i18n="dns_adguard_caption">Tableau de bord AdGuard Home sur l'Orange Pi Zero 3 (192.168.1.60) : requêtes DNS locales, filtrage actif et Unbound (127.0.0.1:5335) configuré en amont.</div>
-    </div>
+  <footer class="site-footer">
+    <div class="wrap">Conçu et administré par Liandro Gameiro da Silva, HEG-Genève</div>
+  </footer>
 
-    <!-- Nœud Orange Pi : Matériel & Listes HaGeZi -->
-    <div class="media-grid reveal delay-2">
-      <div class="media-container aspect-square">
-        <img src="assets/images/orange-pi-zero-3/orangepi-hardware.jpg" alt="Nœud Réseau physique - Orange Pi Zero 3" id="img-opi-alt" loading="lazy" decoding="async" data-i18n-alt="dns_opi_alt">
-        <div class="image-caption" data-i18n="dns_opi_caption">Nœud Réseau physique : Orange Pi Zero 3 (Allwinner H618, 1 Go RAM) sous Armbian 26.11, assurant le filtrage DNS et le routage Tailscale 24/7.</div>
-      </div>
-      <div class="media-container aspect-square">
-        <img src="assets/images/orange-pi-zero-3/adguard-filter-lists.png" alt="Listes de blocage HaGeZi dans AdGuard Home" id="img-filter-alt" loading="lazy" decoding="async" data-i18n-alt="dns_filter_alt">
-        <div class="image-caption" data-i18n="dns_filter_caption">Listes de blocage HaGeZi actives dans AdGuard Home : Pro++, TIF Mini (calibrée pour la contrainte de 1 Go de RAM), Apple Tracker et LG webOS (~483 000 règles).</div>
-      </div>
-    </div>
-
-    <!-- Résultats et audits d'efficacité -->
-    <div class="dns-test-intro reveal">
-      <span class="eyebrow" data-i18n="dns_audit_eyebrow">Validation & Efficacité</span>
-      <h3 data-i18n="dns_audit_title">Résultats des tests de protection.</h3>
-      <p class="body-text" data-i18n="dns_audit_desc">Mesures d'efficacité du filtrage DNS effectuées via les bancs d'essai de référence Adblock Test et What I Block.</p>
-    </div>
-
-    <div class="media-grid reveal delay-1">
-      <div class="media-container benchmark-media aspect-4-3">
-        <img src="assets/images/orange-pi-zero-3/adblock-test-score.png" alt="Banc d'essai Adblock Test - Score 89%" id="img-adblock-test-alt" loading="lazy" decoding="async" data-i18n-alt="dns_score_alt">
-        <div class="image-caption" data-i18n="dns_score_caption">Banc d'essai Adblock Test : score de protection global de 89% avec 444 requêtes bloquées sur 482 points de contrôle.</div>
-      </div>
-      <div class="media-container benchmark-media aspect-4-3">
-        <img src="assets/images/orange-pi-zero-3/whatiblock-test-score.png" alt="Audit What I Block par catégorie" id="img-whatiblock-alt" loading="lazy" decoding="async" data-i18n-alt="dns_whatiblock_alt">
-        <div class="image-caption" data-i18n="dns_whatiblock_caption">Audit What I Block : blocage à 100% des traceurs d'analyse et erreurs, 99% de la télémétrie constructeurs OEM et 98% des régies publicitaires.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SÉCURITÉ -->
-  <section id="securite">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="sec_eyebrow">Bonnes pratiques</span>
-      <h2 data-i18n="sec_title">Mes mesures de sécurité.</h2>
-      <p class="lead" data-i18n="sec_lead">Gérer un serveur connecté à internet implique des risques. Voici les règles que je m'impose.</p>
-    </div>
-
-    <ul class="clean-list reveal delay-1">
-      <li>
-        <strong data-i18n="sec_zt_title">Réseau Zero-Trust (Tailscale)</strong>
-        <span data-i18n="sec_zt_desc">Je n'ouvre aucun port d'administration (SSH, Proxmox) sur ma box internet. Tout accès distant nécessite une connexion à mon tunnel VPN WireGuard.</span>
-      </li>
-      <li>
-        <strong data-i18n="sec_f2b_title">Prévention d'intrusions (Fail2ban)</strong>
-        <span data-i18n="sec_f2b_desc">J'ai configuré Fail2ban pour bannir automatiquement les adresses IP qui tenteraient de forcer l'accès (brute-force) à mes services exposés.</span>
-      </li>
-      <li>
-        <strong data-i18n="sec_mfa_title">MFA & Gestion des accès</strong>
-        <span data-i18n="sec_mfa_desc">J'impose une double authentification (TOTP) sur tous mes panneaux de contrôle et l'accès Root par mot de passe est désactivé au profit de clés SSH privées.</span>
-      </li>
-      <li>
-        <strong data-i18n="sec_dns_title">Durcissement du serveur DNS</strong>
-        <span data-i18n="sec_dns_desc">Le serveur DNS n'est joignable que depuis mon réseau local et mon VPN grâce à un pare-feu UFW restrictif. La connexion SSH se fait uniquement par clé et les mises à jour de sécurité s'installent automatiquement.</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- SUPERVISION -->
-  <section id="supervision">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="mon_eyebrow">Observabilité</span>
-      <h2 data-i18n="mon_title">Supervision du matériel.</h2>
-      <p class="body-text" data-i18n="mon_desc">J'utilise l'API de Proxmox couplée à <strong>Beszel</strong> pour monitorer la santé de ma machine au quotidien (CPU, RAM, état des disques, températures).</p>
-    </div>
-
-    <!-- Image Beszel -->
-    <div class="media-container monitoring-media reveal delay-1">
-      <img src="assets/images/mini-pc/beszel-dashboard.png" alt="Tableau de bord de monitoring Beszel" id="img-beszel-alt" loading="lazy" decoding="async">
-      <div class="image-caption" data-i18n="mon_caption">Surveillance en temps réel des charges système, du réseau et de l'espace disque via Beszel.</div>
-    </div>
-  </section>
-
-  <!-- FUTUR & APPRENTISSAGES -->
-  <section id="futur" class="section-left">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="fut_eyebrow">Mes prochains projets</span>
-      <h2 data-i18n="fut_title">Évolutions prévues.</h2>
-      <p class="body-text" data-i18n="fut_desc">Mon infrastructure est mon terrain de jeu. Voici ce que je compte y intégrer prochainement :</p>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento-card wide reveal">
-        <h3 data-i18n="fut_vps_title">Serveur Relais (VPS)</h3>
-        <p data-i18n="fut_vps_desc">Je souhaite acquérir un VPS distant qui fera office de bouclier, afin de masquer définitivement mon adresse IP résidentielle lorsque j'expose un service.</p>
-      </div>
-      <div class="bento-card reveal delay-2">
-        <h3 data-i18n="fut_nas_title">NAS Personnel</h3>
-        <p data-i18n="fut_nas_desc">Je compte installer TrueNAS et configurer une grappe RAID de 2 disques (4 To) pour mieux comprendre la redondance matérielle et sécuriser les données familiales.</p>
-      </div>
-      <div class="bento-card reveal">
-        <h3 data-i18n="fut_hw_title">Mise à niveau matérielle</h3>
-        <p data-i18n="fut_hw_desc">J'ai prévu de doubler la mémoire vive de mon serveur (passage à 64 Go) et d'ajouter des disques NVMe pour supporter la charge de mes futurs conteneurs.</p>
-      </div>
-      <div class="bento-card wide reveal delay-1">
-        <h3 data-i18n="fut_ai_title">Infrastructure IA</h3>
-        <p data-i18n="fut_ai_desc">Je m'intéresse de plus en plus à l'hébergement local de modèles de langage (LLM). Je souhaite dédier une partie de mes ressources pour expérimenter avec Ollama.</p>
-      </div>
-    </div>
-
-  </section>
-</main>
-
-<footer>
-  <p><span data-i18n="footer_text">Conçu et administré par Liandro Gameiro da Silva — HEG-Genève</span> · <span id="year">2026</span></p>
-  <div class="footer-links" aria-label="Réseaux professionnels">
-    <a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener noreferrer" data-i18n="footer_linkedin">LinkedIn</a>
-    <a href="https://github.com/WalV1x/" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub</a>
-  </div>
-</footer>
-<a class="back-to-top" href="#hero" aria-label="Retour en haut">↑</a>
-
-<!-- Script pour les animations au scroll et la traduction -->
-<script src="assets/js/script.js" defer></script>
+  <dialog class="viewer" aria-label="Image agrandie">
+    <form method="dialog"><button>Fermer<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></form>
+    <div class="pan" tabindex="0" role="group" aria-label="Image, défilement horizontal possible"><img alt=""></div>
+  </dialog>
 </body>
 </html>
