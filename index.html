@@ -80,7 +80,7 @@
       <p class="author"><strong>Liandro Gameiro da Silva</strong>Bachelor en informatique de gestion<br>HEG-Genève, 2024–2028<br><a href="https://www.linkedin.com/in/lndr/" target="_blank" rel="noopener">LinkedIn&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a><br><a href="https://github.com/WalV1x/" target="_blank" rel="noopener">GitHub&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
       <div class="body">
         <h1>Homelab Proxmox&nbsp;: virtualisation, réseau et sécurité</h1>
-        <p>Depuis janvier 2026, je monte cette infrastructure avec une aide importante de l’IA, pour apprendre l’administration système et réseau par la pratique. Cette page décrit ce qui tourne, les choix faits et ce qui reste à améliorer.</p>
+        <p>Depuis janvier 2026, je monte cette infrastructure et ce site avec l’aide de l’IA, pour apprendre l’administration système et réseau par la pratique. Cette page décrit ce qui tourne, les choix faits et ce qui reste à améliorer.</p>
         <dl id="overview">
           <div><dt>Hyperviseur</dt><dd>Proxmox VE · Ryzen 7 5700U · 32&nbsp;Go de RAM · 1&nbsp;To NVMe</dd></div>
           <div><dt>Conteneurs</dt><dd>11 conteneurs LXC, un par outil</dd></div>
@@ -100,13 +100,13 @@
         <div class="diagram">
         <svg class="wide" viewBox="0 0 1030 590" role="img" aria-labelledby="archw-t archw-d">
           <title id="archw-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archw-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et FigCraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archw-d">Accès depuis Internet&nbsp;: le trafic passe par un tunnel Cloudflare vers WordPress, restreint par Cloudflare Access, et FigCraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
             <rect class="node" x="530" y="10" width="490" height="350"/><text class="t" x="546" y="37" text-anchor="start">Nœud Proxmox</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
             <rect class="node" x="530" y="390" width="240" height="190"/><text class="t" x="546" y="417" text-anchor="start">Nœud réseau</text><text x="546" y="436" text-anchor="start">Orange Pi Zero 3</text>
-            <rect x="10" y="75" width="190" height="166"/><text class="t" x="105" y="154">Internet</text><text x="105" y="174">Accès public</text>
+            <rect x="10" y="75" width="190" height="166"/><text class="t" x="105" y="154">Internet</text><text x="105" y="174">visiteurs</text>
             <rect x="260" y="75" width="190" height="68"/><text class="t" x="355" y="105">Tunnel Cloudflare</text><text x="355" y="125">sites web</text>
-            <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, FigCraft</text><text x="775" y="125">2 conteneurs LXC</text>
+            <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, FigCraft</text><text x="775" y="125">WordPress&nbsp;: Cloudflare Access</text>
             <rect x="260" y="173" width="190" height="68"/><text class="t" x="355" y="203">playit.gg</text><text x="355" y="223">tunnel de jeu</text>
             <rect x="550" y="173" width="450" height="68"/><text class="t" x="775" y="203">Serveurs de jeux</text><text x="775" y="223">Minecraft, Satisfactory</text>
             <rect x="10" y="271" width="190" height="68"/><text class="t" x="105" y="301">Appareils nomades</text><text x="105" y="321">hors du foyer</text>
@@ -131,9 +131,9 @@
         </svg>
         <svg class="tall" viewBox="-10 0 360 880" role="img" aria-labelledby="archt-t archt-d">
           <title id="archt-t">Schéma des flux d’accès au homelab</title>
-          <desc id="archt-d">Accès public&nbsp;: Internet passe par un tunnel Cloudflare vers WordPress et FigCraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
+          <desc id="archt-d">Accès depuis Internet&nbsp;: le trafic passe par un tunnel Cloudflare vers WordPress, restreint par Cloudflare Access, et FigCraft, et par playit.gg vers les serveurs Minecraft et Satisfactory, sur le nœud Proxmox. Accès privé&nbsp;: les appareils distants passent par le VPN Tailscale vers Nginx Proxy Manager et les interfaces privées, et vers le DNS du nœud Orange Pi. Le réseau local interroge AdGuard Home, sur l’Orange Pi, qui transmet à Cloudflare et Quad9.</desc>
           <g text-anchor="middle">
-            <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">Accès public</text>
+            <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">visiteurs</text>
             <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Tunnel Cloudflare</text><text x="82" y="142">sites web</text>
             <rect x="170" y="96" width="156" height="60"/><text class="t" x="248" y="122">playit.gg</text><text x="248" y="142">tunnel de jeu</text>
             <rect class="node" x="4" y="188" width="322" height="232"/><text class="t" x="20" y="215" text-anchor="start">Nœud Proxmox</text><text x="20" y="234" text-anchor="start">Ryzen 7 5700U</text>
@@ -161,7 +161,7 @@
           </g>
         </svg>
         </div>
-        <figcaption>Trait plein&nbsp;: chemin public ou local. Pointillé vert&nbsp;: VPN. Depuis le réseau local, les interfaces privées passent aussi par Nginx Proxy Manager.</figcaption>
+        <figcaption>WordPress est restreint par Cloudflare Access. Trait plein&nbsp;: Internet ou réseau local. Pointillé vert&nbsp;: VPN. Depuis le réseau local, les interfaces privées passent aussi par Nginx Proxy Manager.</figcaption>
       </figure>
       <div class="full">
         <table role="table" class="choices stack">
@@ -220,7 +220,7 @@
             <tr role="row">
               <th role="rowheader" scope="row">Processeur</th>
               <td role="cell" data-label="Nœud Proxmox"><span>AMD Ryzen 7 5700U, 8 cœurs, 16 threads</span></td>
-              <td role="cell" data-label="Nœud réseau"><span>Allwinner H618</span></td>
+              <td role="cell" data-label="Nœud réseau"><span>Allwinner H618, 4 cœurs Cortex-A53</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Mémoire</th>
@@ -260,7 +260,7 @@
     <section id="services">
       <h2>Services</h2>
       <div class="body">
-        <p>Chaque outil a son propre conteneur LXC sur le nœud Proxmox.</p>
+        <p>Chaque outil a son propre conteneur LXC sur le nœud Proxmox. Les sites WordPress partagent le même, sous Docker.</p>
       </div>
       <div class="full">
         <table role="table" class="services stack">
@@ -286,7 +286,7 @@
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">FigCraft</th>
-              <td role="cell" data-label="Rôle"><span>Alternative à Figma sans abonnement, pour mes amis et moi. Projet open source existant, dont j’ai monté le serveur avec l’aide de l’IA et de la <a href="https://craft.wiki/apps/figcraft/live-sessions/" target="_blank" rel="noopener">documentation&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></span></td>
+              <td role="cell" data-label="Rôle"><span>Alternative à Figma sans abonnement, pour mes amis et moi. Projet open source existant, dont j’ai monté le serveur à partir de la <a href="https://craft.wiki/apps/figcraft/live-sessions/" target="_blank" rel="noopener">documentation&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></span></td>
               <td role="cell" data-label="Accès"><span>Public, publication protégée par clé</span></td>
             </tr>
             <tr role="row">
@@ -335,7 +335,7 @@
         </figure>
         <figure>
           <a href="assets/images/web/nginx-proxy-manager.webp"><img src="assets/images/web/nginx-proxy-manager.webp" width="1012" height="834" loading="lazy" decoding="async" alt="Nginx Proxy Manager&nbsp;: 13 hôtes en ligne, domaines et destinations masqués"></a>
-          <figcaption>Nginx Proxy Manager, 22&nbsp;décembre 2026&nbsp;: les 13 hôtes web ont un certificat Let’s Encrypt et un accès limité au réseau local. Domaines et destinations masqués.</figcaption>
+          <figcaption>Nginx Proxy Manager, 22&nbsp;décembre 2026&nbsp;: les 13 hôtes web ont un certificat Let’s Encrypt et un accès limité au réseau local. Certains pointent vers Proxmox ou l’Orange Pi, et non vers un conteneur. Domaines et destinations masqués.</figcaption>
         </figure>
       </div>
     </section>
@@ -418,18 +418,18 @@
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Contrôles bloqués</th>
-              <td role="cell" class="mono measure" data-label="Valeur"><span>444/482</span></td>
-              <td role="cell" data-label="Source"><span>Adblock Test, relevé antérieur</span></td>
+              <td role="cell" class="mono measure" data-label="Valeur"><span>444/482 (92&nbsp;%)</span></td>
+              <td role="cell" data-label="Source"><span>Adblock Test, 21&nbsp;novembre 2026</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Score de protection</th>
               <td role="cell" class="mono measure" data-label="Valeur"><span>89&nbsp;%</span></td>
-              <td role="cell" data-label="Source"><span>Adblock Test, relevé antérieur</span></td>
+              <td role="cell" data-label="Source"><span>Calculé par Adblock Test, distinct du ratio ci-dessus</span></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Mémoire d’AdGuard Home</th>
               <td role="cell" class="mono measure" data-label="Valeur"><span>environ 150&nbsp;Mo</span></td>
-              <td role="cell" data-label="Source"><span>Toutes règles chargées, relevé antérieur</span></td>
+              <td role="cell" data-label="Source"><span>Toutes règles chargées, novembre 2026</span></td>
             </tr>
           </tbody>
         </table>
@@ -442,18 +442,18 @@
             <tr><th scope="col">Catégorie</th><th scope="col"><span class="visually-hidden">Proportion</span></th><th scope="col" class="num">Bloqués</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Mesure d’audience</th><td class="bar"><span style="--v: 100%"></span></td><td class="num mono">67/67</td></tr>
-            <tr><th scope="row">Suivi d’erreurs</th><td class="bar"><span style="--v: 100%"></span></td><td class="num mono">15/15</td></tr>
-            <tr><th scope="row">Hôtes à risque</th><td class="bar"><span style="--v: 100%"></span></td><td class="num mono">14/14</td></tr>
-            <tr><th scope="row">Télémétrie constructeurs</th><td class="bar"><span style="--v: 99%"></span></td><td class="num mono">68/69</td></tr>
-            <tr><th scope="row">Publicité</th><td class="bar"><span style="--v: 98%"></span></td><td class="num mono">157/160</td></tr>
-            <tr><th scope="row">Traceurs sociaux</th><td class="bar"><span style="--v: 96%"></span></td><td class="num mono">47/49</td></tr>
-            <tr><th scope="row">Pistage et empreinte</th><td class="bar"><span style="--v: 94%"></span></td><td class="num mono">30/32</td></tr>
-            <tr><th scope="row">Tests A/B</th><td class="bar"><span style="--v: 86%"></span></td><td class="num mono">6/7</td></tr>
-            <tr><th scope="row">Publicité vidéo</th><td class="bar"><span style="--v: 82%"></span></td><td class="num mono">14/17</td></tr>
-            <tr><th scope="row">Réseaux d’affiliation</th><td class="bar"><span style="--v: 65%"></span></td><td class="num mono">15/23</td></tr>
-            <tr><th scope="row">Suivi de courriels et chat</th><td class="bar"><span style="--v: 64%"></span></td><td class="num mono">9/14</td></tr>
-            <tr><th scope="row">Gestion du consentement</th><td class="bar"><span style="--v: 13%"></span></td><td class="num mono">2/15</td></tr>
+            <tr><th scope="row">Mesure d’audience</th><td class="bar"><span aria-hidden="true" style="--v: 100%"></span></td><td class="num mono">67/67</td></tr>
+            <tr><th scope="row">Suivi d’erreurs</th><td class="bar"><span aria-hidden="true" style="--v: 100%"></span></td><td class="num mono">15/15</td></tr>
+            <tr><th scope="row">Hôtes à risque</th><td class="bar"><span aria-hidden="true" style="--v: 100%"></span></td><td class="num mono">14/14</td></tr>
+            <tr><th scope="row">Télémétrie constructeurs</th><td class="bar"><span aria-hidden="true" style="--v: 99%"></span></td><td class="num mono">68/69</td></tr>
+            <tr><th scope="row">Publicité</th><td class="bar"><span aria-hidden="true" style="--v: 98%"></span></td><td class="num mono">157/160</td></tr>
+            <tr><th scope="row">Traceurs sociaux</th><td class="bar"><span aria-hidden="true" style="--v: 96%"></span></td><td class="num mono">47/49</td></tr>
+            <tr><th scope="row">Pistage et empreinte</th><td class="bar"><span aria-hidden="true" style="--v: 94%"></span></td><td class="num mono">30/32</td></tr>
+            <tr><th scope="row">Tests A/B</th><td class="bar"><span aria-hidden="true" style="--v: 86%"></span></td><td class="num mono">6/7</td></tr>
+            <tr><th scope="row">Publicité vidéo</th><td class="bar"><span aria-hidden="true" style="--v: 82%"></span></td><td class="num mono">14/17</td></tr>
+            <tr><th scope="row">Réseaux d’affiliation</th><td class="bar"><span aria-hidden="true" style="--v: 65%"></span></td><td class="num mono">15/23</td></tr>
+            <tr><th scope="row">Suivi de courriels et chat</th><td class="bar"><span aria-hidden="true" style="--v: 64%"></span></td><td class="num mono">9/14</td></tr>
+            <tr><th scope="row">Gestion du consentement</th><td class="bar"><span aria-hidden="true" style="--v: 13%"></span></td><td class="num mono">2/15</td></tr>
           </tbody>
         </table>
         <p>Le filtrage laisse passer surtout la gestion du consentement, le suivi de courriels et l’affiliation.</p>
@@ -470,7 +470,7 @@
         </figure>
         <figure>
           <a href="assets/images/web/adblock-categories.webp"><img src="assets/images/web/adblock-categories.webp" width="1211" height="765" loading="lazy" decoding="async" alt="Adblock Test&nbsp;: détail par module et par catégorie"></a>
-          <figcaption>Adblock Test, relevé antérieur, repris dans le tableau ci-dessus.</figcaption>
+          <figcaption>Adblock Test, 21&nbsp;novembre 2026, repris dans le tableau ci-dessus.</figcaption>
         </figure>
       </div>
     </section>
@@ -484,8 +484,8 @@
           <div><dt>Conteneurs</dt><dd>Tous non privilégiés, avec un pare-feu Proxmox chacun. Un filtre empêche un conteneur d’usurper l’adresse IP d’un autre&nbsp;: testé en décembre 2026.</dd></div>
           <div><dt>SSH</dt><dd>Clé obligatoire dans les conteneurs et sur le nœud réseau.</dd></div>
           <div><dt>Cloudflare</dt><dd>Double authentification sur le compte, qui gère mon domaine et le tunnel des sites web.</dd></div>
-          <div><dt>Domaine</dt><dd>Mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
-          <div><dt>Fail2ban</dt><dd>Sur SSH, en protection complémentaire contre la force brute.</dd></div>
+          <div><dt>Domaine</dt><dd>Dans le DNS public, mes sous-domaines privés pointent vers une adresse Tailscale, injoignable sans le VPN. L’enregistrement CAA réserve les certificats à Let’s Encrypt. SPF et DMARC demandent de rejeter tout courriel envoyé au nom du domaine.</dd></div>
+          <div><dt>Fail2ban</dt><dd>Sur le serveur Proxmox et le nœud réseau, pour SSH. Protection complémentaire&nbsp;: ce port n’est pas exposé à Internet.</dd></div>
           <div><dt>Nœud réseau</dt><dd>Pare-feu UFW&nbsp;: joignable seulement depuis le réseau local et le VPN. Mises à jour de sécurité automatiques.</dd></div>
         </dl>
       </div>
@@ -494,6 +494,7 @@
     <section id="supervision">
       <h2>Supervision et sauvegardes</h2>
       <div class="body">
+        <p>Je surveille les deux machines et je sauvegarde les conteneurs chaque nuit.</p>
         <dl>
           <div><dt>Beszel</dt><dd>Surveille les deux nœuds, couplé à l’API de Proxmox. J’y suis le processeur, la mémoire, les disques et les températures.</dd></div>
           <div><dt>Sauvegardes</dt><dd>Proxmox Backup Server&nbsp;: sauvegardes incrémentales et dédupliquées, vérifiées chaque semaine. Je garde 7 jours, 4 semaines et 3 mois. Restauration d’un conteneur testée en décembre 2026.</dd></div>
@@ -513,7 +514,7 @@
     <section id="futur">
       <h2>Limites et évolutions</h2>
       <div class="body">
-        <p>Ce que je veux corriger ou apprendre ensuite. Rien de ce tableau n’est encore en place.</p>
+        <p>Deux points faibles aujourd’hui&nbsp;: les sauvegardes n’ont pas de copie hors du serveur, et un seul Orange Pi assure le DNS et le DHCP. Le tableau liste mes projets, pas encore en place.</p>
       </div>
       <div class="full">
         <table role="table" class="choices stack">
@@ -551,7 +552,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">Homelab administré par Liandro Gameiro da Silva, HEG-Genève. Site réalisé avec l’aide de l’IA.<br><a href="https://github.com/WalV1x/homelab-wiki" target="_blank" rel="noopener">Code source du site&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></div>
+    <div class="wrap">Homelab administré par Liandro Gameiro da Silva, HEG-Genève.<br><a href="https://github.com/WalV1x/homelab-wiki" target="_blank" rel="noopener">Code source du site&nbsp;↗<span class="visually-hidden"> (nouvel onglet)</span></a></div>
   </footer>
 </body>
 </html>
