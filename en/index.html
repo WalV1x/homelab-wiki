@@ -104,6 +104,21 @@
           <g text-anchor="middle">
             <rect class="node" x="530" y="10" width="490" height="350"/><text class="t" x="546" y="37" text-anchor="start">Proxmox node</text><text x="546" y="56" text-anchor="start">Ryzen 7 5700U</text>
             <rect class="node" x="530" y="390" width="240" height="190"/><text class="t" x="546" y="417" text-anchor="start">Network node</text><text x="546" y="436" text-anchor="start">Orange Pi Zero 3</text>
+            <path d="M200 109 L253 109"/><polygon points="253,104.5 253,113.5 260,109"/>
+            <path d="M450 109 L543 109"/><polygon points="543,104.5 543,113.5 550,109"/>
+            <path d="M200 207 L253 207"/><polygon points="253,202.5 253,211.5 260,207"/>
+            <path d="M450 207 L543 207"/><polygon points="543,202.5 543,211.5 550,207"/>
+            <path class="private" d="M200 305 L253 305"/><polygon class="private" points="253,300.5 253,309.5 260,305"/>
+            <path class="private" d="M450 305 L543 305"/><polygon class="private" points="543,300.5 543,309.5 550,305"/>
+            <path d="M750 305 L803 305"/><polygon points="803,300.5 803,309.5 810,305"/>
+            <path class="private" d="M355 339 L355 485 L543 485"/><polygon class="private" points="543,480.5 543,489.5 550,485"/>
+            <path d="M200 525 L543 525"/><polygon points="543,520.5 543,529.5 550,525"/>
+            <path d="M750 505 L803 505"/><polygon points="803,500.5 803,509.5 810,505"/>
+            <path class="packet" style="--delay: 0s" d="M190 109 L565 109"/>
+            <path class="packet" style="--delay: -1.1s" d="M190 207 L565 207"/>
+            <path class="packet private" style="--delay: -0.5s" d="M190 305 L825 305"/>
+            <path class="packet private" style="--delay: -1.5s" d="M190 305 L355 305 L355 485 L565 485 L565 505 L825 505"/>
+            <path class="packet" style="--delay: -0.4s" d="M190 525 L565 525 L565 505 L825 505"/>
             <rect x="10" y="75" width="190" height="166"/><text class="t" x="105" y="154">Internet</text><text x="105" y="174">visitors</text>
             <rect x="260" y="75" width="190" height="68"/><text class="t" x="355" y="105">Cloudflare Tunnel</text><text x="355" y="125">websites</text>
             <rect x="550" y="75" width="450" height="68"/><text class="t" x="775" y="105">WordPress, FigCraft</text><text x="775" y="125">WordPress: Cloudflare Access</text>
@@ -116,37 +131,15 @@
             <rect x="10" y="480" width="190" height="68"/><text class="t" x="105" y="510">Local network</text><text x="105" y="530">PCs, phones, TV</text>
             <rect x="550" y="462" width="200" height="86"/><text class="t" x="650" y="501">AdGuard Home</text><text x="650" y="521">filtering + DHCP</text>
             <rect x="810" y="462" width="190" height="86"/><text class="t" x="905" y="501">Public resolvers</text><text x="905" y="521">Cloudflare, Quad9</text>
-            <path d="M200 109 L253 109"/><polygon points="253,104.5 253,113.5 260,109"/>
-            <path d="M450 109 L543 109"/><polygon points="543,104.5 543,113.5 550,109"/>
-            <path d="M200 207 L253 207"/><polygon points="253,202.5 253,211.5 260,207"/>
-            <path d="M450 207 L543 207"/><polygon points="543,202.5 543,211.5 550,207"/>
-            <path class="private" d="M200 305 L253 305"/><polygon class="private" points="253,300.5 253,309.5 260,305"/>
-            <path class="private" d="M450 305 L543 305"/><polygon class="private" points="543,300.5 543,309.5 550,305"/>
-            <path d="M750 305 L803 305"/><polygon points="803,300.5 803,309.5 810,305"/>
-            <path class="private" d="M355 339 L355 485 L543 485"/><polygon class="private" points="543,480.5 543,489.5 550,485"/>
             <text class="vpn" x="370" y="473" text-anchor="start">DNS</text>
-            <path d="M200 525 L543 525"/><polygon points="543,520.5 543,529.5 550,525"/>
-            <path d="M750 505 L803 505"/><polygon points="803,500.5 803,509.5 810,505"/>
           </g>
         </svg>
         <svg class="tall" viewBox="-10 0 360 880" role="img" aria-labelledby="archt-t archt-d">
           <title id="archt-t">Diagram of access flows into the homelab</title>
           <desc id="archt-d">Access from the internet: traffic goes through a Cloudflare tunnel to WordPress, restricted by Cloudflare Access, and FigCraft, and through playit.gg to the Minecraft and Satisfactory servers, on the Proxmox node. Private access: remote devices go through the Tailscale VPN to Nginx Proxy Manager and the private interfaces, and to the DNS of the Orange Pi node. The local network queries AdGuard Home, on the Orange Pi, which forwards to Cloudflare and Quad9.</desc>
           <g text-anchor="middle">
-            <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">visitors</text>
-            <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Cloudflare Tunnel</text><text x="82" y="142">websites</text>
-            <rect x="170" y="96" width="156" height="60"/><text class="t" x="248" y="122">playit.gg</text><text x="248" y="142">game tunnel</text>
             <rect class="node" x="4" y="188" width="322" height="232"/><text class="t" x="20" y="215" text-anchor="start">Proxmox node</text><text x="20" y="234" text-anchor="start">Ryzen 7 5700U</text>
-            <rect x="14" y="252" width="152" height="60"/><text class="t" x="90" y="278">WordPress</text><text x="90" y="298">and FigCraft</text>
-            <rect x="176" y="252" width="140" height="60"/><text class="t" x="246" y="278">Minecraft</text><text x="246" y="298">and Satisfactory</text>
-            <rect x="14" y="344" width="116" height="60"/><text class="t" x="72" y="370">Interfaces</text><text x="72" y="390">private</text>
-            <rect x="154" y="344" width="162" height="60"/><text class="t" x="235" y="370">Nginx Proxy Manager</text><text x="235" y="390">reverse proxy</text>
-            <rect x="4" y="460" width="150" height="60"/><text class="t" x="79" y="486">Remote devices</text><text x="79" y="506">away from home</text>
-            <rect x="176" y="460" width="150" height="60"/><text class="t" x="251" y="486">Tailscale</text><text x="251" y="506">WireGuard VPN</text>
             <rect class="node" x="4" y="552" width="322" height="138"/><text class="t" x="20" y="579" text-anchor="start">Network node</text><text x="20" y="598" text-anchor="start">Orange Pi Zero 3</text>
-            <rect x="14" y="616" width="302" height="60"/><text class="t" x="165" y="642">AdGuard Home</text><text x="165" y="662">filtering + DHCP</text>
-            <rect x="14" y="722" width="302" height="60"/><text class="t" x="165" y="748">Public resolvers</text><text x="165" y="768">Cloudflare, Quad9</text>
-            <rect x="14" y="812" width="302" height="60"/><text class="t" x="165" y="838">Local network</text><text x="165" y="858">PCs, phones, TV</text>
             <path d="M82 64 L82 89"/><polygon points="77.5,89 86.5,89 82,96"/>
             <path d="M248 64 L248 89"/><polygon points="243.5,89 252.5,89 248,96"/>
             <path d="M152 156 L152 245"/><polygon points="147.5,245 156.5,245 152,252"/>
@@ -155,9 +148,26 @@
             <path class="private" d="M250 460 L250 411"/><polygon class="private" points="245.5,411 254.5,411 250,404"/>
             <path d="M154 374 L137 374"/><polygon points="137,369.5 137,378.5 130,374"/>
             <path class="private" d="M250 520 L250 609"/><polygon class="private" points="245.5,609 254.5,609 250,616"/>
-            <text class="vpn" x="242" y="540" text-anchor="end">DNS</text>
             <path d="M165 676 L165 715"/><polygon points="160.5,715 169.5,715 165,722"/>
             <path d="M14 842 L-4 842 L-4 646 L7 646"/><polygon points="7,641.5 7,650.5 14,646"/>
+            <path class="packet" style="--delay: 0s" d="M82 50 L82 120 L152 120 L152 265"/>
+            <path class="packet" style="--delay: -1.1s" d="M248 50 L248 265"/>
+            <path class="packet private" style="--delay: -0.5s" d="M140 490 L250 490 L250 374 L120 374"/>
+            <path class="packet private" style="--delay: -1.5s" d="M140 490 L250 490 L250 640 L165 640 L165 735"/>
+            <path class="packet" style="--delay: -0.4s" d="M20 842 L-4 842 L-4 646 L165 646 L165 735"/>
+            <rect x="4" y="4" width="322" height="60"/><text class="t" x="165" y="30">Internet</text><text x="165" y="50">visitors</text>
+            <rect x="4" y="96" width="156" height="60"/><text class="t" x="82" y="122">Cloudflare Tunnel</text><text x="82" y="142">websites</text>
+            <rect x="170" y="96" width="156" height="60"/><text class="t" x="248" y="122">playit.gg</text><text x="248" y="142">game tunnel</text>
+            <rect x="14" y="252" width="152" height="60"/><text class="t" x="90" y="278">WordPress</text><text x="90" y="298">and FigCraft</text>
+            <rect x="176" y="252" width="140" height="60"/><text class="t" x="246" y="278">Minecraft</text><text x="246" y="298">and Satisfactory</text>
+            <rect x="14" y="344" width="116" height="60"/><text class="t" x="72" y="370">Interfaces</text><text x="72" y="390">private</text>
+            <rect x="154" y="344" width="162" height="60"/><text class="t" x="235" y="370">Nginx Proxy Manager</text><text x="235" y="390">reverse proxy</text>
+            <rect x="4" y="460" width="150" height="60"/><text class="t" x="79" y="486">Remote devices</text><text x="79" y="506">away from home</text>
+            <rect x="176" y="460" width="150" height="60"/><text class="t" x="251" y="486">Tailscale</text><text x="251" y="506">WireGuard VPN</text>
+            <rect x="14" y="616" width="302" height="60"/><text class="t" x="165" y="642">AdGuard Home</text><text x="165" y="662">filtering + DHCP</text>
+            <rect x="14" y="722" width="302" height="60"/><text class="t" x="165" y="748">Public resolvers</text><text x="165" y="768">Cloudflare, Quad9</text>
+            <rect x="14" y="812" width="302" height="60"/><text class="t" x="165" y="838">Local network</text><text x="165" y="858">PCs, phones, TV</text>
+            <text class="vpn" x="242" y="540" text-anchor="end">DNS</text>
           </g>
         </svg>
         </div>
@@ -352,28 +362,32 @@
           <desc id="dnsw-d">Network devices, directly, and remote devices, through Tailscale, query AdGuard Home. AdGuard Home, on the Orange Pi Zero 3, filters and then forwards in parallel to the Cloudflare and Quad9 public resolvers.</desc>
           <g text-anchor="middle">
             <rect class="node" x="320" y="10" width="300" height="170"/><text class="t" x="336" y="37" text-anchor="start">Orange Pi Zero 3</text><text x="336" y="56" text-anchor="start">local filtering</text>
+            <path d="M200 118 L343 118"/><polygon points="343,113.5 343,122.5 350,118"/>
+            <path d="M590 118 L773 118"/><polygon points="773,113.5 773,122.5 780,118"/>
+            <path class="private" d="M200 211 L470 211 L470 161"/><polygon class="private" points="465.5,161 474.5,161 470,154"/>
+            <path class="packet" style="--delay: 0s" d="M190 118 L790 118"/>
+            <path class="packet private" style="--delay: -0.9s" d="M190 211 L470 211 L470 118 L790 118"/>
             <rect x="10" y="82" width="190" height="72"/><text class="t" x="105" y="114">Local network</text><text x="105" y="134">PCs, phones, TV</text>
             <rect x="350" y="82" width="240" height="72"/><text class="t" x="470" y="114">AdGuard Home</text><text x="470" y="134">filtering + DHCP</text>
             <rect x="780" y="82" width="240" height="72"/><text class="t" x="900" y="114">Public resolvers</text><text x="900" y="134">1.1.1.1 · 1.0.0.1 · 9.9.9.9</text>
             <rect x="10" y="178" width="190" height="66"/><text class="t" x="105" y="207">Remote devices</text><text x="105" y="227">via Tailscale</text>
-            <path d="M200 118 L343 118"/><polygon points="343,113.5 343,122.5 350,118"/>
-            <path d="M590 118 L773 118"/><polygon points="773,113.5 773,122.5 780,118"/>
             <text x="700" y="106" text-anchor="middle">in parallel</text>
-            <path class="private" d="M200 211 L470 211 L470 161"/><polygon class="private" points="465.5,161 474.5,161 470,154"/>
           </g>
         </svg>
         <svg class="tall" viewBox="0 0 350 344" role="img" aria-labelledby="dnst-t dnst-d">
           <title id="dnst-t">DNS filtering diagram</title>
           <desc id="dnst-d">Network devices, directly, and remote devices, through Tailscale, query AdGuard Home. AdGuard Home, on the Orange Pi Zero 3, filters and then forwards in parallel to the Cloudflare and Quad9 public resolvers.</desc>
           <g text-anchor="middle">
-            <rect x="4" y="4" width="162" height="60"/><text class="t" x="85" y="30">Local network</text><text x="85" y="50">PCs, phones, TV</text>
-            <rect x="180" y="4" width="162" height="60"/><text class="t" x="261" y="30">Remote devices</text><text x="261" y="50">via Tailscale</text>
             <rect class="node" x="4" y="104" width="338" height="136"/><text class="t" x="20" y="131" text-anchor="start">Orange Pi Zero 3</text><text x="20" y="150" text-anchor="start">local filtering</text>
-            <rect x="18" y="166" width="310" height="60"/><text class="t" x="173" y="192">AdGuard Home</text><text x="173" y="212">filtering + DHCP</text>
-            <rect x="18" y="280" width="310" height="60"/><text class="t" x="173" y="306">Public resolvers</text><text x="173" y="326">1.1.1.1 · 1.0.0.1 · 9.9.9.9</text>
             <path d="M56 64 L56 84 L230 84 L230 159"/><polygon points="225.5,159 234.5,159 230,166"/>
             <path class="private" d="M290 64 L290 159"/><polygon class="private" points="285.5,159 294.5,159 290,166"/>
             <path d="M173 226 L173 273"/><polygon points="168.5,273 177.5,273 173,280"/>
+            <path class="packet" style="--delay: 0s" d="M56 50 L56 84 L230 84 L230 196 L173 196 L173 290"/>
+            <path class="packet private" style="--delay: -0.9s" d="M290 50 L290 196 L173 196 L173 290"/>
+            <rect x="4" y="4" width="162" height="60"/><text class="t" x="85" y="30">Local network</text><text x="85" y="50">PCs, phones, TV</text>
+            <rect x="180" y="4" width="162" height="60"/><text class="t" x="261" y="30">Remote devices</text><text x="261" y="50">via Tailscale</text>
+            <rect x="18" y="166" width="310" height="60"/><text class="t" x="173" y="192">AdGuard Home</text><text x="173" y="212">filtering + DHCP</text>
+            <rect x="18" y="280" width="310" height="60"/><text class="t" x="173" y="306">Public resolvers</text><text x="173" y="326">1.1.1.1 · 1.0.0.1 · 9.9.9.9</text>
           </g>
         </svg>
         </div>

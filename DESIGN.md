@@ -56,8 +56,15 @@ L'accent vert sauge garde un sens strict. Il n'est jamais seul à porter l'infor
 - Phrases courtes, factuelles, à la première personne : problème, choix, limite.
 - Tout chiffre indique sa source. Pas de statut « en direct », pas d'adjectif publicitaire.
 
+## Mouvement
+
+- Il montre une donnée ou un flux : trafic sur les schémas (blanc pour Internet et le réseau local, vert pour le VPN), remplissage unique des barres DNS.
+- Schémas : lecture seulement à l'écran, bouton de pause. Favicon : le L se retrace toutes les 5 secondes environ, arrêt si l'onglet est masqué.
+- Survol : couleur, contour et soulignement, en 150 ms au plus.
+- `prefers-reduced-motion` coupe tout. Sans JavaScript, la page est fixe et complète.
+
 ## Interdits
 
 - Badge ou pastille au-dessus du titre, étiquette encadrée par technologie, accueil centré, double bouton d'action.
 - Dégradé, néon, verre dépoli, 3D, grille de points, faux terminal, emoji.
-- Animation d'apparition ou soulèvement au survol. Seules les couleurs et les soulignements changent, en 150 ms au plus, et `prefers-reduced-motion` est respecté. Seule exception : le L de la favicon se retrace toutes les 4 à 5 secondes, sauf onglet masqué ou animations réduites.
+- Apparition de sections au défilement, soulèvement au survol, parallaxe.
