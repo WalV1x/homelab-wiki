@@ -219,8 +219,13 @@ code,
   color: var(--muted);
 }
 
-.site-header li a:hover {
+.site-header li a:hover,
+.site-header li [aria-current] {
   color: var(--text);
+}
+
+.site-header li [aria-current] {
+  text-decoration-color: var(--line);
 }
 
 .lang {
@@ -536,6 +541,10 @@ figcaption {
   pointer-events: none;
 }
 
+.diagram .packet.dimmed {
+  opacity: 0;
+}
+
 .diagram rect:not(.node):hover {
   stroke: var(--text);
 }
@@ -721,8 +730,13 @@ figcaption {
     display: inline-block;
   }
 
-  .diagram rect {
-    transition: stroke 0.15s;
+  .diagram rect,
+  .diagram .packet {
+    transition: stroke 0.15s, opacity 0.15s;
+  }
+
+  .menu[open] ul {
+    animation: appear 0.15s ease-out;
   }
 
   .diagram.animated path.packet {
@@ -737,6 +751,35 @@ figcaption {
   .bars.filling .bar span {
     transform-origin: left;
     animation: fill 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/* Avancée dans la page, si le navigateur lie une animation au défilement */
+@supports (animation-timeline: scroll()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background: var(--muted);
+      transform-origin: left;
+      animation: fill linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+/* Fondu entre les pages FR et EN */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
