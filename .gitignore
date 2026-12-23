@@ -1,0 +1,10 @@
+# Notes privées
+portfolio-homelab.md
+DESIGN.md
+
+# Outils et captures de test
+.playwright-mcp/
+.taste-skill/
+playwright-report/
+test-results/
+captures/
