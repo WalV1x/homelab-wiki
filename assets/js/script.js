@@ -77,19 +77,26 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   pause.addEventListener('click', () => setPause(!schema.classList.contains('paused')));
   schema.querySelector('.legend').append(pause);
 
-  // Favicon : le carré cuivre traverse l'icône au chargement, au retour sur l'onglet, puis toutes les 8 secondes.
+  // Favicon : le L devient trois serveurs dont les voyants s'allument, puis se reforme.
+  // Joué au chargement, au retour sur l'onglet, puis toutes les 8 secondes.
   const icon = document.querySelector('link[type="image/svg+xml"]');
   const still = icon.href;
+  const bar = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+  const rack = t => {
+    const k = Math.min(1, t / .18, (1 - t) / .2);
+    const a = k * k * (3 - 2 * k); // 0 : le L, 1 : les trois serveurs
+    const servers = bar(7, 21, 18, 5) + bar(7, 6 + 15 * a, 5, 20 - 15 * a) + bar(7, 6, 18 * a, 5) + bar(7, 13.5, 18 * a, 5);
+    const lights = bar(18 + 3.5 * a, 9 - 2 * a, 7 - 4 * a, 7 - 4 * a) + (t > .38 && t < .82 ? bar(21.5, 14.5, 3, 3) : '') + (t > .54 && t < .86 ? bar(21.5, 22, 3, 3) : '');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1A2027"/><path fill="#E9EDF2" d="${servers}"/><path fill="#F0A868" d="${lights}"/></svg>`;
+  };
   let playing = false;
   const playIcon = () => {
     if (playing || document.hidden) return;
     playing = true;
     let i = 0;
     const timer = setInterval(() => {
-      if (++i === 16) { clearInterval(timer); playing = false; icon.href = still; return; }
-      const t = i / 16;
-      const x = 18 + 41 * t * t * (3 - 2 * t); // sort à droite, revient par la gauche derrière le L
-      icon.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><clipPath id="c"><rect width="32" height="32" rx="7"/></clipPath><g clip-path="url(#c)"><path fill="#1A2027" d="M0 0h32v32H0z"/><path fill="#F0A868" d="M${(x > 33 ? x - 41 : x).toFixed(1)} 9h7v7h-7z"/><path fill="#E9EDF2" d="M7 6h5v15h13v5H7z"/></g></svg>`);
+      if (++i === 30) { clearInterval(timer); playing = false; icon.href = still; return; }
+      icon.href = 'data:image/svg+xml,' + encodeURIComponent(rack(i / 30));
     }, 80);
   };
   playIcon();
