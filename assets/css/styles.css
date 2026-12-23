@@ -292,6 +292,22 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
 .dim [data-p]:not(.on) { opacity: .3; }
 .dim .flow:not(.on) { opacity: 0; }
 
+/* Panne simulée : ce qui dépend de l'Orange Pi s'éteint */
+.off, .cut .up { display: none; }
+.cut .off { display: inline; }
+.schema.cut [data-go=dns], .schema.cut [data-via=dns] { opacity: .22; }
+.schema.cut .flow[data-go=dns], .schema.cut .flow[data-via=dns] { opacity: 0; }
+.schema.cut .pi { stroke: var(--soft); stroke-dasharray: 5 5; }
+.outage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; margin-top: 24px; }
+.outage button { min-height: 44px; min-width: 13.5rem; padding: 0 16px; font: 500 .95rem var(--sans); color: var(--text); background: var(--s1); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.outage button:hover { background: var(--s2); }
+.cut + .outage button { background: var(--s2); border-color: var(--copper); }
+.outage p { flex: 1 1 18rem; display: grid; max-width: 62ch; margin: 0; padding-top: 9px; color: var(--soft); }
+.outage p::before { content: attr(data-fit) / ""; grid-area: 1 / 1; visibility: hidden; }
+.outage span { grid-area: 1 / 1; }
+.faults td::before { white-space: nowrap; }
+.faults-src { margin-top: 14px; }
+
 /* Filtres du tableau des services */
 .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .filters button { min-height: 44px; padding: 0 16px; font: 500 .95rem var(--sans); color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }

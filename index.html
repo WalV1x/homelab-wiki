@@ -94,7 +94,7 @@
     </article>
     <p class="tile fact f1"><b>11</b> conteneurs LXC, tous non privilégiés, chacun avec son pare-feu</p>
     <p class="tile fact f2"><b>13</b> hôtes web en HTTPS, réservés au réseau local et au VPN</p>
-    <p class="tile fact f3"><b>392 525</b> règles de blocage DNS pour les appareils du foyer</p>
+    <p class="tile fact f3"><b>392 535</b> règles de blocage DNS pour les appareils du foyer</p>
   </div>
 </section>
 
@@ -117,8 +117,8 @@
     <svg class="wide" viewBox="0 -28 1100 568" aria-hidden="true" focusable="false">
       <g class="lane"><rect y="-28" width="1100" height="228" rx="10"/><rect y="212" width="1100" height="140" rx="10"/><rect y="364" width="1100" height="176" rx="10"/></g>
       <g class="lane-t"><text x="22" y="6">Visiteurs</text><text x="22" y="245">Administration à distance</text><text x="22" y="397">Réseau local</text></g>
-      <g class="host"><rect x="600" y="-14" width="272" height="354" rx="12"/><rect x="600" y="394" width="272" height="132" rx="12"/></g>
-      <g class="host-t"><text x="616" y="11">Serveur Proxmox <tspan class="s">11 conteneurs LXC</tspan></text><text x="616" y="419">Orange Pi Zero 3</text></g>
+      <g class="host"><rect x="600" y="-14" width="272" height="354" rx="12"/><rect class="pi" x="600" y="394" width="272" height="132" rx="12"/></g>
+      <g class="host-t"><text x="616" y="11">Serveur Proxmox <tspan class="s">11 conteneurs LXC</tspan></text><text x="616" y="419">Orange Pi Zero 3 <tspan class="s off">arrêté</tspan></text></g>
 
       <g class="e pub">
         <path data-p="cf" d="M212 106H256V68H299"/><path data-p="jeu" d="M212 106H256V144H299"/>
@@ -147,15 +147,15 @@
         <text data-p="vpn" data-via="dns npm" x="38" y="288">Mes appareils</text><text data-p="vpn" data-via="dns npm" class="s" x="38" y="308">Hors du foyer</text>
         <text data-p="vpn" data-via="dns npm" x="316" y="288">Tailscale</text><text data-p="vpn" data-via="dns npm" class="s" x="316" y="308">VPN WireGuard</text>
         <text data-p="vpn lan" data-go="npm" x="632" y="294">Nginx Proxy Manager</text><text data-p="vpn lan" data-go="npm" class="s" x="632" y="314">13 hôtes web privés</text>
-        <text data-p="lan" data-via="dns npm" x="38" y="472">Appareils du foyer</text><text data-p="lan" data-via="dns npm" class="s" x="38" y="492">PC, mobiles, TV</text>
+        <text data-p="lan" data-via="dns npm" x="38" y="472">Appareils du foyer</text><text data-p="lan" data-via="dns npm" class="s up" x="38" y="492">PC, mobiles, TV</text><text data-p="lan" data-via="dns npm" class="s off" x="38" y="492">Sans DNS ni DHCP</text>
         <text data-p="vpn lan" data-go="dns" x="632" y="472">AdGuard Home</text><text data-p="vpn lan" data-go="dns" class="s" x="632" y="492">Filtrage DNS et DHCP</text>
         <text data-p="vpn lan" data-go="dns" x="930" y="472">Cloudflare, Quad9</text><text data-p="vpn lan" data-go="dns" class="s" x="930" y="492">Résolveurs publics</text>
       </g>
     </svg>
 
     <svg class="tall" viewBox="0 0 350 742" aria-hidden="true" focusable="false">
-      <g class="host"><rect x="1" y="196" width="348" height="196" rx="12"/><rect x="1" y="536" width="348" height="104" rx="12"/></g>
-      <g class="host-t"><text x="14" y="221">Serveur Proxmox</text><text x="14" y="561">Orange Pi Zero 3</text></g>
+      <g class="host"><rect x="1" y="196" width="348" height="196" rx="12"/><rect class="pi" x="1" y="536" width="348" height="104" rx="12"/></g>
+      <g class="host-t"><text x="14" y="221">Serveur Proxmox</text><text x="14" y="561">Orange Pi Zero 3 <tspan x="166" class="s off">arrêté</tspan></text></g>
       <g class="lane-t"><text x="1" y="14">Visiteurs</text><text x="1" y="432">À distance</text><text x="183" y="432">Réseau local</text></g>
       <g class="e pub"><path data-p="cf" d="M150 80V113"/><path data-p="jeu" d="M320 80V113"/><path data-p="cf" d="M150 170V235"/><path data-p="jeu" d="M320 170V235"/></g>
       <g class="e vpn"><path data-p="vpn" data-via="npm" d="M150 446V381"/><path data-p="vpn" data-via="dns" d="M150 502V573"/></g>
@@ -175,7 +175,7 @@
         <text data-p="jeu" x="196" y="260">Minecraft</text><text data-p="jeu" class="s" x="196" y="279">et Satisfactory</text>
         <text data-p="vpn lan" data-go="npm" x="26" y="348">Nginx Proxy Manager</text><text data-p="vpn lan" data-go="npm" class="s" x="26" y="367">13 hôtes web privés</text>
         <text data-p="vpn" data-via="dns npm" x="14" y="470">Tailscale</text><text data-p="vpn" data-via="dns npm" class="s" x="14" y="489">Mes appareils</text>
-        <text data-p="lan" data-via="dns npm" x="196" y="470">Appareils</text><text data-p="lan" data-via="dns npm" class="s" x="196" y="489">du foyer</text>
+        <text data-p="lan" data-via="dns npm" x="196" y="470">Appareils</text><text data-p="lan" data-via="dns npm" class="s up" x="196" y="489">du foyer</text><text data-p="lan" data-via="dns npm" class="s off" x="196" y="489">sans DNS ni DHCP</text>
         <text data-p="vpn lan" data-go="dns" x="26" y="597">AdGuard Home</text><text data-p="vpn lan" data-go="dns" class="s" x="26" y="616">Filtrage DNS et DHCP</text>
         <text data-p="vpn lan" data-go="dns" x="14" y="709">Cloudflare, Quad9</text><text data-p="vpn lan" data-go="dns" class="s" x="14" y="728">Résolveurs publics</text>
       </g>
@@ -217,8 +217,8 @@
     <div><dt>Température au repos</dt><dd>~40 <span>°C</span></dd><dd class="src">Relevé · <span class="nw">21-22 déc. 2026</span></dd></div>
   </dl>
   <figure class="shot">
-    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/beszel-noeuds.webp" width="752" height="133" loading="lazy" alt="Tableau Beszel. Serveur : processeur 1,26 %, mémoire 13,7 %, disque 10,6 %. Orange Pi Zero 3 : processeur 0,85 %, mémoire 28,0 %, disque 3,02 %."></div>
-    <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src" data-tip="beszel">Beszel · 22 déc. 2026</span></figcaption>
+    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/beszel-noeuds.webp" width="559" height="168" loading="lazy" alt="Tableau Beszel. Serveur : processeur 1,08 %, mémoire 14,3 %, disque 8,88 %. Orange Pi Zero 3 : processeur 4,54 %, mémoire 33,6 %, disque 3,05 %."></div>
+    <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src" data-tip="beszel">Beszel · 23 déc. 2026</span></figcaption>
   </figure>
 </section>
 
@@ -271,15 +271,15 @@
       <div><dt>Hors du foyer</dt><dd>Mes appareils gardent ce DNS à travers Tailscale.</dd></div>
     </dl>
     <dl class="figures">
-      <div><dt>Requêtes en 24 h</dt><dd>33 624</dd><dd class="src"><span data-tip="adguard">AdGuard Home · 22 déc. 2026</span></dd></div>
-      <div><dt>Requêtes bloquées en 24 h</dt><dd>3 728 <span>(11 %)</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 22 déc. 2026</span></dd><dd class="sieve"><svg viewBox="0 0 320 64" role="img" aria-label="En proportion, sur 36 requêtes, 32 passent le filtre et 4 sont bloquées."><path class="lanes" d="M1 11H319M1 25H319M1 39H319M1 53H319"/><path d="M86 2V62"/><g class="ok"><circle cx="104" cy="11" r="4"/><circle cx="132" cy="11" r="4"/><circle cx="160" cy="11" r="4"/><circle cx="188" cy="11" r="4"/><circle cx="216" cy="11" r="4"/><circle cx="244" cy="11" r="4"/><circle cx="272" cy="11" r="4"/><circle cx="300" cy="11" r="4"/><circle cx="104" cy="25" r="4"/><circle cx="132" cy="25" r="4"/><circle cx="160" cy="25" r="4"/><circle cx="188" cy="25" r="4"/><circle cx="216" cy="25" r="4"/><circle cx="244" cy="25" r="4"/><circle cx="272" cy="25" r="4"/><circle cx="300" cy="25" r="4"/><circle cx="104" cy="39" r="4"/><circle cx="132" cy="39" r="4"/><circle cx="160" cy="39" r="4"/><circle cx="188" cy="39" r="4"/><circle cx="216" cy="39" r="4"/><circle cx="244" cy="39" r="4"/><circle cx="272" cy="39" r="4"/><circle cx="300" cy="39" r="4"/><circle cx="104" cy="53" r="4"/><circle cx="132" cy="53" r="4"/><circle cx="160" cy="53" r="4"/><circle cx="188" cy="53" r="4"/><circle cx="216" cy="53" r="4"/><circle cx="244" cy="53" r="4"/><circle cx="272" cy="53" r="4"/><circle cx="300" cy="53" r="4"/></g><g class="ko"><circle cx="68" cy="11" r="4"/><circle cx="68" cy="25" r="4"/><circle cx="68" cy="39" r="4"/><circle cx="68" cy="53" r="4"/></g></svg></dd></div>
-      <div><dt>Temps moyen de traitement</dt><dd>28 <span>ms</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 22 déc. 2026</span></dd></div>
+      <div><dt>Requêtes en 24 h</dt><dd>27 304</dd><dd class="src"><span data-tip="adguard">AdGuard Home · 23 déc. 2026</span></dd></div>
+      <div><dt>Requêtes bloquées en 24 h</dt><dd>4 552 <span>(17 %)</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 23 déc. 2026</span></dd><dd class="sieve"><svg viewBox="0 0 320 92" role="img" aria-label="En proportion, sur 36 requêtes, 30 passent le filtre et 6 sont bloquées."><path class="lanes" d="M1 11H319M1 25H319M1 39H319M1 53H319M1 67H319M1 81H319"/><path d="M86 2V90"/><g class="ok"><circle cx="104" cy="11" r="4"/><circle cx="153" cy="11" r="4"/><circle cx="202" cy="11" r="4"/><circle cx="251" cy="11" r="4"/><circle cx="300" cy="11" r="4"/><circle cx="104" cy="25" r="4"/><circle cx="153" cy="25" r="4"/><circle cx="202" cy="25" r="4"/><circle cx="251" cy="25" r="4"/><circle cx="300" cy="25" r="4"/><circle cx="104" cy="39" r="4"/><circle cx="153" cy="39" r="4"/><circle cx="202" cy="39" r="4"/><circle cx="251" cy="39" r="4"/><circle cx="300" cy="39" r="4"/><circle cx="104" cy="53" r="4"/><circle cx="153" cy="53" r="4"/><circle cx="202" cy="53" r="4"/><circle cx="251" cy="53" r="4"/><circle cx="300" cy="53" r="4"/><circle cx="104" cy="67" r="4"/><circle cx="153" cy="67" r="4"/><circle cx="202" cy="67" r="4"/><circle cx="251" cy="67" r="4"/><circle cx="300" cy="67" r="4"/><circle cx="104" cy="81" r="4"/><circle cx="153" cy="81" r="4"/><circle cx="202" cy="81" r="4"/><circle cx="251" cy="81" r="4"/><circle cx="300" cy="81" r="4"/></g><g class="ko"><circle cx="68" cy="11" r="4"/><circle cx="68" cy="25" r="4"/><circle cx="68" cy="39" r="4"/><circle cx="68" cy="53" r="4"/><circle cx="68" cy="67" r="4"/><circle cx="68" cy="81" r="4"/></g></svg></dd></div>
+      <div><dt>Temps moyen de traitement</dt><dd>32 <span>ms</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 23 déc. 2026</span></dd></div>
       <div><dt>Mémoire d’AdGuard Home</dt><dd>environ 150 <span>Mo</span></dd><dd class="src">Toutes règles chargées · nov. 2026</dd></div>
     </dl>
   </div>
   <figure class="shot">
-    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/adguard-lists.webp" width="842" height="176" loading="lazy" alt="Listes actives dans AdGuard Home : TIF Mini 125 348 règles, Apple Tracker 97, LG webOS 464, Pro++ 266 616."></div>
-    <figcaption>Les quatre listes totalisent 392 525 règles. <span class="src" data-tip="adguard">AdGuard Home · 22 déc. 2026</span></figcaption>
+    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/adguard-lists.webp" width="910" height="220" loading="lazy" alt="Listes actives dans AdGuard Home : TIF Mini 125 247 règles, Apple Tracker 97, LG webOS 464, Pro++ 266 727."></div>
+    <figcaption>Les quatre listes totalisent 392 535 règles. <span class="src" data-tip="adguard">AdGuard Home · 23 déc. 2026</span></figcaption>
   </figure>
 
   <div class="ablock">
@@ -399,6 +399,17 @@
       <tr role="row"><th role="rowheader" scope="row">Avoir du HTTPS en privé</th><td role="cell" data-l="Choix">Certificat générique Let’s Encrypt, validé par DNS</td><td role="cell" data-l="Limite">Dépend de l’API Cloudflare</td></tr>
     </tbody>
   </table>
+  <h3 class="sub" id="pannes">Si une partie s’arrête</h3>
+  <table role="table" class="choices faults">
+    <caption class="sr">Effets d’une panne, d’après l’architecture</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Panne</th><th role="columnheader" scope="col">Ce qui s’arrête</th><th role="columnheader" scope="col">Ce qui reste</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Orange Pi</th><td role="cell" data-l="S’arrête">Le DNS et le DHCP du foyer, et le filtrage de mes appareils à distance</td><td role="cell" data-l="Reste">Les tunnels des visiteurs, qui ne passent pas par lui</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Serveur Proxmox</th><td role="cell" data-l="S’arrête">Les 11 conteneurs : sites, jeux, outils privés et sauvegardes</td><td role="cell" data-l="Reste">Le DNS et le DHCP du foyer, sur l’Orange Pi</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Connexion Internet</th><td role="cell" data-l="S’arrête">Les sites et les jeux publics, l’accès à distance</td><td role="cell" data-l="Reste">Le réseau local entre les appareils et les deux machines</td></tr>
+    </tbody>
+  </table>
+  <p class="src faults-src">Déduit de l’architecture, sans test de coupure.</p>
   <h3 class="sub">Prévu, pas encore en place</h3>
   <dl class="rows two">
     <div><dt>NAS TrueNAS</dt><dd>Deux disques en RAID, 4 To, pour la redondance et la protection des données.</dd></div>
@@ -410,7 +421,7 @@
 <section id="contact" aria-labelledby="h-contact">
   <h2 id="h-contact">Un emploi étudiant à proposer, ou une question ?</h2>
   <p>Je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion (HEG-Genève, 2024-2028).</p>
-  <p class="links"><a class="btn" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a><a href="https://github.com/WalV1x/">Mon profil GitHub</a></p>
+  <p class="links"><a class="btn" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a><a href="assets/cv-liandro-gameiro-da-silva.pdf">Mon CV (PDF, 1 page)</a><a href="https://github.com/WalV1x/">Mon profil GitHub</a></p>
 </section>
 
 </main>
@@ -421,8 +432,8 @@
 </footer>
 <div class="tip" role="tooltip" id="tip-cloudflare" hidden>Accès : par le tunnel Cloudflare, sans port ouvert sur la box. <span class="src">État au 23 déc. 2026</span></div>
 <div class="tip" role="tooltip" id="tip-tailscale" hidden>Accès : depuis le réseau local ou, à distance, par le VPN Tailscale. <span class="src">État au 23 déc. 2026</span></div>
-<div class="tip" role="tooltip" id="tip-beszel" hidden>Source : Beszel, qui supervise les deux machines. Accès : local et VPN. <span class="src">Relevé du 22 déc. 2026</span></div>
-<div class="tip" role="tooltip" id="tip-adguard" hidden>Source : AdGuard Home, sur l’Orange Pi Zero 3. Accès : local et VPN. <span class="src">Relevé du 22 déc. 2026</span></div>
+<div class="tip" role="tooltip" id="tip-beszel" hidden>Source : Beszel, qui supervise les deux machines. Accès : local et VPN. <span class="src">Relevé du 23 déc. 2026</span></div>
+<div class="tip" role="tooltip" id="tip-adguard" hidden>Source : AdGuard Home, sur l’Orange Pi Zero 3. Accès : local et VPN. <span class="src">Relevé du 23 déc. 2026</span></div>
 <p class="toast" role="status" aria-live="polite"></p>
 </body>
 </html>
