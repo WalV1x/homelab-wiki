@@ -54,7 +54,9 @@ main > .hero { padding-top: clamp(36px, 6vw, 84px); display: grid; gap: 40px; }
 h1 { font-size: clamp(2.45rem, 10.6vw, 5rem); line-height: 1; letter-spacing: -.045em; }
 .lead { max-width: 36em; margin-top: clamp(24px, 3vw, 36px); font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.5; }
 .job { max-width: 38em; margin-top: 18px; color: var(--soft); }
-.hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo { overflow: hidden; }
+.hero-photo .photo { border-radius: 14px; }
 figcaption { margin-top: 12px; color: var(--soft); font-size: .95rem; }
 
 /* Aperçu */
@@ -67,7 +69,7 @@ figcaption { margin-top: 12px; color: var(--soft); font-size: .95rem; }
 .specs div { display: grid; grid-template-columns: 6.6em 1fr; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
 .specs dt { color: var(--soft); }
 .t-pi { padding: 0; overflow: hidden; }
-.t-pi > div { padding: clamp(22px, 2.6vw, 32px); }
+.t-pi > div:not(.photo) { padding: clamp(22px, 2.6vw, 32px); }
 .t-pi img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 58%; filter: brightness(.82); }
 .fact { color: var(--soft); }
 .fact b { display: block; margin-bottom: 10px; color: var(--text); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
@@ -295,13 +297,40 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
 /* Survol du tableau des services : le chemin correspondant ressort dans le schéma */
 .wide.dim [data-p]:not(.on) { opacity: .3; }
 
+/* Filtres du tableau des services */
+.filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filters button { min-height: 44px; padding: 0 16px; font: 500 .95rem var(--sans); color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.filters button:hover { color: var(--text); background: var(--s1); }
+.filters button[aria-pressed=true] { color: var(--text); background: var(--s2); border-color: var(--copper); }
+.services tr[hidden] { display: none; }
+
+/* Infobulles : source, date et règle d'accès */
+.js [data-tip] { width: fit-content; cursor: help; text-decoration: underline dotted #5B6977; text-underline-offset: .3em; }
+.js [data-tip]:hover { text-decoration-color: var(--copper); }
+.tip { position: absolute; z-index: 9; width: max-content; max-width: min(320px, calc(100vw - 24px)); padding: 10px 14px; font-size: .925rem; line-height: 1.45; background: var(--s2); border: 1px solid #465362; border-radius: 8px; }
+.tip .src { display: block; margin-top: 4px; }
+
+/* Progression de lecture et liseré de section : visibles seulement avec les animations */
+.progress { display: none; }
+
 /* Tout mouvement est ici : rien ne bouge si le visiteur le refuse */
 @media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  a, .menu-btn, .tile, .services tr, .choices tr, .btn, .anchor, .box button { transition: color .15s, background-color .15s, border-color .15s, opacity .15s; }
+  a, .menu-btn, .tile, .services tr, .choices tr, .btn, .anchor, .box button, .filters button { transition: color .15s, background-color .15s, border-color .15s, opacity .15s; }
   .rail li a::before, .toast, .wide [data-p] { transition: opacity .2s; }
   .fade { opacity: 0; transform: translateY(10px); }
   .fade.in { opacity: 1; transform: none; transition: opacity .35s ease-out, transform .35s ease-out; }
   .fill i { transform: scaleX(0); transform-origin: left; }
   .fill.in i { transform: none; transition: transform .35s ease-out; }
+  .photo img { transition: transform .35s ease-out; }
+  .photo:hover img { transform: scale(1.03); }
+  .tip { animation: show .15s ease-out; }
+  .progress { display: block; position: fixed; inset: 0 0 auto; z-index: 15; height: 2px; background: var(--copper); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+  @supports (animation-timeline: scroll()) { .progress { animation: read linear both; animation-timeline: scroll(root); } }
+  /* Le délai laisse finir le défilement fluide avant que le liseré s'efface */
+  .hero h1 { position: relative; }
+  main > section:target :is(.anchored, h1)::before { content: ""; position: absolute; left: -7px; top: .1em; bottom: .1em; width: 2px; background: var(--copper); animation: flash 1.5s ease-in .5s both; }
 }
+@keyframes read { to { transform: scaleX(1); } }
+@keyframes flash { 60% { opacity: 1; } to { opacity: 0; } }
+@keyframes show { from { opacity: 0; } }
