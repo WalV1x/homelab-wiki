@@ -199,33 +199,28 @@ document.body.append(box);
 const [closeBtn, view] = box.children;
 closeBtn.addEventListener('click', () => box.close());
 box.addEventListener('click', e => { if (e.target === box) box.close(); });
-const zoomable = (els, label, isSchema) => {
+document.querySelectorAll('.scroll').forEach(d => {
+  const img = d.firstElementChild;
   const b = document.createElement('button');
+  d.removeAttribute('tabindex');
   b.className = 'zoom';
   b.type = 'button';
-  b.setAttribute('aria-label', 'Agrandir : ' + label);
-  els[0].before(b);
-  b.append(...els);
+  b.setAttribute('aria-label', 'Agrandir : ' + img.alt);
+  img.before(b);
+  b.append(img);
   b.addEventListener('click', () => {
-    const src = els.find(el => el.getBoundingClientRect().width);
-    const copy = src.cloneNode(true);
-    if (!isSchema) copy.style.width = `max(${src.naturalWidth}px, min(96vw - 34px, ${src.naturalWidth * 1.5}px))`;
-    view.className = isSchema ? 'schema live' + (document.querySelector('.schema').matches('.paused') ? ' paused' : '') : '';
+    const copy = img.cloneNode();
+    copy.style.width = `max(${img.naturalWidth}px, min(96vw - 34px, ${img.naturalWidth * 1.5}px))`;
     view.setAttribute('role', 'region');
-    view.setAttribute('aria-label', label);
+    view.setAttribute('aria-label', img.alt);
     view.replaceChildren(copy);
-    box.setAttribute('aria-label', label);
+    box.setAttribute('aria-label', img.alt);
     box.showModal();
     view.scrollTo(0, 0);
   });
-};
-zoomable([...document.querySelectorAll('.schema .wide, .schema .tall')], 'schéma d’architecture réseau', true);
-document.querySelectorAll('.scroll').forEach(d => {
-  d.removeAttribute('tabindex');
-  zoomable([d.firstElementChild], d.firstElementChild.alt);
 });
 
-// Le chemin choisi dans la légende, ou survolé dans le tableau des services, ressort dans le schéma.
+// Un chemin ressort au survol du schéma, de sa légende ou du tableau des services. Un clic dans le schéma ou la légende le garde.
 const maps = [...document.querySelectorAll('.schema .wide, .schema .tall')];
 const parts = maps.flatMap(m => [...m.querySelectorAll('[data-p]')]);
 const body = document.querySelector('.services tbody');
@@ -234,6 +229,17 @@ const light = paths => {
   maps.forEach(m => m.classList.toggle('dim', paths.length > 0));
   parts.forEach(el => el.classList.toggle('on', el.dataset.p.split(' ').some(p => paths.includes(p))));
 };
+const choose = paths => {
+  chosen = paths.join() === chosen.join() ? [] : paths;
+  keys.forEach(k => k.setAttribute('aria-pressed', chosen.length > 0 && k.dataset.p === chosen.join(' ')));
+  light(chosen);
+};
+const pathsAt = e => e.target.closest('[data-p]')?.dataset.p.split(' ');
+maps.forEach(m => {
+  m.addEventListener('pointerover', e => light(pathsAt(e) || chosen));
+  m.addEventListener('pointerleave', () => light(chosen));
+  m.addEventListener('click', e => choose(pathsAt(e) || []));
+});
 body.addEventListener('pointerover', e => {
   const badge = e.target.closest('.acc');
   const badges = badge ? [badge] : [...e.target.closest('tr').querySelectorAll('.acc')];
@@ -245,16 +251,12 @@ const keys = [...document.querySelectorAll('.legend [data-p]')].map(span => {
   const paths = span.dataset.p.split(' ');
   b.type = 'button';
   b.className = 'path';
+  b.dataset.p = span.dataset.p;
   b.setAttribute('aria-pressed', 'false');
   b.append(...span.childNodes);
   span.replaceWith(b);
   b.addEventListener('pointerenter', () => light(paths));
   b.addEventListener('pointerleave', () => light(chosen));
-  b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') !== 'true';
-    keys.forEach(k => k.setAttribute('aria-pressed', on && k === b));
-    chosen = on ? paths : [];
-    light(chosen);
-  });
+  b.addEventListener('click', () => choose(paths));
   return b;
 });

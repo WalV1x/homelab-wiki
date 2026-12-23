@@ -272,9 +272,8 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; padding: 8px 16px; font-size: .95rem; background: var(--s2); border: 1px solid var(--line); border-radius: 8px; transform: translateX(-50%); pointer-events: none; opacity: 0; }
 .toast.on { opacity: 1; }
 
-/* Agrandissement du schéma et des captures */
+/* Agrandissement des captures */
 .zoom { display: block; max-width: 100%; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: zoom-in; }
-.schema .zoom { width: 100%; }
 @media (max-width: 719px) { .scroll .zoom { max-width: none; } }
 .box { max-width: 96vw; max-height: 94vh; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .box[open] { display: flex; flex-direction: column; }
@@ -282,15 +281,14 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
 .box button { align-self: flex-end; min-height: 44px; padding: 0 18px; font: 500 .95rem var(--sans); color: var(--soft); background: none; border: 0; cursor: pointer; }
 .box button:hover { color: var(--text); }
 .box button:focus-visible { outline-offset: -4px; }
-.box > div { container-type: normal; padding: 0 16px 16px; overflow: auto; overscroll-behavior: contain; }
-.box img, .box .schema svg { display: block; max-width: none; margin: 0; }
-.box .wide { width: min(calc(96vw - 34px), 1500px); }
-.box .tall { width: max(calc(96vw - 34px), 480px); max-width: 560px; }
+.box > div { padding: 0 16px 16px; overflow: auto; overscroll-behavior: contain; }
+.box img { display: block; max-width: none; margin: 0; }
 
 /* Légende et tableau des services : le chemin choisi ressort dans le schéma */
 .path { display: flex; align-items: center; gap: 10px; margin: -4px -8px; padding: 4px 8px; font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .path:hover { color: var(--text); }
 .path[aria-pressed=true] { color: var(--text); background: var(--s2); }
+.js .schema [data-p] { cursor: pointer; }
 .dim [data-p]:not(.on) { opacity: .3; }
 
 /* Filtres du tableau des services */
