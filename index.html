@@ -70,6 +70,7 @@
       <h3>Serveur Proxmox</h3>
       <p>Il héberge tous les services. Il n’est pas allumé en permanence : les tâches planifiées manquées se rattrapent au démarrage.</p>
       <dl class="specs">
+        <div><dt>Modèle</dt><dd>BOSGAME P4 Plus</dd></div>
         <div><dt>Processeur</dt><dd>AMD Ryzen 7 5700U, 8 cœurs, 16 threads</dd></div>
         <div><dt>Mémoire</dt><dd>32 Go</dd></div>
         <div><dt>Stockage</dt><dd>SSD NVMe, 1 To</dd></div>
@@ -189,29 +190,34 @@
 </section>
 
 <section id="resultats" aria-labelledby="h-res">
-  <h2 id="h-res">Résultats mesurés</h2>
+  <div class="head">
+    <h2 id="h-res">Résultats mesurés</h2>
+    <p>Glance, mon tableau de bord, avant et après une optimisation faite avec l’aide de l’IA.</p>
+  </div>
   <table role="table" class="shift">
-    <caption class="sr">État avant et après correction</caption>
-    <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Sujet</th><th role="columnheader" scope="col">Avant</th><th role="columnheader" scope="col">Après</th></tr></thead>
+    <caption class="sr">Tableau de bord Glance, avant et après optimisation</caption>
+    <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Mesure</th><th role="columnheader" scope="col">Avant</th><th role="columnheader" scope="col">Après</th></tr></thead>
     <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">Usurper l’adresse IP d’un autre conteneur <small class="src">Test sur les conteneurs · <span class="nw">21-22 déc. 2026</span></small></th><td role="cell" class="was"><span class="lab">Avant</span>Possible</td><td role="cell" class="now"><span class="lab">Après</span>Bloqué</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Sauvegarde manquée quand le serveur est éteint <small class="src">Réglages Proxmox · <span class="nw">21-22 déc. 2026</span></small></th><td role="cell" class="was"><span class="lab">Avant</span>Perdue</td><td role="cell" class="now"><span class="lab">Après</span>Rattrapée au démarrage</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Accès SSH à l’Orange Pi <small class="src">Test depuis le PC · 22 déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>Refusé</td><td role="cell" class="now"><span class="lab">Après</span>Rétabli</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Redirection de port sur la box <small class="src">Réglages de la box · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>Une, inutilisée</td><td role="cell" class="now"><span class="lab">Après</span>Aucune</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Première ouverture du tableau de bord <small class="src">Temps de chargement · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>1,6 s</td><td role="cell" class="now"><span class="lab">Après</span>0,7 à 1,2 s</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Page d’état des services <small class="src">Temps de chargement · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>3,0 s</td><td role="cell" class="now"><span class="lab">Après</span>1,2 à 1,5 s</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Écritures sur le disque <small class="src">Moyenne sur une semaine · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>690 Ko/s</td><td role="cell" class="now"><span class="lab">Après</span>Presque 0</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Disque utilisé par le conteneur <small class="src">Part de son espace · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>68,7 %</td><td role="cell" class="now"><span class="lab">Après</span>21,6 %</td></tr>
     </tbody>
   </table>
 
-  <h3 class="sub">L’état du serveur</h3>
+  <h3 class="sub">La connexion et le serveur</h3>
   <dl class="metrics">
-    <div class="big"><dt>Débit entre mon PC et le serveur</dt><dd>~2,3 <span>Gb/s</span></dd><dd class="src">Mesure · <span class="nw">21-22 déc. 2026</span></dd></div>
-    <div><dt>Envoi vers Internet</dt><dd>~880 <span>Mb/s</span></dd><dd class="src">Mesure · <span class="nw">21-22 déc. 2026</span></dd></div>
+    <div class="big"><dt>Débit Internet, réception</dt><dd>2,33 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker · 23 déc. 2026</dd></div>
+    <div><dt>Débit Internet, envoi</dt><dd>2,35 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker · 23 déc. 2026</dd></div>
+    <div><dt>Latence Internet</dt><dd>2 <span>ms</span></dd><dd class="src">Speedtest Tracker · 23 déc. 2026</dd></div>
+    <div><dt>Débit entre mon PC et le serveur</dt><dd>~2,3 <span>Gb/s</span></dd><dd class="src">Mesure · <span class="nw">21-22 déc. 2026</span></dd></div>
+    <div><dt>Mémoire disponible</dt><dd>~26 <span>Go sur 32</span></dd><dd class="src">free -m · 23 déc. 2026</dd></div>
+    <div><dt>Processeur utilisé</dt><dd>1,3 <span>%</span></dd><dd class="src">Moyenne sur une semaine · déc. 2026</dd></div>
     <div><dt>Température au repos</dt><dd>~40 <span>°C</span></dd><dd class="src">Relevé · <span class="nw">21-22 déc. 2026</span></dd></div>
-    <div><dt>Processeur utilisé</dt><dd>1,26 <span>%</span></dd><dd class="src">Beszel · 22 déc. 2026</dd></div>
-    <div><dt>Mémoire utilisée</dt><dd>13,7 <span>%</span></dd><dd class="src">Beszel · 22 déc. 2026</dd></div>
   </dl>
   <figure class="shot">
     <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/beszel-noeuds.webp" width="752" height="133" loading="lazy" alt="Tableau Beszel. Serveur : processeur 1,26 %, mémoire 13,7 %, disque 10,6 %. Orange Pi Zero 3 : processeur 0,85 %, mémoire 28,0 %, disque 3,02 %."></div>
-    <figcaption>Les deux machines dans Beszel <span class="src">Beszel · 22 déc. 2026</span></figcaption>
+    <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src">Beszel · 22 déc. 2026</span></figcaption>
   </figure>
 </section>
 
@@ -237,6 +243,29 @@
       <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell">Historique du débit de la connexion Internet</td><td role="cell"><span class="acc"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
     </tbody>
   </table>
+  <div class="ram">
+    <h3 class="sub">La mémoire de chaque conteneur</h3>
+    <p>Au moment du relevé, les 11 conteneurs utilisaient ensemble 1 951 Mo. Le contour montre la limite, le remplissage l’usage.</p>
+    <table role="table" class="bars">
+      <caption class="sr">Mémoire utilisée et limite par conteneur, en Mo</caption>
+      <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Conteneur</th><th role="columnheader" scope="col">Proportion</th><th role="columnheader" scope="col">Usage et limite</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Pelican Wings</th><td role="cell"><span class="cap" role="img" aria-label="104 Mo utilisés sur une limite de 10 240 Mo" style="width:100.00%"><i style="width:1.02%"></i></span></td><td role="cell"><b>104</b><span>/ 10 240 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell"><span class="cap" role="img" aria-label="659 Mo utilisés sur une limite de 6 144 Mo" style="width:60.00%"><i style="width:10.73%"></i></span></td><td role="cell"><b>659</b><span>/ 6 144 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">FigCraft</th><td role="cell"><span class="cap" role="img" aria-label="55 Mo utilisés sur une limite de 5 120 Mo" style="width:50.00%"><i style="width:1.07%"></i></span></td><td role="cell"><b>55</b><span>/ 5 120 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell"><span class="cap" role="img" aria-label="346 Mo utilisés sur une limite de 3 072 Mo" style="width:30.00%"><i style="width:11.26%"></i></span></td><td role="cell"><b>346</b><span>/ 3 072 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Pelican Panel</th><td role="cell"><span class="cap" role="img" aria-label="285 Mo utilisés sur une limite de 1 024 Mo" style="width:10.00%"><i style="width:27.83%"></i></span></td><td role="cell"><b>285</b><span>/ 1 024 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Proxmox Backup Server</th><td role="cell"><span class="cap" role="img" aria-label="51 Mo utilisés sur une limite de 1 024 Mo" style="width:10.00%"><i style="width:4.98%"></i></span></td><td role="cell"><b>51</b><span>/ 1 024 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Glance</th><td role="cell"><span class="cap" role="img" aria-label="64 Mo utilisés sur une limite de 768 Mo" style="width:7.50%"><i style="width:8.33%"></i></span></td><td role="cell"><b>64</b><span>/ 768 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell"><span class="cap" role="img" aria-label="148 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:28.91%"></i></span></td><td role="cell"><b>148</b><span>/ 512 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Nginx Proxy Manager</th><td role="cell"><span class="cap" role="img" aria-label="144 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:28.12%"></i></span></td><td role="cell"><b>144</b><span>/ 512 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Filebrowser</th><td role="cell"><span class="cap" role="img" aria-label="48 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:9.38%"></i></span></td><td role="cell"><b>48</b><span>/ 512 Mo</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Beszel</th><td role="cell"><span class="cap" role="img" aria-label="47 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:9.18%"></i></span></td><td role="cell"><b>47</b><span>/ 512 Mo</span></td></tr>
+      </tbody>
+    </table>
+    <p class="axis" aria-hidden="true"><span>0</span><span>5 120</span><span>10 240 Mo</span></p>
+    <p class="src">Relevé sur Proxmox · 23 déc. 2026</p>
+  </div>
   <figure class="shot">
     <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/nginx-hotes.webp" width="944" height="171" loading="lazy" alt="Trois hôtes dans Nginx Proxy Manager : certificat Let’s Encrypt, accès local uniquement, statut en ligne. Domaines et destinations masqués."></div>
     <figcaption>Trois des 13 hôtes web, domaines et destinations masqués. Certains hôtes pointent vers Proxmox ou l’Orange Pi, pas vers un conteneur. <span class="src">Nginx Proxy Manager · 22 déc. 2026</span></figcaption>
@@ -299,7 +328,7 @@
 
 <section id="incidents" aria-labelledby="h-inc">
   <div class="head">
-    <h2 id="h-inc">Trois incidents, du constat au contrôle</h2>
+    <h2 id="h-inc">Quatre incidents, du constat au contrôle</h2>
     <p>Diagnostiqués et corrigés avec l’aide de l’IA, puis testés.</p>
   </div>
   <article class="case">
@@ -328,6 +357,15 @@
       <div class="ok"><dt>Résultat</dt><dd>Accès rétabli sans réactiver les mots de passe. Services vérifiés au redémarrage. <span class="src">Test depuis le PC · 22 déc. 2026</span></dd></div>
     </dl>
   </article>
+  <article class="case">
+    <h3>Un service cassé qui écrivait sans arrêt sur le disque</h3>
+    <dl>
+      <div><dt>Problème</dt><dd>Le conteneur de Glance écrivait 690 Ko/s en moyenne sur une semaine. <span class="src">Audit · 23 déc. 2026</span></dd></div>
+      <div><dt>Cause</dt><dd>Le script d’un service annexe, l’image du jour de la NASA, n’existait plus. Le service échouait et redémarrait toutes les 3 secondes. Il a laissé 103 735 lignes dans les journaux.</dd></div>
+      <div><dt>Action</dt><dd>Service désactivé et retiré.</dd></div>
+      <div class="ok"><dt>Résultat</dt><dd>Écritures presque nulles. <span class="src">Contrôle · 23 déc. 2026</span></dd></div>
+    </dl>
+  </article>
 </section>
 
 <section id="securite" aria-labelledby="h-sec">
@@ -336,7 +374,7 @@
     <div><dt>Box</dt><dd>Aucun port ouvert. Pare-feu IPv4 et IPv6 actifs, UPnP et WPS désactivés.</dd></div>
     <div><dt>Conteneurs</dt><dd>Un pare-feu par conteneur. Les accès au reste du réseau local sont bloqués ou réduits au nécessaire sur plusieurs d’entre eux.</dd></div>
     <div><dt>SSH</dt><dd>Par clé uniquement, sur le serveur, dans les conteneurs et sur l’Orange Pi.</dd></div>
-    <div><dt>Double authentification</dt><dd>Active sur Proxmox et sur le compte Cloudflare, qui gère mon domaine et le tunnel des sites.</dd></div>
+    <div><dt>Double authentification</dt><dd>Active sur Proxmox, sur Nginx Proxy Manager et sur le compte Cloudflare, qui gère mon domaine et le tunnel des sites.</dd></div>
     <div><dt>VPN</dt><dd>Les règles Tailscale n’ouvrent que les ports utiles.</dd></div>
     <div><dt>Domaine</dt><dd>HTTPS forcé, TLS 1.2 au minimum et DNSSEC. CAA réserve les certificats à Let’s Encrypt. SPF et DMARC sont stricts.</dd></div>
     <div><dt>Orange Pi</dt><dd>Pare-feu UFW : joignable seulement depuis le réseau local et le VPN.</dd></div>
@@ -348,7 +386,7 @@
   <div class="backup">
     <div>
       <h2 id="h-sauv">Une sauvegarde par jour, vérifiée chaque semaine</h2>
-      <p>Proxmox Backup Server enregistre seulement ce qui a changé. Une restauration a été testée en décembre 2026. Les photos d’Immich ne sont pas incluses.</p>
+      <p>Proxmox Backup Server enregistre seulement ce qui a changé. En décembre 2026, j’ai testé la restauration d’un conteneur entier et de six fichiers de configuration. Les photos d’Immich ne sont pas incluses.</p>
     </div>
     <dl class="keep">
       <div><dt>jours</dt><dd>7</dd></div>
@@ -393,7 +431,7 @@
 </main>
 
 <footer>
-  <p>Homelab et site réalisés avec l’aide de l’IA. État relevé les 21 et 22 décembre 2026.</p>
+  <p>Homelab et site réalisés avec l’aide de l’IA. État au 23 décembre 2026.</p>
   <p><a href="https://github.com/WalV1x/homelab-wiki">Code source du site</a></p>
 </footer>
 </body>
