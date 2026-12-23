@@ -57,7 +57,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   enter('main > section:not(.hero, .overview) > *', 'fade');
   enter('.ablock .bar', 'fill');
 
-  // Filtre DNS : 36 requêtes arrivent une fois, 4 s'arrêtent sur la barrière (11 %).
+  // Filtre DNS : 36 requêtes arrivent une fois, 6 s'arrêtent sur la barrière (17 %).
   const sieve = document.querySelector('.sieve svg');
   if (sieve.getBoundingClientRect().top > innerHeight) {
     sieve.classList.add('wait');
@@ -65,9 +65,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       if (!e.isIntersecting) return;
       io.disconnect();
       sieve.classList.remove('wait');
-      // Les places du fond se remplissent d'abord ; un point bloqué arrive tous les neuf.
+      // Les places du fond se remplissent d'abord ; un point bloqué arrive tous les six.
       const passed = [...sieve.querySelectorAll('.ok circle')].sort((a, b) => b.cx.baseVal.value - a.cx.baseVal.value);
-      const order = [...sieve.querySelectorAll('.ko circle')].flatMap((c, i) => [...passed.slice(8 * i, 8 * i + 5), c, ...passed.slice(8 * i + 5, 8 * i + 8)]);
+      const order = [...sieve.querySelectorAll('.ko circle')].flatMap((c, i) => [...passed.slice(5 * i, 5 * i + 3), c, ...passed.slice(5 * i + 3, 5 * i + 5)]);
       order.forEach((c, i) => c.animate(
         [{ transform: `translateX(${4 - c.cx.baseVal.value}px)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }],
         { duration: 900, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
@@ -244,6 +244,25 @@ maps.forEach(m => {
   m.addEventListener('pointerleave', () => light(chosen));
   m.addEventListener('click', e => choose(pathsAt(e) || []));
 });
+
+// Panne simulée : couper l'Orange Pi éteint le DNS et tout ce qui y mène.
+const plan = document.querySelector('.schema');
+const outage = document.createElement('div');
+outage.className = 'outage';
+outage.innerHTML = '<button type="button">Couper l’Orange Pi</button><p><span role="status">Simuler sa panne, pour voir ce qui en dépend.</span></p>';
+plan.after(outage);
+const cutBtn = outage.firstChild;
+const effect = outage.querySelector('span');
+const idle = effect.textContent;
+const down = 'Le foyer perd le DNS et le DHCP. Mes appareils à distance perdent le filtrage. Les visiteurs ne passent pas par l’Orange Pi : leurs chemins restent en place.';
+effect.parentNode.dataset.fit = down; // réserve la hauteur du texte le plus long
+cutBtn.addEventListener('click', () => {
+  const off = plan.classList.toggle('cut');
+  if (chosen.length) choose(chosen);
+  cutBtn.textContent = off ? 'Rallumer l’Orange Pi' : 'Couper l’Orange Pi';
+  effect.textContent = off ? down : idle;
+});
+
 body.addEventListener('pointerover', e => {
   const badge = e.target.closest('.acc');
   const badges = badge ? [badge] : [...e.target.closest('tr').querySelectorAll('.acc')];
