@@ -33,6 +33,19 @@ const spy = new IntersectionObserver(es => {
 sections.forEach(s => spy.observe(s));
 new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; mark(); }, { threshold: .9 }).observe(document.querySelector('footer'));
 
+// Filtres du tableau des services, par mode d'accès
+const filters = document.querySelector('.filters');
+const rows = [...document.querySelectorAll('.services tbody tr')];
+filters.hidden = false;
+filters.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const keys = b.dataset.f.split(' ');
+  rows.forEach(r => { r.hidden = b.dataset.f !== '' && ![...r.querySelectorAll('.acc')].some(a => a.dataset.p.split(' ').some(p => keys.includes(p))); });
+  filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  filters.querySelector('[role=status]').textContent = `${rows.filter(r => !r.hidden).length} services affichés sur ${rows.length}`;
+});
+
 // Entrée unique des blocs sous l'écran ; ce qui est déjà visible ne bouge pas.
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const once = new IntersectionObserver(es => es.forEach(e => {
@@ -43,7 +56,51 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   });
   enter('main > section:not(.hero, .overview) > *', 'fade');
   enter('.ablock .bar', 'fill');
+
+  // Progression de lecture, sans les animations liées au défilement
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    const bar = document.querySelector('.progress');
+    const read = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; };
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', read);
+    read();
+  }
+
+  // Recliquer sur l'ancre déjà active rejoue le liseré.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.hash === location.hash) document.querySelector(a.hash).getAnimations({ subtree: true })
+      .filter(x => x.animationName === 'flash').forEach(x => { x.cancel(); x.play(); });
+  });
 }
+
+// Infobulles : au survol, au focus et au toucher ; Échap les ferme.
+let tip, tipTimer;
+const hideTip = () => { clearTimeout(tipTimer); if (tip) tip.hidden = true; };
+const leaveTip = () => { clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 120); };
+const showTip = el => {
+  hideTip();
+  tip = document.getElementById('tip-' + el.dataset.tip);
+  tip.hidden = false;
+  const r = el.getBoundingClientRect();
+  const above = r.top - tip.offsetHeight - 6;
+  tip.style.left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - tip.offsetWidth - 12)) + scrollX + 'px';
+  tip.style.top = (above > 76 ? above : r.bottom + 6) + scrollY + 'px';
+};
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-describedby', 'tip-' + el.dataset.tip);
+  el.addEventListener('pointerenter', () => showTip(el));
+  el.addEventListener('pointerleave', leaveTip);
+  el.addEventListener('focus', () => showTip(el));
+  el.addEventListener('blur', hideTip);
+});
+document.querySelectorAll('.tip').forEach(t => {
+  t.addEventListener('pointerenter', () => clearTimeout(tipTimer));
+  t.addEventListener('pointerleave', leaveTip);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
 
 // Liens de section : l'adresse publique est copiée, même en local.
 const toast = document.querySelector('.toast');

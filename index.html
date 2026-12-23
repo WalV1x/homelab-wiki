@@ -28,6 +28,7 @@
 <script src="assets/js/script.js" defer></script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="rail">
@@ -58,7 +59,7 @@
     <p class="job">Étudiant à la HEG-Genève, je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion. <a class="nw" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a></p>
   </div>
   <figure class="hero-photo">
-    <img src="assets/images/web/mini-pc.webp" width="1040" height="780" alt="Mini PC noir posé sur un meuble en bois, voyant d’alimentation allumé : c’est le serveur Proxmox." fetchpriority="high">
+    <div class="photo"><img src="assets/images/web/mini-pc.webp" width="1040" height="780" alt="Mini PC noir posé sur un meuble en bois, voyant d’alimentation allumé : c’est le serveur Proxmox." fetchpriority="high"></div>
     <figcaption>Le serveur Proxmox</figcaption>
   </figure>
 </section>
@@ -79,7 +80,7 @@
       </dl>
     </article>
     <article class="tile t-pi">
-      <img src="assets/images/web/orange-pi.webp" width="1040" height="780" loading="lazy" alt="Orange Pi Zero 3 sous son dissipateur noir, avec un câble réseau et une petite antenne.">
+      <div class="photo"><img src="assets/images/web/orange-pi.webp" width="1040" height="780" loading="lazy" alt="Orange Pi Zero 3 sous son dissipateur noir, avec un câble réseau et une petite antenne."></div>
       <div>
         <h3>Orange Pi Zero 3</h3>
         <p>Il assure le DNS et le DHCP du foyer. Il reste allumé en continu.</p>
@@ -217,7 +218,7 @@
   </dl>
   <figure class="shot">
     <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/beszel-noeuds.webp" width="752" height="133" loading="lazy" alt="Tableau Beszel. Serveur : processeur 1,26 %, mémoire 13,7 %, disque 10,6 %. Orange Pi Zero 3 : processeur 0,85 %, mémoire 28,0 %, disque 3,02 %."></div>
-    <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src">Beszel · 22 déc. 2026</span></figcaption>
+    <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src" data-tip="beszel">Beszel · 22 déc. 2026</span></figcaption>
   </figure>
 </section>
 
@@ -226,21 +227,28 @@
     <h2 id="h-serv">Onze services, et qui peut les joindre</h2>
     <p>Chaque outil a son conteneur LXC. Seule exception : les sites WordPress partagent le même, sous Docker.</p>
   </div>
+  <div class="filters" role="group" aria-label="Filtrer les services par accès" hidden>
+    <button type="button" aria-pressed="true" data-f="">Tous</button>
+    <button type="button" aria-pressed="false" data-f="cf jeu">Tunnels</button>
+    <button type="button" aria-pressed="false" data-f="vpn">VPN</button>
+    <button type="button" aria-pressed="false" data-f="lan">Local</button>
+    <span class="sr" role="status"></span>
+  </div>
   <table role="table" class="services">
     <caption class="sr">Services hébergés, rôle et mode d’accès</caption>
     <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Service</th><th role="columnheader" scope="col">Rôle</th><th role="columnheader" scope="col">Accès</th></tr></thead>
     <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell">Sites pour des clients, mes amis et moi, gérés avec Dockge</td><td role="cell"><span class="acc" data-p="cf"><i class="ln pub"></i>Tunnel Cloudflare, restreint par Cloudflare Access</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">FigCraft</th><td role="cell">Alternative à Figma sans abonnement, pour deux amis et moi. Projet open source, installé à partir de sa <a href="https://craft.wiki/apps/figcraft/live-sessions/">documentation</a></td><td role="cell"><span class="acc" data-p="cf"><i class="ln pub"></i>Tunnel Cloudflare, publication protégée par clé</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Pelican Wings</th><td role="cell">Exécution des serveurs Minecraft et Satisfactory</td><td role="cell"><span class="acc" data-p="jeu"><i class="ln pub"></i>Jeux : playit.gg</span><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Agent : local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Pelican Panel</th><td role="cell">Administration des serveurs de jeux</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Nginx Proxy Manager</th><td role="cell">Reverse proxy des interfaces privées, certificats Let’s Encrypt automatisés</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Proxmox Backup Server</th><td role="cell">Sauvegarde des conteneurs</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Beszel</th><td role="cell">Supervision des deux machines</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Glance</th><td role="cell">Tableau de bord, page d’accueil du homelab</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell">Photos auto-hébergées, environ 190 Go</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Filebrowser</th><td role="cell">Gestion et partage de fichiers</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell">Historique du débit de la connexion Internet</td><td role="cell"><span class="acc" data-p="lan vpn"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell">Sites pour des clients, mes amis et moi, gérés avec Dockge</td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare, restreint par Cloudflare Access</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">FigCraft</th><td role="cell">Alternative à Figma sans abonnement, pour deux amis et moi. Projet open source, installé à partir de sa <a href="https://craft.wiki/apps/figcraft/live-sessions/">documentation</a></td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare, publication protégée par clé</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Pelican Wings</th><td role="cell">Exécution des serveurs Minecraft et Satisfactory</td><td role="cell"><span class="acc" data-p="jeu"><i class="ln pub"></i>Jeux : playit.gg</span><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Agent : local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Pelican Panel</th><td role="cell">Administration des serveurs de jeux</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Nginx Proxy Manager</th><td role="cell">Reverse proxy des interfaces privées, certificats Let’s Encrypt automatisés</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Proxmox Backup Server</th><td role="cell">Sauvegarde des conteneurs</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Beszel</th><td role="cell">Supervision des deux machines</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Glance</th><td role="cell">Tableau de bord, page d’accueil du homelab</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell">Photos auto-hébergées, environ 190 Go</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Filebrowser</th><td role="cell">Gestion et partage de fichiers</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell">Historique du débit de la connexion Internet</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
     </tbody>
   </table>
   <div class="ram">
@@ -286,15 +294,15 @@
       <div><dt>Hors du foyer</dt><dd>Mes appareils gardent ce DNS à travers Tailscale.</dd></div>
     </dl>
     <dl class="figures">
-      <div><dt>Requêtes en 24 h</dt><dd>33 624</dd><dd class="src">AdGuard Home · 22 déc. 2026</dd></div>
-      <div><dt>Requêtes bloquées en 24 h</dt><dd>3 728 <span>(11 %)</span></dd><dd class="src">AdGuard Home · 22 déc. 2026</dd></div>
-      <div><dt>Temps moyen de traitement</dt><dd>28 <span>ms</span></dd><dd class="src">AdGuard Home · 22 déc. 2026</dd></div>
+      <div><dt>Requêtes en 24 h</dt><dd>33 624</dd><dd class="src"><span data-tip="adguard">AdGuard Home · 22 déc. 2026</span></dd></div>
+      <div><dt>Requêtes bloquées en 24 h</dt><dd>3 728 <span>(11 %)</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 22 déc. 2026</span></dd></div>
+      <div><dt>Temps moyen de traitement</dt><dd>28 <span>ms</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 22 déc. 2026</span></dd></div>
       <div><dt>Mémoire d’AdGuard Home</dt><dd>environ 150 <span>Mo</span></dd><dd class="src">Toutes règles chargées · nov. 2026</dd></div>
     </dl>
   </div>
   <figure class="shot">
     <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/adguard-lists.webp" width="842" height="176" loading="lazy" alt="Listes actives dans AdGuard Home : TIF Mini 125 348 règles, Apple Tracker 97, LG webOS 464, Pro++ 266 616."></div>
-    <figcaption>Les quatre listes totalisent 392 525 règles. <span class="src">AdGuard Home · 22 déc. 2026</span></figcaption>
+    <figcaption>Les quatre listes totalisent 392 525 règles. <span class="src" data-tip="adguard">AdGuard Home · 22 déc. 2026</span></figcaption>
   </figure>
 
   <div class="ablock">
@@ -434,6 +442,10 @@
   <p>Homelab et site réalisés avec l’aide de l’IA. État au 23 décembre 2026.</p>
   <p><a href="https://github.com/WalV1x/homelab-wiki">Code source du site</a></p>
 </footer>
+<div class="tip" role="tooltip" id="tip-cloudflare" hidden>Accès : par le tunnel Cloudflare, sans port ouvert sur la box. <span class="src">État au 23 déc. 2026</span></div>
+<div class="tip" role="tooltip" id="tip-tailscale" hidden>Accès : depuis le réseau local ou, à distance, par le VPN Tailscale. <span class="src">État au 23 déc. 2026</span></div>
+<div class="tip" role="tooltip" id="tip-beszel" hidden>Source : Beszel, qui supervise les deux machines. Accès : local et VPN. <span class="src">Relevé du 22 déc. 2026</span></div>
+<div class="tip" role="tooltip" id="tip-adguard" hidden>Source : AdGuard Home, sur l’Orange Pi Zero 3. Accès : local et VPN. <span class="src">Relevé du 22 déc. 2026</span></div>
 <p class="toast" role="status" aria-live="polite"></p>
 </body>
 </html>
