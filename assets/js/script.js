@@ -59,6 +59,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
 
   // Schéma : les liaisons se tracent une fois, dans le sens du trafic. Un masque garde les pointillés et les flèches.
   const schema = document.querySelector('.schema');
+  const live = new IntersectionObserver(([e]) => schema.classList.toggle('live', e.isIntersecting));
   if (schema.getBoundingClientRect().top > innerHeight) {
     const links = [...schema.querySelectorAll('.e path')].map((path, i) => {
       path.insertAdjacentHTML('beforebegin', `<mask id="draw-${i}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1200" height="900"><path class="draw" pathLength="1" d="${path.getAttribute('d')}"/></mask>`);
@@ -68,13 +69,31 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     new IntersectionObserver(([e], io) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      links.forEach(path => {
+      Promise.all(links.map(path => {
         const mask = path.previousElementSibling;
-        mask.firstElementChild.animate({ strokeDashoffset: [1, 0] }, { duration: 600, delay: path.dataset.hop ? 600 : 0, easing: 'ease-in-out', fill: 'both' })
-          .onfinish = () => { path.removeAttribute('style'); mask.remove(); };
-      });
+        const draw = mask.firstElementChild.animate({ strokeDashoffset: [1, 0] }, { duration: 600, delay: path.dataset.hop ? 600 : 0, easing: 'ease-in-out', fill: 'both' });
+        return draw.finished.then(() => { path.removeAttribute('style'); mask.remove(); });
+      })).then(() => live.observe(schema));
     }, { rootMargin: '0px 0px -35% 0px' }).observe(schema);
-  }
+  } else live.observe(schema);
+
+  // Puis des points circulent sur les liaisons, tant que le schéma est à l'écran et sans pause demandée.
+  schema.querySelectorAll('.e > path').forEach(path => {
+    const flow = path.cloneNode();
+    flow.removeAttribute('style');
+    flow.classList.add('flow');
+    path.after(flow);
+  });
+  const pause = document.createElement('button');
+  pause.type = 'button';
+  pause.className = 'pause';
+  const setPause = on => {
+    schema.classList.toggle('paused', on);
+    pause.textContent = on ? 'Reprendre l’animation' : 'Mettre en pause';
+  };
+  setPause(false);
+  pause.addEventListener('click', () => setPause(!schema.classList.contains('paused')));
+  schema.querySelector('.legend').append(pause);
 
   // Progression de lecture, sans les animations liées au défilement
   if (!CSS.supports('animation-timeline: scroll()')) {
@@ -166,7 +185,7 @@ const zoomable = (els, label, isSchema) => {
     const src = els.find(el => el.getBoundingClientRect().width);
     const copy = src.cloneNode(true);
     if (!isSchema) copy.style.width = `max(${src.naturalWidth}px, min(96vw - 34px, ${src.naturalWidth * 1.5}px))`;
-    view.className = isSchema ? 'schema' : '';
+    view.className = isSchema ? 'schema live' + (document.querySelector('.schema').matches('.paused') ? ' paused' : '') : '';
     view.setAttribute('role', 'region');
     view.setAttribute('aria-label', label);
     view.replaceChildren(copy);
