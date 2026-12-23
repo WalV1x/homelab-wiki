@@ -290,6 +290,7 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
 .path[aria-pressed=true] { color: var(--text); background: var(--s2); }
 .js .schema [data-p] { cursor: pointer; }
 .dim [data-p]:not(.on) { opacity: .3; }
+.dim .flow:not(.on) { opacity: 0; }
 
 /* Filtres du tableau des services */
 .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
