@@ -297,6 +297,9 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
 .tip { position: absolute; z-index: 9; width: max-content; max-width: min(320px, calc(100vw - 24px)); padding: 10px 14px; font-size: .925rem; line-height: 1.45; background: var(--s2); border: 1px solid #465362; border-radius: 8px; }
 .tip .src { display: block; margin-top: 4px; }
 
+/* Données qui circulent dans le schéma */
+.flow, .pause { display: none; }
+
 /* Progression de lecture et liseré de section : visibles seulement avec les animations */
 .progress { display: none; }
 
@@ -312,6 +315,11 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
   .schema .e > path { mask: var(--draw, none); }
   .schema .e .draw { stroke: #fff; stroke-width: 16; stroke-dasharray: 1; stroke-dashoffset: 1; marker-end: none; }
   .box .schema .e > path { mask: none; }
+  .schema.live .flow { display: inline; stroke-width: 6.5; stroke-linecap: round; stroke-dasharray: 0 90; marker-end: none; animation: flow 1.6s linear infinite; }
+  .e.lan .flow { stroke: #B9C4D0; }
+  .schema.paused .flow { animation-play-state: paused; }
+  .pause { display: block; min-height: 32px; margin: -4px 0 -4px auto; padding: 0 12px; font: 500 .875rem var(--sans); color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .pause:hover { color: var(--text); background: var(--s1); }
   .photo img { transition: transform .35s ease-out; }
   .photo:hover img { transform: scale(1.03); }
   .tip { animation: show .15s ease-out; }
@@ -321,6 +329,7 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
   .hero h1 { position: relative; }
   main > section:target :is(.anchored, h1)::before { content: ""; position: absolute; left: -7px; top: .1em; bottom: .1em; width: 2px; background: var(--copper); animation: flash 1.5s ease-in .5s both; }
 }
+@keyframes flow { from { stroke-dashoffset: 90; } }
 @keyframes read { to { transform: scaleX(1); } }
 @keyframes flash { 60% { opacity: 1; } to { opacity: 0; } }
 @keyframes show { from { opacity: 0; } }
