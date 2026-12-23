@@ -143,17 +143,6 @@ figcaption { margin-top: 12px; color: var(--soft); font-size: .95rem; }
   .choices td::before { content: attr(data-l); color: var(--text); }
 }
 
-/* Mémoire par conteneur : contour = limite, remplissage = usage */
-.ram > p { max-width: 62ch; color: var(--soft); }
-.ram .bars { display: block; margin-top: 28px; }
-.ram .bars tbody { display: block; }
-.ram .bars tr { display: grid; grid-template-columns: 12.5rem 1fr 12rem; align-items: center; }
-.cap { display: block; height: 14px; border: 1px solid var(--lan); border-radius: 3px; overflow: hidden; }
-.cap i { display: block; min-width: 2px; height: 100%; background: #B9C4D0; }
-.ram .bars tbody th, .ram .bars td:last-child { width: auto; }
-.ram .bars td:last-child span { min-width: 7.6em; }
-.ram > .axis { display: flex; justify-content: space-between; max-width: none; margin: 6px 12rem 20px 12.5rem; padding-top: 6px; border-top: 1px solid var(--line); font-size: .875rem; font-variant-numeric: tabular-nums; }
-
 /* DNS */
 .dns { display: grid; gap: 48px; }
 .rows div { padding: 18px 0; border-top: 1px solid var(--line); }
@@ -183,8 +172,6 @@ figcaption { margin-top: 12px; color: var(--soft); font-size: .95rem; }
   .bars tr { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 9px 0; }
   .bars tbody th { grid-column: 1 / -1; width: auto; padding: 0 0 4px; }
   .bars td { padding: 0; }
-  .ram .bars tr { grid-template-columns: 1fr 11rem; }
-  .ram > .axis { margin-left: 0; margin-right: 11rem; }
 }
 
 /* Incidents */
@@ -322,6 +309,9 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
   .fade.in { opacity: 1; transform: none; transition: opacity .35s ease-out, transform .35s ease-out; }
   .fill i { transform: scaleX(0); transform-origin: left; }
   .fill.in i { transform: none; transition: transform .35s ease-out; }
+  .schema .e > path { mask: var(--draw, none); }
+  .schema .e .draw { stroke: #fff; stroke-width: 16; stroke-dasharray: 1; stroke-dashoffset: 1; marker-end: none; }
+  .box .schema .e > path { mask: none; }
   .photo img { transition: transform .35s ease-out; }
   .photo:hover img { transform: scale(1.03); }
   .tip { animation: show .15s ease-out; }

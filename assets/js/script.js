@@ -57,6 +57,25 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   enter('main > section:not(.hero, .overview) > *', 'fade');
   enter('.ablock .bar', 'fill');
 
+  // Schéma : les liaisons se tracent une fois, dans le sens du trafic. Un masque garde les pointillés et les flèches.
+  const schema = document.querySelector('.schema');
+  if (schema.getBoundingClientRect().top > innerHeight) {
+    const links = [...schema.querySelectorAll('.e path')].map((path, i) => {
+      path.insertAdjacentHTML('beforebegin', `<mask id="draw-${i}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1200" height="900"><path class="draw" pathLength="1" d="${path.getAttribute('d')}"/></mask>`);
+      path.style.setProperty('--draw', `url(#draw-${i})`);
+      return path;
+    });
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      links.forEach(path => {
+        const mask = path.previousElementSibling;
+        mask.firstElementChild.animate({ strokeDashoffset: [1, 0] }, { duration: 600, delay: path.dataset.hop ? 600 : 0, easing: 'ease-in-out', fill: 'both' })
+          .onfinish = () => { path.removeAttribute('style'); mask.remove(); };
+      });
+    }, { rootMargin: '0px 0px -35% 0px' }).observe(schema);
+  }
+
   // Progression de lecture, sans les animations liées au défilement
   if (!CSS.supports('animation-timeline: scroll()')) {
     const bar = document.querySelector('.progress');

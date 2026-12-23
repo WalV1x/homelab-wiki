@@ -122,14 +122,14 @@
 
       <g class="e pub">
         <path data-p="cf" d="M212 106H256V68H299"/><path data-p="jeu" d="M212 106H256V144H299"/>
-        <path data-p="cf" d="M512 68H615"/><path data-p="jeu" d="M512 144H615"/>
+        <path data-p="cf" data-hop="2" d="M512 68H615"/><path data-p="jeu" data-hop="2" d="M512 144H615"/>
       </g>
       <g class="e lan">
-        <path data-p="lan" d="M212 468H540V314H615"/><path data-p="lan" d="M212 484H615"/><path data-p="vpn lan" d="M856 476H913"/>
+        <path data-p="lan" d="M212 468H540V314H615"/><path data-p="lan" d="M212 484H615"/><path data-p="vpn lan" data-hop="2" d="M856 476H913"/>
       </g>
       <path class="halo" d="M566 306V322"/>
       <g class="e vpn">
-        <path data-p="vpn" d="M212 292H299"/><path data-p="vpn" d="M512 282H615"/><path data-p="vpn" d="M512 300H566V466H615"/>
+        <path data-p="vpn" d="M212 292H299"/><path data-p="vpn" data-hop="2" d="M512 282H615"/><path data-p="vpn" data-hop="2" d="M512 300H566V466H615"/>
       </g>
 
       <g class="n">
@@ -157,9 +157,9 @@
       <g class="host"><rect x="1" y="196" width="348" height="196" rx="12"/><rect x="1" y="536" width="348" height="104" rx="12"/></g>
       <g class="host-t"><text x="14" y="221">Serveur Proxmox</text><text x="14" y="561">Orange Pi Zero 3</text></g>
       <g class="lane-t"><text x="1" y="14">Visiteurs</text><text x="1" y="432">À distance</text><text x="183" y="432">Réseau local</text></g>
-      <g class="e pub"><path d="M150 80V113"/><path d="M320 80V113"/><path d="M150 170V235"/><path d="M320 170V235"/></g>
+      <g class="e pub"><path d="M150 80V113"/><path d="M320 80V113"/><path data-hop="2" d="M150 170V235"/><path data-hop="2" d="M320 170V235"/></g>
       <g class="e vpn"><path d="M150 446V381"/><path d="M150 502V573"/></g>
-      <g class="e lan"><path d="M320 446V381"/><path d="M320 502V573"/><path d="M175 628V685"/></g>
+      <g class="e lan"><path d="M320 446V381"/><path d="M320 502V573"/><path data-hop="2" d="M175 628V685"/></g>
       <g class="n">
         <rect x="1" y="26" width="348" height="54" rx="8"/><rect x="1" y="114" width="166" height="56" rx="8"/><rect x="183" y="114" width="166" height="56" rx="8"/>
         <rect x="13" y="236" width="154" height="56" rx="8"/><rect x="183" y="236" width="154" height="56" rx="8"/>
@@ -251,29 +251,6 @@
       <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell">Historique du débit de la connexion Internet</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
     </tbody>
   </table>
-  <div class="ram">
-    <h3 class="sub">La mémoire de chaque conteneur</h3>
-    <p>Au moment du relevé, les 11 conteneurs utilisaient ensemble 1 951 Mo. Le contour montre la limite, le remplissage l’usage.</p>
-    <table role="table" class="bars">
-      <caption class="sr">Mémoire utilisée et limite par conteneur, en Mo</caption>
-      <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Conteneur</th><th role="columnheader" scope="col">Proportion</th><th role="columnheader" scope="col">Usage et limite</th></tr></thead>
-      <tbody role="rowgroup">
-        <tr role="row"><th role="rowheader" scope="row">Pelican Wings</th><td role="cell"><span class="cap" role="img" aria-label="104 Mo utilisés sur une limite de 10 240 Mo" style="width:100.00%"><i style="width:1.02%"></i></span></td><td role="cell"><b>104</b><span>/ 10 240 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell"><span class="cap" role="img" aria-label="659 Mo utilisés sur une limite de 6 144 Mo" style="width:60.00%"><i style="width:10.73%"></i></span></td><td role="cell"><b>659</b><span>/ 6 144 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">FigCraft</th><td role="cell"><span class="cap" role="img" aria-label="55 Mo utilisés sur une limite de 5 120 Mo" style="width:50.00%"><i style="width:1.07%"></i></span></td><td role="cell"><b>55</b><span>/ 5 120 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell"><span class="cap" role="img" aria-label="346 Mo utilisés sur une limite de 3 072 Mo" style="width:30.00%"><i style="width:11.26%"></i></span></td><td role="cell"><b>346</b><span>/ 3 072 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Pelican Panel</th><td role="cell"><span class="cap" role="img" aria-label="285 Mo utilisés sur une limite de 1 024 Mo" style="width:10.00%"><i style="width:27.83%"></i></span></td><td role="cell"><b>285</b><span>/ 1 024 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Proxmox Backup Server</th><td role="cell"><span class="cap" role="img" aria-label="51 Mo utilisés sur une limite de 1 024 Mo" style="width:10.00%"><i style="width:4.98%"></i></span></td><td role="cell"><b>51</b><span>/ 1 024 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Glance</th><td role="cell"><span class="cap" role="img" aria-label="64 Mo utilisés sur une limite de 768 Mo" style="width:7.50%"><i style="width:8.33%"></i></span></td><td role="cell"><b>64</b><span>/ 768 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell"><span class="cap" role="img" aria-label="148 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:28.91%"></i></span></td><td role="cell"><b>148</b><span>/ 512 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Nginx Proxy Manager</th><td role="cell"><span class="cap" role="img" aria-label="144 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:28.12%"></i></span></td><td role="cell"><b>144</b><span>/ 512 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Filebrowser</th><td role="cell"><span class="cap" role="img" aria-label="48 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:9.38%"></i></span></td><td role="cell"><b>48</b><span>/ 512 Mo</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Beszel</th><td role="cell"><span class="cap" role="img" aria-label="47 Mo utilisés sur une limite de 512 Mo" style="width:5.00%"><i style="width:9.18%"></i></span></td><td role="cell"><b>47</b><span>/ 512 Mo</span></td></tr>
-      </tbody>
-    </table>
-    <p class="axis" aria-hidden="true"><span>0</span><span>5 120</span><span>10 240 Mo</span></p>
-    <p class="src">Relevé sur Proxmox · 23 déc. 2026</p>
-  </div>
   <figure class="shot">
     <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/nginx-hotes.webp" width="944" height="171" loading="lazy" alt="Trois hôtes dans Nginx Proxy Manager : certificat Let’s Encrypt, accès local uniquement, statut en ligne. Domaines et destinations masqués."></div>
     <figcaption>Trois des 13 hôtes web, domaines et destinations masqués. Certains hôtes pointent vers Proxmox ou l’Orange Pi, pas vers un conteneur. <span class="src">Nginx Proxy Manager · 22 déc. 2026</span></figcaption>
