@@ -312,9 +312,6 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 680px; 
   .fade.in { opacity: 1; transform: none; transition: opacity .35s ease-out, transform .35s ease-out; }
   .fill i { transform: scaleX(0); transform-origin: left; }
   .fill.in i { transform: none; transition: transform .35s ease-out; }
-  .schema .e > path { mask: var(--draw, none); }
-  .schema .e .draw { stroke: #fff; stroke-width: 16; stroke-dasharray: 1; stroke-dashoffset: 1; marker-end: none; }
-  .box .schema .e > path { mask: none; }
   .schema.live .flow { display: inline; stroke-width: 6.5; stroke-linecap: round; stroke-dasharray: 0 90; marker-end: none; animation: flow 1.6s linear infinite; }
   .e.lan .flow { stroke: #B9C4D0; }
   .schema.paused .flow { animation-play-state: paused; }

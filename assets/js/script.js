@@ -57,30 +57,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   enter('main > section:not(.hero, .overview) > *', 'fade');
   enter('.ablock .bar', 'fill');
 
-  // Schéma : les liaisons se tracent une fois, dans le sens du trafic. Un masque garde les pointillés et les flèches.
+  // Schéma : des points circulent sur les liaisons, tant que le schéma est à l'écran et sans pause demandée.
   const schema = document.querySelector('.schema');
   const live = new IntersectionObserver(([e]) => schema.classList.toggle('live', e.isIntersecting));
-  if (schema.getBoundingClientRect().top > innerHeight) {
-    const links = [...schema.querySelectorAll('.e path')].map((path, i) => {
-      path.insertAdjacentHTML('beforebegin', `<mask id="draw-${i}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1200" height="900"><path class="draw" pathLength="1" d="${path.getAttribute('d')}"/></mask>`);
-      path.style.setProperty('--draw', `url(#draw-${i})`);
-      return path;
-    });
-    new IntersectionObserver(([e], io) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      Promise.all(links.map(path => {
-        const mask = path.previousElementSibling;
-        const draw = mask.firstElementChild.animate({ strokeDashoffset: [1, 0] }, { duration: 600, delay: path.dataset.hop ? 600 : 0, easing: 'ease-in-out', fill: 'both' });
-        return draw.finished.then(() => { path.removeAttribute('style'); mask.remove(); });
-      })).then(() => live.observe(schema));
-    }, { rootMargin: '0px 0px -35% 0px' }).observe(schema);
-  } else live.observe(schema);
-
-  // Puis des points circulent sur les liaisons, tant que le schéma est à l'écran et sans pause demandée.
+  live.observe(schema);
   schema.querySelectorAll('.e > path').forEach(path => {
     const flow = path.cloneNode();
-    flow.removeAttribute('style');
     flow.classList.add('flow');
     path.after(flow);
   });
@@ -94,6 +76,25 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   setPause(false);
   pause.addEventListener('click', () => setPause(!schema.classList.contains('paused')));
   schema.querySelector('.legend').append(pause);
+
+  // Favicon : le carré cuivre traverse l'icône au chargement, au retour sur l'onglet, puis toutes les 8 secondes.
+  const icon = document.querySelector('link[type="image/svg+xml"]');
+  const still = icon.href;
+  let playing = false;
+  const playIcon = () => {
+    if (playing || document.hidden) return;
+    playing = true;
+    let i = 0;
+    const timer = setInterval(() => {
+      if (++i === 16) { clearInterval(timer); playing = false; icon.href = still; return; }
+      const t = i / 16;
+      const x = 18 + 41 * t * t * (3 - 2 * t); // sort à droite, revient par la gauche derrière le L
+      icon.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><clipPath id="c"><rect width="32" height="32" rx="7"/></clipPath><g clip-path="url(#c)"><path fill="#1A2027" d="M0 0h32v32H0z"/><path fill="#F0A868" d="M${(x > 33 ? x - 41 : x).toFixed(1)} 9h7v7h-7z"/><path fill="#E9EDF2" d="M7 6h5v15h13v5H7z"/></g></svg>`);
+    }, 80);
+  };
+  playIcon();
+  setInterval(playIcon, 8000);
+  document.addEventListener('visibilitychange', playIcon);
 
   // Progression de lecture, sans les animations liées au défilement
   if (!CSS.supports('animation-timeline: scroll()')) {
