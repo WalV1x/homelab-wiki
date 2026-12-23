@@ -80,6 +80,23 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       { duration: 900, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
   });
 
+  // Règles DNS : la barre se découvre de gauche à droite.
+  const split = document.querySelector('.split');
+  firstView(split, () => split.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 900, easing: 'ease-out' }));
+
+  // Accueil : le voyant du serveur s'allume une fois. Le cache suit le recadrage de la photo, car il a les mêmes dimensions.
+  if (scrollY < 200) {
+    const photo = document.querySelector('.hero-photo img');
+    const led = new Image(1040, 780);
+    led.alt = '';
+    led.className = 'led';
+    led.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780"><radialGradient id="g"><stop offset=".55" stop-color="#0B090B"/><stop offset="1" stop-color="#0B090B" stop-opacity="0"/></radialGradient><circle cx="545" cy="601" r="46" fill="url(#g)"/></svg>');
+    photo.after(led);
+    photo.decode().catch(() => {}).then(() => led.animate(
+      [{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: .35, offset: .5 }, { opacity: .7, offset: .6 }, { opacity: 0 }],
+      { duration: 1900, fill: 'forwards' }).finished).then(() => led.remove());
+  }
+
   // Glance : les deux barres se remplissent en temps réel.
   const race = document.querySelector('.race');
   const run = () => race.querySelectorAll('i').forEach(i => {
@@ -247,7 +264,7 @@ document.querySelectorAll('.scroll').forEach(d => {
   b.append(img);
   b.addEventListener('click', () => {
     const copy = img.cloneNode();
-    copy.style.width = `max(${img.naturalWidth}px, min(96vw - 34px, ${img.naturalWidth * 1.5}px))`;
+    copy.style.width = `max(${img.naturalWidth}px, min(96vw - 34px, ${img.naturalWidth * 1.8}px))`;
     view.setAttribute('role', 'region');
     view.setAttribute('aria-label', img.alt);
     view.replaceChildren(copy);
@@ -255,6 +272,35 @@ document.querySelectorAll('.scroll').forEach(d => {
     box.showModal();
     view.scrollTo(0, 0);
   });
+});
+
+// Usurpation : le même faux paquet, sans puis avec le filtre d'adresses.
+const spoof = document.createElement('div');
+spoof.className = 'spoof';
+const lane = (title, gate) => `<div><h4>${title}</h4><b>Conteneur A</b><span class="wire" aria-hidden="true">${gate}<i></i></span><b>Conteneur B</b></div>`;
+spoof.innerHTML = lane('Avant', '') + lane('Après, avec le filtre d’adresses', '<i class="gate"></i>') + '<button type="button">Tenter l’usurpation</button><p><span role="status">Le conteneur A envoie un paquet avec l’adresse d’un autre conteneur.</span></p>';
+const verdicts = ['Avant : le pare-feu se fie à l’adresse affichée, le faux paquet passe.', 'Avant, le faux paquet passait. Après, le filtre voit que l’adresse n’est pas celle du conteneur A : il est bloqué.'];
+const verdict = spoof.querySelector('[role]');
+verdict.parentNode.dataset.fit = verdicts[1];
+document.getElementById('usurpation').append(spoof);
+spoof.querySelector('button').addEventListener('click', async e => {
+  const button = e.currentTarget;
+  if (button.ariaDisabled === 'true') return;
+  button.ariaDisabled = 'true';
+  const calm = !matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const packets = [...spoof.querySelectorAll('.wire i:last-child')];
+  const target = spoof.querySelector('b:last-child');
+  packets.forEach(p => p.getAnimations().forEach(a => a.cancel()));
+  target.classList.remove('hit');
+  const go = (packet, stop) => packet.animate([{ left: 0 }, { left: stop }], { duration: calm ? 1 : 1800, easing: 'ease-in-out', fill: 'forwards' }).finished;
+  await go(packets[0], '100%');
+  target.classList.add('hit');
+  verdict.textContent = verdicts[0];
+  if (!calm) await new Promise(done => setTimeout(done, 900));
+  await go(packets[1], 'calc(55% - 10px)');
+  if (!calm) packets[1].animate([{ boxShadow: '0 0 0 0 #F0A868' }, { boxShadow: '0 0 0 14px #F0A86800' }], 600);
+  verdict.textContent = verdicts[1];
+  button.ariaDisabled = 'false';
 });
 
 // Un chemin ressort au survol du schéma, de sa légende ou du tableau des services. Un clic dans le schéma ou la légende le garde.
