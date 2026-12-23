@@ -6,6 +6,8 @@ Site qui documente mon homelab Proxmox : architecture, services, filtrage DNS, i
 
 **En ligne : <https://wiki.walvix.xyz/>**
 
+<img src="assets/images/favicon-rack.gif" width="96" height="96" alt="Logo animé du site : un L blanc et un carré cuivre deviennent trois serveurs dont les voyants s'allument, puis se reforment.">
+
 ## Structure du dépôt
 
 | Chemin | Contenu |
