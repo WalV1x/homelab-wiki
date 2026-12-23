@@ -1,431 +1,741 @@
-const rail = document.querySelector('.rail');
-const btn = rail.querySelector('.menu-btn');
-const links = [...rail.querySelectorAll('nav a')];
+'use strict';
 
-const setMenu = open => {
-  rail.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-  btn.textContent = open ? 'Fermer' : 'Menu';
+/* ---------- Outils ---------- */
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+const motionAllowed = () => matchMedia('(prefers-reduced-motion: no-preference)').matches;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const svgUrl = markup => 'data:image/svg+xml,' + encodeURIComponent(markup);
+
+const createButton = (text, className = '') => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  if (className) button.className = className;
+  return button;
 };
-document.documentElement.classList.add('js');
-btn.hidden = false;
-btn.addEventListener('click', () => setMenu(!rail.classList.contains('open')));
-rail.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('click', e => { if (!rail.contains(e.target)) setMenu(false); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && rail.classList.contains('open')) { setMenu(false); btn.focus(); }
-});
 
-// Section en cours : celle qui croise le tiers supérieur de l'écran, ou Contact en bas de page.
-const sections = [...document.querySelectorAll('main > section')];
-const onLine = new Set();
-let atEnd = false;
-const mark = () => {
-  let i = atEnd ? sections.length - 1 : sections.findLastIndex(s => onLine.has(s));
-  if (i < 0) return;
-  while (!links.some(a => a.hash === '#' + sections[i].id)) i--;
-  links.forEach(a => a.hash === '#' + sections[i].id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+// Joue une fois, quand l'élément entre à l'écran. Ce qui est déjà visible ou dépassé ne bouge pas.
+const onFirstView = (element, play) => {
+  if (element.getBoundingClientRect().top <= innerHeight) return;
+  element.classList.add('wait');
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    element.classList.remove('wait');
+    play();
+  }, { threshold: .9 }).observe(element);
 };
-const spy = new IntersectionObserver(es => {
-  es.forEach(e => e.isIntersecting ? onLine.add(e.target) : onLine.delete(e.target));
-  mark();
-}, { rootMargin: '-33% 0px -66% 0px' });
-sections.forEach(s => spy.observe(s));
-new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; mark(); }, { threshold: .9 }).observe(document.querySelector('footer'));
 
-// Filtres du tableau des services, par mode d'accès
-const filters = document.querySelector('.filters');
-const rows = [...document.querySelectorAll('.services tbody tr')];
-filters.hidden = false;
-filters.addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  const keys = b.dataset.f.split(' ');
-  rows.forEach(r => { r.hidden = b.dataset.f !== '' && ![...r.querySelectorAll('.acc')].some(a => a.dataset.p.split(' ').some(p => keys.includes(p))); });
-  filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  filters.querySelector('[role=status]').textContent = `${rows.filter(r => !r.hidden).length} services affichés sur ${rows.length}`;
-});
+// Ajoute une classe à chaque élément observé, la première fois qu'il est atteint.
+const addClassOnce = (className, rootMargin) => {
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+      target.classList.add(className);
+      observer.unobserve(target);
+    });
+  }, { rootMargin });
+  return observer;
+};
 
-// Entrée unique des blocs sous l'écran ; ce qui est déjà visible ne bouge pas.
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const once = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); once.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -6% 0px' });
-  const enter = (selector, name) => document.querySelectorAll(selector).forEach(el => {
-    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add(name); once.observe(el); }
-  });
-  enter('main > section:not(.hero, .overview) > *', 'fade');
-  enter('.ablock .bar', 'fill');
+/* ---------- Navigation ---------- */
 
-  // Joue une fois, quand l'élément entre à l'écran. Ce qui est déjà visible ou dépassé ne bouge pas.
-  const firstView = (el, play) => {
-    if (el.getBoundingClientRect().top <= innerHeight) return;
-    el.classList.add('wait');
-    new IntersectionObserver(([e], io) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      el.classList.remove('wait');
-      play();
-    }, { threshold: .9 }).observe(el);
+function initMenu() {
+  const rail = $('.rail');
+  const button = $('.menu-btn', rail);
+
+  const setOpen = open => {
+    rail.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', open);
+    button.textContent = open ? 'Fermer' : 'Menu';
   };
 
-  // Filtre DNS : 36 requêtes arrivent une fois, 6 s'arrêtent sur la barrière (17 %).
-  const sieve = document.querySelector('.sieve svg');
-  firstView(sieve, () => {
+  document.documentElement.classList.add('js');
+  button.hidden = false;
+  button.addEventListener('click', () => setOpen(!rail.classList.contains('open')));
+  rail.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (!rail.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !rail.classList.contains('open')) return;
+    setOpen(false);
+    button.focus();
+  });
+}
+
+// Section en cours : celle qui croise le tiers supérieur de l'écran, ou Contact en bas de page.
+function initCurrentSection() {
+  const links = $$('.rail nav a');
+  const sections = $$('main > section');
+  const crossing = new Set();
+  let atPageEnd = false;
+
+  const update = () => {
+    let index = atPageEnd ? sections.length - 1 : sections.findLastIndex(section => crossing.has(section));
+    if (index < 0) return;
+    // Une section absente du sommaire compte pour celle qui la précède.
+    const isListed = section => links.some(link => link.hash === `#${section.id}`);
+    while (!isListed(sections[index])) index--;
+    links.forEach(link => {
+      if (link.hash === `#${sections[index].id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) crossing.add(target);
+      else crossing.delete(target);
+    });
+    update();
+  }, { rootMargin: '-33% 0px -66% 0px' });
+  sections.forEach(section => sectionObserver.observe(section));
+
+  new IntersectionObserver(([entry]) => {
+    atPageEnd = entry.isIntersecting;
+    update();
+  }, { threshold: .9 }).observe($('footer'));
+}
+
+// Liens de section : l'adresse publique est copiée, même en local.
+function initSectionLinks() {
+  const toast = $('.toast');
+  const baseUrl = $('link[rel=canonical]').href;
+  let toastTimer;
+
+  const copy = async url => {
+    toast.textContent = '';
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.textContent = 'Copié';
+    } catch {
+      toast.textContent = 'Copie impossible';
+    }
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('on'), 1600);
+  };
+
+  $$('main h2').forEach(heading => {
+    const wrapper = document.createElement('div');
+    const button = createButton('#', 'anchor');
+    wrapper.className = 'anchored';
+    button.setAttribute('aria-label', `Copier le lien vers « ${heading.textContent} »`);
+    button.addEventListener('click', () => copy(`${baseUrl}#${heading.closest('section').id}`));
+    heading.replaceWith(wrapper);
+    wrapper.append(heading, button);
+  });
+}
+
+/* ---------- Animations, seulement si le visiteur accepte le mouvement ---------- */
+
+// Entrée unique des blocs sous l'écran ; ce qui est déjà visible ne bouge pas.
+function animateEntrances() {
+  const observer = addClassOnce('in', '0px 0px -6% 0px');
+  const enter = (selector, className) => {
+    $$(selector)
+      .filter(element => element.getBoundingClientRect().top > innerHeight)
+      .forEach(element => {
+        element.classList.add(className);
+        observer.observe(element);
+      });
+  };
+  enter('main > section:not(.hero, .overview) > *', 'fade');
+  enter('.ablock .bar', 'fill');
+}
+
+// Filtre DNS : 36 requêtes arrivent une fois, 6 s'arrêtent sur la barrière (17 %).
+function animateSieve() {
+  const sieve = $('.sieve svg');
+  onFirstView(sieve, () => {
     // Les places du fond se remplissent d'abord ; un point bloqué arrive tous les six.
-    const passed = [...sieve.querySelectorAll('.ok circle')].sort((a, b) => b.cx.baseVal.value - a.cx.baseVal.value);
-    const order = [...sieve.querySelectorAll('.ko circle')].flatMap((c, i) => [...passed.slice(5 * i, 5 * i + 3), c, ...passed.slice(5 * i + 3, 5 * i + 5)]);
-    order.forEach((c, i) => c.animate(
-      [{ transform: `translateX(${4 - c.cx.baseVal.value}px)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }],
-      { duration: 900, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
+    const passed = $$('.ok circle', sieve).sort((a, b) => b.cx.baseVal.value - a.cx.baseVal.value);
+    const order = $$('.ko circle', sieve).flatMap((blocked, i) => {
+      const group = passed.slice(5 * i, 5 * i + 5);
+      return [...group.slice(0, 3), blocked, ...group.slice(3)];
+    });
+    order.forEach((circle, i) => circle.animate([
+      { transform: `translateX(${4 - circle.cx.baseVal.value}px)`, opacity: 0 },
+      { opacity: 1, offset: .2 },
+      { transform: 'none', opacity: 1 },
+    ], { duration: 900, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
   });
+}
 
-  // Règles DNS : la barre se découvre de gauche à droite.
-  const split = document.querySelector('.split');
-  firstView(split, () => split.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 900, easing: 'ease-out' }));
+const REVEAL_FROM_LEFT = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }];
 
-  // Accueil : le voyant du serveur s'allume une fois. Le cache suit le recadrage de la photo, car il a les mêmes dimensions.
-  if (scrollY < 200) {
-    const photo = document.querySelector('.hero-photo img');
-    const led = new Image(1040, 780);
-    led.alt = '';
-    led.className = 'led';
-    led.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780"><radialGradient id="g"><stop offset=".55" stop-color="#0B090B"/><stop offset="1" stop-color="#0B090B" stop-opacity="0"/></radialGradient><circle cx="545" cy="601" r="46" fill="url(#g)"/></svg>');
-    photo.after(led);
-    photo.decode().catch(() => {}).then(() => led.animate(
-      [{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: .35, offset: .5 }, { opacity: .7, offset: .6 }, { opacity: 0 }],
-      { duration: 1900, fill: 'forwards' }).finished).then(() => led.remove());
-  }
+// Règles DNS : la barre se découvre de gauche à droite.
+function animateRules() {
+  const split = $('.split');
+  onFirstView(split, () => split.animate(REVEAL_FROM_LEFT, { duration: 900, easing: 'ease-out' }));
+}
 
-  // Glance : les deux barres se remplissent en temps réel.
-  const race = document.querySelector('.race');
-  const run = () => race.querySelectorAll('i').forEach(i => {
-    i.getAnimations().forEach(a => a.cancel());
-    i.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], +i.dataset.ms);
+// Accueil : le voyant du serveur s'allume une fois.
+// Le cache suit le recadrage de la photo, car il a les mêmes dimensions.
+async function animatePowerLight() {
+  if (scrollY >= 200) return;
+  const photo = $('.hero-photo img');
+  const cover = new Image(1040, 780);
+  cover.alt = '';
+  cover.className = 'led';
+  cover.src = svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780">
+    <radialGradient id="g">
+      <stop offset=".55" stop-color="#0B090B"/>
+      <stop offset="1" stop-color="#0B090B" stop-opacity="0"/>
+    </radialGradient>
+    <circle cx="545" cy="601" r="46" fill="url(#g)"/>
+  </svg>`);
+  photo.after(cover);
+  await photo.decode().catch(() => {}); // photo illisible : le cache s'efface quand même
+  await cover.animate([
+    { opacity: 1 },
+    { opacity: 1, offset: .35 },
+    { opacity: .35, offset: .5 },
+    { opacity: .7, offset: .6 },
+    { opacity: 0 },
+  ], { duration: 1900, fill: 'forwards' }).finished;
+  cover.remove();
+}
+
+// Glance : les deux barres se remplissent en temps réel.
+function animateRace() {
+  const race = $('.race');
+  const run = () => $$('i', race).forEach(bar => {
+    bar.getAnimations().forEach(animation => animation.cancel());
+    bar.animate(REVEAL_FROM_LEFT, Number(bar.dataset.ms));
   });
-  const again = document.createElement('button');
-  again.type = 'button';
-  again.textContent = 'Rejouer';
-  again.addEventListener('click', run);
-  race.append(again);
-  firstView(race, run);
+  const replay = createButton('Rejouer');
+  replay.addEventListener('click', run);
+  race.append(replay);
+  onFirstView(race, run);
+}
 
-  // Sauvegardes : une copie arrive, la plus ancienne disparaît ; les jours, puis les semaines, puis les mois.
-  const keep = document.querySelector('.keep');
-  firstView(keep, () => keep.querySelectorAll('.slots').forEach((row, n) => {
-    const t = { duration: 600, delay: 300 + n * 700, easing: 'ease-in-out', fill: 'backwards' };
-    const old = document.createElement('i');
-    old.className = 'old';
-    [...row.children].forEach((c, i, all) => c.animate(
-      [{ transform: 'translateX(16px)', opacity: i === all.length - 1 ? 0 : 1 }, { transform: 'none', opacity: 1 }], t));
-    row.prepend(old);
-    old.animate([{ opacity: 1 }, { transform: 'translateX(-16px)', opacity: 0 }], t).onfinish = () => old.remove();
+// Sauvegardes : une copie arrive, la plus ancienne disparaît ; les jours, puis les semaines, puis les mois.
+function animateBackups() {
+  const keep = $('.keep');
+  onFirstView(keep, () => $$('.slots', keep).forEach((row, rowIndex) => {
+    const timing = { duration: 600, delay: 300 + rowIndex * 700, easing: 'ease-in-out', fill: 'backwards' };
+    const newest = row.lastElementChild;
+    [...row.children].forEach(copy => copy.animate([
+      { transform: 'translateX(16px)', opacity: copy === newest ? 0 : 1 },
+      { transform: 'none', opacity: 1 },
+    ], timing));
+
+    const oldest = document.createElement('i');
+    oldest.className = 'old';
+    row.prepend(oldest);
+    oldest.animate([{ opacity: 1 }, { transform: 'translateX(-16px)', opacity: 0 }], timing)
+      .onfinish = () => oldest.remove();
   }));
+}
 
-  // Incidents : le fil avance d'une étape à chaque étape lue.
-  const reading = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('done'); reading.unobserve(e.target); }
-  }), { rootMargin: '99999px 0px -30% 0px' });
-  document.querySelectorAll('.case dl').forEach(dl => {
-    dl.classList.add('trail');
-    [...dl.children].forEach(step => reading.observe(step));
+// Incidents : le fil avance d'une étape à chaque étape lue.
+function animateIncidents() {
+  const observer = addClassOnce('done', '99999px 0px -30% 0px');
+  $$('.case dl').forEach(list => {
+    list.classList.add('trail');
+    [...list.children].forEach(step => observer.observe(step));
   });
+}
 
-  // Schéma : des points circulent sur les liaisons, tant que le schéma est à l'écran et sans pause demandée.
-  const schema = document.querySelector('.schema');
-  const live = new IntersectionObserver(([e]) => schema.classList.toggle('live', e.isIntersecting));
-  live.observe(schema);
-  schema.querySelectorAll('.e > path').forEach(path => {
+// Schéma : des points circulent sur les liaisons, tant que le schéma est à l'écran et sans pause demandée.
+function animateDiagram() {
+  const schema = $('.schema');
+  new IntersectionObserver(([entry]) => schema.classList.toggle('live', entry.isIntersecting)).observe(schema);
+
+  $$('.e > path', schema).forEach(path => {
     const flow = path.cloneNode();
     flow.classList.add('flow');
     path.after(flow);
   });
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'pause';
-  const setPause = on => {
-    schema.classList.toggle('paused', on);
-    pause.textContent = on ? 'Reprendre l’animation' : 'Mettre en pause';
-  };
-  setPause(false);
-  pause.addEventListener('click', () => setPause(!schema.classList.contains('paused')));
-  schema.querySelector('.legend').append(pause);
 
-  // Favicon : le L devient trois serveurs dont les voyants s'allument, puis revient.
-  // Joué au chargement, au retour sur l'onglet, puis toutes les 8 secondes.
+  const button = createButton('', 'pause');
+  const setPaused = paused => {
+    schema.classList.toggle('paused', paused);
+    button.textContent = paused ? 'Reprendre l’animation' : 'Mettre en pause';
+  };
+  setPaused(false);
+  button.addEventListener('click', () => setPaused(!schema.classList.contains('paused')));
+  $('.legend', schema).append(button);
+}
+
+// Favicon : le L devient trois serveurs dont les voyants s'allument, puis revient.
+// Joué au chargement, au retour sur l'onglet, puis toutes les 8 secondes.
+function animateFavicon() {
   // Edge n'affiche pas plus d'une icône d'onglet toutes les 200 ms environ : au-delà, il saute des images.
-  const icon = document.querySelector('link[type="image/svg+xml"]');
-  const still = icon.href;
-  const rect = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
-  // a : 0 pour le L, 1 pour les trois serveurs ; lit : voyants allumés
-  const rack = (a, lit = 1) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1A2027"/><path fill="#E9EDF2" d="${rect(7, 21, 18, 5) + rect(7, 6 + 15 * a, 5, 20 - 15 * a) + rect(7, 6, 18 * a, 5) + rect(7, 13.5, 18 * a, 5)}"/><path fill="#F0A868" d="${rect(18 + 3 * a, 9 - 2.5 * a, 7 - 3 * a, 7 - 3 * a) + (lit > 1 ? rect(21, 14, 4, 4) : '') + (lit > 2 ? rect(21, 21.5, 4, 4) : '')}"/></svg>`);
-  const frames = [rack(.2), rack(.5), rack(.8), rack(1), rack(1, 2), rack(1, 3), rack(1, 3), rack(.8), rack(.5), rack(.2)];
+  const FRAME_MS = 240;
+  const REPEAT_MS = 8000;
+
+  const rect = (x, y, width, height) => `M${x} ${y}h${width}v${height}h${-width}z`;
+  // progress : 0 pour le L, 1 pour les trois serveurs ; lights : nombre de voyants allumés
+  const drawFrame = (progress, lights = 1) => {
+    const body = [
+      rect(7, 21, 18, 5),
+      rect(7, 6 + 15 * progress, 5, 20 - 15 * progress),
+      rect(7, 6, 18 * progress, 5),
+      rect(7, 13.5, 18 * progress, 5),
+    ];
+    const size = 7 - 3 * progress;
+    const lamps = [
+      rect(18 + 3 * progress, 9 - 2.5 * progress, size, size),
+      rect(21, 14, 4, 4),
+      rect(21, 21.5, 4, 4),
+    ];
+    return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="7" fill="#1A2027"/>
+      <path fill="#E9EDF2" d="${body.join('')}"/>
+      <path fill="#F0A868" d="${lamps.slice(0, lights).join('')}"/>
+    </svg>`);
+  };
+
+  const icon = $('link[type="image/svg+xml"]');
+  const stillIcon = icon.href;
+  const frames = [
+    drawFrame(.2), drawFrame(.5), drawFrame(.8),
+    drawFrame(1), drawFrame(1, 2), drawFrame(1, 3), drawFrame(1, 3),
+    drawFrame(.8), drawFrame(.5), drawFrame(.2),
+    stillIcon,
+  ];
   let playing = false;
-  const playIcon = () => {
+
+  const play = async () => {
     if (playing || document.hidden) return;
     playing = true;
-    let i = 0;
-    const timer = setInterval(() => {
-      if (i === frames.length) { clearInterval(timer); playing = false; icon.href = still; return; }
-      icon.href = frames[i++];
-    }, 240);
+    for (const frame of frames) {
+      await wait(FRAME_MS);
+      icon.href = frame;
+    }
+    playing = false;
   };
-  playIcon();
-  setInterval(playIcon, 8000);
-  document.addEventListener('visibilitychange', playIcon);
 
-  // Progression de lecture, sans les animations liées au défilement
-  if (!CSS.supports('animation-timeline: scroll()')) {
-    const bar = document.querySelector('.progress');
-    const read = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; };
-    addEventListener('scroll', read, { passive: true });
-    addEventListener('resize', read);
-    read();
-  }
+  play();
+  setInterval(play, REPEAT_MS);
+  document.addEventListener('visibilitychange', play);
+}
 
-  // Recliquer sur l'ancre déjà active rejoue le liseré.
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (a && a.hash === location.hash) document.querySelector(a.hash).getAnimations({ subtree: true })
-      .filter(x => x.animationName === 'flash').forEach(x => { x.cancel(); x.play(); });
+// Progression de lecture, pour les navigateurs sans animations liées au défilement
+function trackReading() {
+  if (CSS.supports('animation-timeline: scroll()')) return;
+  const bar = $('.progress');
+  const update = () => {
+    const scrollable = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${scrollY / Math.max(1, scrollable)})`;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
+// Recliquer sur l'ancre déjà active rejoue le liseré.
+function replaySectionFlash() {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.hash !== location.hash) return;
+    $(link.hash).getAnimations({ subtree: true })
+      .filter(animation => animation.animationName === 'flash')
+      .forEach(animation => {
+        animation.cancel();
+        animation.play();
+      });
+  });
+}
+
+/* ---------- Contenus interactifs ---------- */
+
+// Filtres du tableau des services, par mode d'accès
+function initServiceFilters() {
+  const filters = $('.filters');
+  const buttons = $$('button', filters);
+  const rows = $$('.services tbody tr');
+
+  const matches = (row, paths) => $$('.acc', row)
+    .some(access => access.dataset.p.split(' ').some(path => paths.includes(path)));
+
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const selected = event.target.closest('button');
+    if (!selected) return;
+    const filter = selected.dataset.f;
+    rows.forEach(row => {
+      row.hidden = filter !== '' && !matches(row, filter.split(' '));
+    });
+    buttons.forEach(button => button.setAttribute('aria-pressed', button === selected));
+    const shown = rows.filter(row => !row.hidden).length;
+    $('[role=status]', filters).textContent = `${shown} services affichés sur ${rows.length}`;
   });
 }
 
 // Infobulles : au survol, au focus et au toucher ; Échap les ferme.
-let tip, tipTimer;
-const hideTip = () => { clearTimeout(tipTimer); if (tip) tip.hidden = true; };
-const leaveTip = () => { clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 120); };
-const showTip = el => {
-  hideTip();
-  tip = document.getElementById('tip-' + el.dataset.tip);
-  tip.hidden = false;
-  const r = el.getBoundingClientRect();
-  const above = r.top - tip.offsetHeight - 6;
-  tip.style.left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - tip.offsetWidth - 12)) + scrollX + 'px';
-  tip.style.top = (above > 76 ? above : r.bottom + 6) + scrollY + 'px';
-};
-document.querySelectorAll('[data-tip]').forEach(el => {
-  el.tabIndex = 0;
-  el.setAttribute('role', 'button');
-  el.setAttribute('aria-describedby', 'tip-' + el.dataset.tip);
-  el.addEventListener('pointerenter', () => showTip(el));
-  el.addEventListener('pointerleave', leaveTip);
-  el.addEventListener('focus', () => showTip(el));
-  el.addEventListener('blur', hideTip);
-});
-document.querySelectorAll('.tip').forEach(t => {
-  t.addEventListener('pointerenter', () => clearTimeout(tipTimer));
-  t.addEventListener('pointerleave', leaveTip);
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+function initTooltips() {
+  const EDGE = 12; // marge avec le bord de l'écran
+  const GAP = 6; // écart avec l'élément décrit
+  const HEADER = 76; // hauteur de la barre du haut sur mobile
+  let current;
+  let hideTimer;
 
-// Liens de section : l'adresse publique est copiée, même en local.
-const toast = document.querySelector('.toast');
-const base = document.querySelector('link[rel=canonical]').href;
-let toastTimer;
-document.querySelectorAll('main h2').forEach(h => {
-  const wrap = document.createElement('div');
-  const b = document.createElement('button');
-  wrap.className = 'anchored';
-  b.className = 'anchor';
-  b.type = 'button';
-  b.textContent = '#';
-  b.setAttribute('aria-label', `Copier le lien vers « ${h.textContent} »`);
-  h.replaceWith(wrap);
-  wrap.append(h, b);
-  b.addEventListener('click', async () => {
-    toast.textContent = '';
-    try {
-      await navigator.clipboard.writeText(base + '#' + h.closest('section').id);
-      toast.textContent = 'Copié';
-    } catch { toast.textContent = 'Copie impossible'; }
-    toast.classList.add('on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('on'), 1600);
+  const hide = () => {
+    clearTimeout(hideTimer);
+    if (current) current.hidden = true;
+  };
+  const hideSoon = () => {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hide, 120);
+  };
+  const show = trigger => {
+    hide();
+    current = document.getElementById(`tip-${trigger.dataset.tip}`);
+    current.hidden = false;
+    const box = trigger.getBoundingClientRect();
+    const maxLeft = document.documentElement.clientWidth - current.offsetWidth - EDGE;
+    const above = box.top - current.offsetHeight - GAP;
+    const left = Math.max(EDGE, Math.min(box.left, maxLeft));
+    const top = above > HEADER ? above : box.bottom + GAP;
+    current.style.left = `${left + scrollX}px`;
+    current.style.top = `${top + scrollY}px`;
+  };
+
+  $$('[data-tip]').forEach(trigger => {
+    trigger.tabIndex = 0;
+    trigger.setAttribute('role', 'button');
+    trigger.setAttribute('aria-describedby', `tip-${trigger.dataset.tip}`);
+    trigger.addEventListener('pointerenter', () => show(trigger));
+    trigger.addEventListener('pointerleave', hideSoon);
+    trigger.addEventListener('focus', () => show(trigger));
+    trigger.addEventListener('blur', hide);
   });
-});
+  $$('.tip').forEach(tip => {
+    tip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    tip.addEventListener('pointerleave', hideSoon);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') hide();
+  });
+}
 
 // Agrandissement : <dialog> gère Échap, le piège à focus et le retour du focus.
-const box = document.createElement('dialog');
-box.className = 'box';
-box.innerHTML = '<button type="button" aria-label="Fermer l’agrandissement">Fermer</button><div tabindex="0"></div>';
-document.body.append(box);
-const [closeBtn, view] = box.children;
-closeBtn.addEventListener('click', () => box.close());
-box.addEventListener('click', e => { if (e.target === box) box.close(); });
-document.querySelectorAll('.scroll').forEach(d => {
-  const img = d.firstElementChild;
-  const b = document.createElement('button');
-  d.removeAttribute('tabindex');
-  b.className = 'zoom';
-  b.type = 'button';
-  b.setAttribute('aria-label', 'Agrandir : ' + img.alt);
-  img.before(b);
-  b.append(img);
-  b.addEventListener('click', () => {
-    const copy = img.cloneNode();
-    copy.style.width = `max(${img.naturalWidth}px, min(96vw - 34px, ${img.naturalWidth * 1.8}px))`;
-    view.setAttribute('role', 'region');
-    view.setAttribute('aria-label', img.alt);
-    view.replaceChildren(copy);
-    box.setAttribute('aria-label', img.alt);
-    box.showModal();
-    view.scrollTo(0, 0);
+function initZoom() {
+  const dialog = document.createElement('dialog');
+  const closeButton = createButton('Fermer');
+  const view = document.createElement('div');
+  dialog.className = 'box';
+  closeButton.setAttribute('aria-label', 'Fermer l’agrandissement');
+  view.tabIndex = 0;
+  view.setAttribute('role', 'region');
+  dialog.append(closeButton, view);
+  document.body.append(dialog);
+
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
   });
-});
+
+  const open = image => {
+    const copy = image.cloneNode();
+    const width = image.naturalWidth;
+    copy.style.width = `max(${width}px, min(96vw - 34px, ${width * 1.8}px))`;
+    view.setAttribute('aria-label', image.alt);
+    view.replaceChildren(copy);
+    dialog.setAttribute('aria-label', image.alt);
+    dialog.showModal();
+    view.scrollTo(0, 0);
+  };
+
+  $$('.scroll').forEach(frame => {
+    const image = frame.firstElementChild;
+    const button = createButton('', 'zoom');
+    button.setAttribute('aria-label', `Agrandir : ${image.alt}`);
+    button.addEventListener('click', () => open(image));
+    frame.removeAttribute('tabindex');
+    image.before(button);
+    button.append(image);
+  });
+}
 
 // Usurpation : le même faux paquet, sans puis avec le filtre d'adresses.
-const spoof = document.createElement('div');
-spoof.className = 'spoof';
-const lane = (title, gate) => `<div><h4>${title}</h4><b>Conteneur A</b><span class="wire" aria-hidden="true">${gate}<i></i></span><b>Conteneur B</b></div>`;
-spoof.innerHTML = lane('Avant', '') + lane('Après, avec le filtre d’adresses', '<i class="gate"></i>') + '<button type="button">Tenter l’usurpation</button><p><span role="status">Le conteneur A envoie un paquet avec l’adresse d’un autre conteneur.</span></p>';
-const verdicts = ['Avant : le pare-feu se fie à l’adresse affichée, le faux paquet passe.', 'Avant, le faux paquet passait. Après, le filtre voit que l’adresse n’est pas celle du conteneur A : il est bloqué.'];
-const verdict = spoof.querySelector('[role]');
-verdict.parentNode.dataset.fit = verdicts[1];
-document.getElementById('usurpation').append(spoof);
-spoof.querySelector('button').addEventListener('click', async e => {
-  const button = e.currentTarget;
-  if (button.ariaDisabled === 'true') return;
-  button.ariaDisabled = 'true';
-  const calm = !matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  const packets = [...spoof.querySelectorAll('.wire i:last-child')];
-  const target = spoof.querySelector('b:last-child');
-  packets.forEach(p => p.getAnimations().forEach(a => a.cancel()));
-  target.classList.remove('hit');
-  const go = (packet, stop) => packet.animate([{ left: 0 }, { left: stop }], { duration: calm ? 1 : 1800, easing: 'ease-in-out', fill: 'forwards' }).finished;
-  await go(packets[0], '100%');
-  target.classList.add('hit');
-  verdict.textContent = verdicts[0];
-  if (!calm) await new Promise(done => setTimeout(done, 900));
-  await go(packets[1], 'calc(55% - 10px)');
-  if (!calm) packets[1].animate([{ boxShadow: '0 0 0 0 #F0A868' }, { boxShadow: '0 0 0 14px #F0A86800' }], 600);
-  verdict.textContent = verdicts[1];
-  button.ariaDisabled = 'false';
-});
+function initSpoofing() {
+  const PASSED = 'Avant : le pare-feu se fie à l’adresse affichée, le faux paquet passe.';
+  const BLOCKED = 'Avant, le faux paquet passait. Après, le filtre voit que l’adresse n’est pas celle du conteneur A : il est bloqué.';
 
-// Un chemin ressort au survol du schéma, de sa légende ou du tableau des services. Un clic dans le schéma ou la légende le garde.
-const maps = [...document.querySelectorAll('.schema .wide, .schema .tall')];
-const parts = maps.flatMap(m => [...m.querySelectorAll('[data-p]')]);
-const body = document.querySelector('.services tbody');
-let chosen = [];
-const light = paths => {
-  maps.forEach(m => m.classList.toggle('dim', paths.length > 0));
-  parts.forEach(({ dataset: d, classList }) => classList.toggle('on', `${d.p} ${d.via} ${d.go}`.split(' ').some(p => paths.includes(p))));
-};
-const choose = paths => {
-  chosen = paths.join() === chosen.join() ? [] : paths;
-  keys.forEach(k => k.setAttribute('aria-pressed', chosen.length > 0 && k.dataset.p === chosen.join(' ')));
-  light(chosen);
-};
-// data-go : ce qu'un bloc partagé isole à la place de ses chemins. data-via : les blocs traversés pour y arriver.
-const pathsAt = e => {
-  const d = e.target.closest('[data-p]')?.dataset;
-  return d && (d.go || d.p).split(' ');
-};
-maps.forEach(m => {
-  m.addEventListener('pointerover', e => light(pathsAt(e) || chosen));
-  m.addEventListener('pointerleave', () => light(chosen));
-  m.addEventListener('click', e => choose(pathsAt(e) || []));
-});
+  const lane = (title, gate = '') => `
+    <div>
+      <h4>${title}</h4>
+      <b>Conteneur A</b>
+      <span class="wire" aria-hidden="true">${gate}<i></i></span>
+      <b>Conteneur B</b>
+    </div>`;
+  const panel = document.createElement('div');
+  panel.className = 'spoof';
+  panel.innerHTML = `
+    ${lane('Avant')}
+    ${lane('Après, avec le filtre d’adresses', '<i class="gate"></i>')}
+    <button type="button">Tenter l’usurpation</button>
+    <p data-fit="${BLOCKED}"><span role="status">Le conteneur A envoie un paquet avec l’adresse d’un autre conteneur.</span></p>`;
+  document.getElementById('usurpation').append(panel);
+
+  const button = $('button', panel);
+  const status = $('[role=status]', panel);
+  const target = $('b:last-child', panel);
+  const [freePacket, filteredPacket] = $$('.wire i:last-child', panel);
+
+  button.addEventListener('click', async () => {
+    if (button.ariaDisabled === 'true') return;
+    button.ariaDisabled = 'true';
+    const animated = motionAllowed();
+    const send = (packet, stop) => packet.animate(
+      [{ left: 0 }, { left: stop }],
+      { duration: animated ? 1800 : 1, easing: 'ease-in-out', fill: 'forwards' },
+    ).finished;
+
+    [freePacket, filteredPacket].forEach(packet => {
+      packet.getAnimations().forEach(animation => animation.cancel());
+    });
+    target.classList.remove('hit');
+
+    await send(freePacket, '100%');
+    target.classList.add('hit');
+    status.textContent = PASSED;
+    if (animated) await wait(900);
+
+    await send(filteredPacket, 'calc(55% - 10px)');
+    if (animated) {
+      filteredPacket.animate([
+        { boxShadow: '0 0 0 0 #F0A868' },
+        { boxShadow: '0 0 0 14px #F0A86800' },
+      ], 600);
+    }
+    status.textContent = BLOCKED;
+    button.ariaDisabled = 'false';
+  });
+}
+
+/* ---------- Schéma : chemins, pannes et requête DNS ---------- */
+
+// Un chemin ressort au survol du schéma, de sa légende ou du tableau des services.
+// Un clic dans le schéma ou la légende le garde.
+function initPaths() {
+  const maps = $$('.schema .wide, .schema .tall');
+  const parts = maps.flatMap(map => $$('[data-p]', map));
+  let legendButtons = [];
+  let chosen = [];
+
+  const highlight = paths => {
+    maps.forEach(map => map.classList.toggle('dim', paths.length > 0));
+    parts.forEach(({ dataset, classList }) => {
+      const own = `${dataset.p} ${dataset.via} ${dataset.go}`.split(' ');
+      classList.toggle('on', own.some(path => paths.includes(path)));
+    });
+  };
+  const showChosen = () => highlight(chosen);
+  const select = paths => {
+    chosen = paths;
+    legendButtons.forEach(button => {
+      button.setAttribute('aria-pressed', chosen.length > 0 && button.dataset.p === chosen.join(' '));
+    });
+    showChosen();
+  };
+  const toggle = paths => select(paths.join() === chosen.join() ? [] : paths);
+
+  // data-go : ce qu'un bloc partagé isole à la place de ses chemins.
+  // data-via : les blocs traversés pour y arriver.
+  const pathsAt = event => {
+    const data = event.target.closest('[data-p]')?.dataset;
+    return data && (data.go || data.p).split(' ');
+  };
+  maps.forEach(map => {
+    map.addEventListener('pointerover', event => highlight(pathsAt(event) ?? chosen));
+    map.addEventListener('pointerleave', showChosen);
+    map.addEventListener('click', event => toggle(pathsAt(event) ?? []));
+  });
+
+  legendButtons = $$('.legend [data-p]').map(label => {
+    const button = createButton('', 'path');
+    const paths = label.dataset.p.split(' ');
+    button.dataset.p = label.dataset.p;
+    button.setAttribute('aria-pressed', 'false');
+    button.append(...label.childNodes);
+    button.addEventListener('pointerenter', () => highlight(paths));
+    button.addEventListener('pointerleave', showChosen);
+    button.addEventListener('click', () => toggle(paths));
+    label.replaceWith(button);
+    return button;
+  });
+
+  const services = $('.services tbody');
+  services.addEventListener('pointerover', event => {
+    const badge = event.target.closest('.acc');
+    const badges = badge ? [badge] : $$('.acc', event.target.closest('tr'));
+    highlight(badges.flatMap(({ dataset }) => dataset.p.split(' ')));
+  });
+  services.addEventListener('pointerleave', showChosen);
+
+  return { maps, select, isChosen: path => chosen.includes(path) };
+}
 
 // Sous le schéma : trois pannes à simuler et une requête DNS à suivre.
-const plan = document.querySelector('.schema');
-const faults = {
-  pi: ['Couper l’Orange Pi', 'Rallumer l’Orange Pi', 'Le foyer perd le DNS et le DHCP. Mes appareils à distance perdent le filtrage. Les visiteurs ne passent pas par l’Orange Pi : leurs chemins restent en place.'],
-  srv: ['Couper le serveur', 'Rallumer le serveur', 'Les 11 conteneurs s’arrêtent : sites, jeux, outils privés et sauvegardes. Le foyer garde le DNS et le DHCP, assurés par l’Orange Pi.'],
-  net: ['Couper Internet', 'Rétablir Internet', 'Les sites, les jeux et l’accès à distance ne sont plus joignables. À la maison, les appareils joignent toujours les deux machines.'],
-};
-const demo = document.createElement('div');
-demo.className = 'demo';
-demo.innerHTML = `<div>${Object.entries(faults).map(([k, [name]]) => `<button type="button" data-k="${k}">${name}</button>`).join('')}<button type="button">Envoyer une requête DNS</button></div><p data-fit="${faults.pi[2]}"><span role="status">Simuler une panne, ou suivre une requête DNS jusqu’à sa réponse.</span></p>`;
-plan.after(demo);
-const effect = demo.querySelector('span');
-const idle = effect.textContent;
-const setCut = key => {
-  if (key) plan.dataset.cut = key; else delete plan.dataset.cut;
-  demo.querySelectorAll('[data-k]').forEach(b => {
-    const on = b.dataset.k === key;
-    b.classList.toggle('on', on);
-    b.textContent = faults[b.dataset.k][+on];
+function initSimulations({ maps, select, isChosen }) {
+  const INTRO = 'Simuler une panne, ou suivre une requête DNS jusqu’à sa réponse.';
+  const ANSWER = 'Le site a reçu sa réponse d’un résolveur public. La publicité s’est arrêtée à AdGuard Home : rien n’est sorti du réseau.';
+  const OUTAGES = {
+    pi: {
+      cut: 'Couper l’Orange Pi',
+      restore: 'Rallumer l’Orange Pi',
+      effect: 'Le foyer perd le DNS et le DHCP. Mes appareils à distance perdent le filtrage. Les visiteurs ne passent pas par l’Orange Pi : leurs chemins restent en place.',
+    },
+    srv: {
+      cut: 'Couper le serveur',
+      restore: 'Rallumer le serveur',
+      effect: 'Les 11 conteneurs s’arrêtent : sites, jeux, outils privés et sauvegardes. Le foyer garde le DNS et le DHCP, assurés par l’Orange Pi.',
+    },
+    net: {
+      cut: 'Couper Internet',
+      restore: 'Rétablir Internet',
+      effect: 'Les sites, les jeux et l’accès à distance ne sont plus joignables. À la maison, les appareils joignent toujours les deux machines.',
+    },
+  };
+
+  const schema = $('.schema');
+  const panel = document.createElement('div');
+  panel.className = 'demo';
+  panel.innerHTML = `
+    <div></div>
+    <p data-fit="${OUTAGES.pi.effect}"><span role="status">${INTRO}</span></p>`;
+  const status = $('[role=status]', panel);
+  const outageButtons = Object.entries(OUTAGES).map(([key, { cut }]) => {
+    const button = createButton(cut);
+    button.dataset.k = key;
+    return button;
   });
-  effect.textContent = key ? faults[key][2] : idle;
-};
+  panel.firstElementChild.append(...outageButtons, createButton('Envoyer une requête DNS'));
+  schema.after(panel);
 
-// La requête part d'un appareil du foyer : un site obtient sa réponse, une publicité s'arrête à AdGuard Home.
-let stopAsk = () => {};
-const ask = async () => {
-  setCut();
-  if (chosen.length) choose(chosen);
-  chosen = ['req'];
-  light(chosen);
-  plan.classList.add('ask');
-  const map = maps.find(m => m.getBoundingClientRect().width);
-  const ends = [...map.querySelectorAll('.e path[data-via~=req]:not(.flow)')].map(p => [p.getPointAtLength(0), p.getPointAtLength(p.getTotalLength())]);
-  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  const side = map.matches('.wide') ? 'x="-4" y="22" text-anchor="end"' : 'x="-13" y="5" text-anchor="end"';
-  let live = true;
-  stopAsk = () => {
-    live = false;
-    stopAsk = () => {};
-    dot.remove();
-    plan.classList.remove('ask');
-    if (chosen[0] === 'req') chosen = [];
-    light(chosen);
+  const setOutage = key => {
+    if (key) schema.dataset.cut = key;
+    else delete schema.dataset.cut;
+    outageButtons.forEach(button => {
+      const active = button.dataset.k === key;
+      const { cut, restore } = OUTAGES[button.dataset.k];
+      button.classList.toggle('on', active);
+      button.textContent = active ? restore : cut;
+    });
+    status.textContent = key ? OUTAGES[key].effect : INTRO;
   };
-  const move = (from, to, ms) => dot.animate([from, to].map(p => ({ transform: `translate(${p.x}px, ${p.y}px)` })), { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished;
-  const wait = ms => new Promise(done => setTimeout(done, ms));
-  const [[home, filter], [out, resolver]] = ends;
-  const send = (name, kind) => {
-    dot.setAttribute('class', 'dot ' + kind);
-    dot.innerHTML = `<circle r="6"/><text ${side}>${name}</text>`;
-    map.append(dot);
-  };
-  const steps = matchMedia('(prefers-reduced-motion: no-preference)').matches ? [
-    () => { effect.textContent = 'Un site est demandé : AdGuard Home l’accepte.'; send('site', ''); return move(home, filter, 2200); },
-    () => wait(800),
-    () => move(out, resolver, 1200),
-    () => { effect.textContent = 'Un résolveur public répond.'; return move(resolver, out, 1200); },
-    () => move(filter, home, 2000),
-    () => wait(700),
-    () => { effect.textContent = 'Une publicité est demandée : AdGuard Home la bloque.'; send('publicité', 'ad'); return move(home, filter, 2200); },
-    () => wait(600),
-    () => dot.firstChild.animate([{}, { transform: 'scale(2.6)', opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }).finished,
-  ] : [() => wait(3000)];
-  if (steps.length === 1) effect.textContent = answer;
-  for (const step of steps) {
-    await step();
-    if (!live) return;
-  }
-  effect.textContent = answer;
-  stopAsk();
-};
-const answer = 'Le site a reçu sa réponse d’un résolveur public. La publicité s’est arrêtée à AdGuard Home : rien n’est sorti du réseau.';
-demo.addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  stopAsk();
-  if (!b.dataset.k) return void ask();
-  if (chosen.length) choose(chosen);
-  setCut(plan.dataset.cut === b.dataset.k ? undefined : b.dataset.k);
-});
 
-body.addEventListener('pointerover', e => {
-  const badge = e.target.closest('.acc');
-  const badges = badge ? [badge] : [...e.target.closest('tr').querySelectorAll('.acc')];
-  light(badges.flatMap(b => b.dataset.p.split(' ')));
-});
-body.addEventListener('pointerleave', () => light(chosen));
-const keys = [...document.querySelectorAll('.legend [data-p]')].map(span => {
-  const b = document.createElement('button');
-  const paths = span.dataset.p.split(' ');
-  b.type = 'button';
-  b.className = 'path';
-  b.dataset.p = span.dataset.p;
-  b.setAttribute('aria-pressed', 'false');
-  b.append(...span.childNodes);
-  span.replaceWith(b);
-  b.addEventListener('pointerenter', () => light(paths));
-  b.addEventListener('pointerleave', () => light(chosen));
-  b.addEventListener('click', () => choose(paths));
-  return b;
-});
+  let request; // AbortController de la requête en cours
+
+  // La requête part d'un appareil du foyer : un site obtient sa réponse, une publicité s'arrête à AdGuard Home.
+  const playRequest = async (dot, signal) => {
+    const map = maps.find(element => element.getBoundingClientRect().width > 0);
+    const [[home, filter], [out, resolver]] = $$('.e path[data-via~=req]:not(.flow)', map)
+      .map(path => [path.getPointAtLength(0), path.getPointAtLength(path.getTotalLength())]);
+    const label = map.matches('.wide') ? { x: -4, y: 22 } : { x: -13, y: 5 };
+
+    const send = (name, className) => {
+      dot.setAttribute('class', className);
+      dot.innerHTML = `<circle r="6"/><text x="${label.x}" y="${label.y}" text-anchor="end">${name}</text>`;
+      map.append(dot);
+    };
+    // Chaque étape s'interrompt si une autre action a remplacé la requête.
+    const step = async promise => {
+      await promise;
+      signal.throwIfAborted();
+    };
+    const move = (from, to, duration) => step(dot.animate(
+      [from, to].map(({ x, y }) => ({ transform: `translate(${x}px, ${y}px)` })),
+      { duration, easing: 'ease-in-out', fill: 'forwards' },
+    ).finished);
+    const pause = ms => step(wait(ms));
+
+    status.textContent = 'Un site est demandé : AdGuard Home l’accepte.';
+    send('site', 'dot');
+    await move(home, filter, 2200);
+    await pause(800);
+    await move(out, resolver, 1200);
+    status.textContent = 'Un résolveur public répond.';
+    await move(resolver, out, 1200);
+    await move(filter, home, 2000);
+    await pause(700);
+
+    status.textContent = 'Une publicité est demandée : AdGuard Home la bloque.';
+    send('publicité', 'dot ad');
+    await move(home, filter, 2200);
+    await pause(600);
+    await step(dot.firstChild.animate(
+      [{}, { transform: 'scale(2.6)', opacity: 0 }],
+      { duration: 900, easing: 'ease-out', fill: 'forwards' },
+    ).finished);
+  };
+
+  const startRequest = async () => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    request = controller;
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const finish = () => {
+      dot.remove();
+      schema.classList.remove('ask');
+      if (isChosen('req')) select([]);
+    };
+    signal.addEventListener('abort', finish);
+
+    setOutage();
+    select(['req']);
+    schema.classList.add('ask');
+    try {
+      if (motionAllowed()) {
+        await playRequest(dot, signal);
+      } else {
+        status.textContent = ANSWER;
+        await wait(3000);
+      }
+    } catch (error) {
+      if (!signal.aborted) throw error;
+    }
+    if (signal.aborted) return;
+    status.textContent = ANSWER;
+    controller.abort();
+  };
+
+  panel.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    request?.abort();
+    const { k: key } = button.dataset;
+    if (!key) {
+      startRequest();
+      return;
+    }
+    select([]);
+    setOutage(schema.dataset.cut === key ? undefined : key);
+  });
+}
+
+/* ---------- Démarrage : l'ordre compte, certaines fonctions modifient ce que les suivantes lisent ---------- */
+
+initMenu();
+initCurrentSection();
+initServiceFilters();
+
+if (motionAllowed()) {
+  animateEntrances();
+  animateSieve();
+  animateRules();
+  animatePowerLight();
+  animateRace();
+  animateBackups();
+  animateIncidents();
+  animateDiagram();
+  animateFavicon();
+  trackReading();
+  replaySectionFlash();
+}
+
+initTooltips();
+initSectionLinks();
+initZoom();
+initSpoofing();
+initSimulations(initPaths());
