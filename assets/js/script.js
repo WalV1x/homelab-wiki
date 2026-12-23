@@ -227,14 +227,18 @@ const body = document.querySelector('.services tbody');
 let chosen = [];
 const light = paths => {
   maps.forEach(m => m.classList.toggle('dim', paths.length > 0));
-  parts.forEach(el => el.classList.toggle('on', el.dataset.p.split(' ').some(p => paths.includes(p))));
+  parts.forEach(({ dataset: d, classList }) => classList.toggle('on', `${d.p} ${d.via} ${d.go}`.split(' ').some(p => paths.includes(p))));
 };
 const choose = paths => {
   chosen = paths.join() === chosen.join() ? [] : paths;
   keys.forEach(k => k.setAttribute('aria-pressed', chosen.length > 0 && k.dataset.p === chosen.join(' ')));
   light(chosen);
 };
-const pathsAt = e => e.target.closest('[data-p]')?.dataset.p.split(' ');
+// data-go : ce qu'un bloc partagé isole à la place de ses chemins. data-via : les blocs traversés pour y arriver.
+const pathsAt = e => {
+  const d = e.target.closest('[data-p]')?.dataset;
+  return d && (d.go || d.p).split(' ');
+};
 maps.forEach(m => {
   m.addEventListener('pointerover', e => light(pathsAt(e) || chosen));
   m.addEventListener('pointerleave', () => light(chosen));
