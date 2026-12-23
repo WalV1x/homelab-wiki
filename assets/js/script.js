@@ -57,6 +57,23 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   enter('main > section:not(.hero, .overview) > *', 'fade');
   enter('.ablock .bar', 'fill');
 
+  // Filtre DNS : 36 requêtes arrivent une fois, 4 s'arrêtent sur la barrière (11 %).
+  const sieve = document.querySelector('.sieve svg');
+  if (sieve.getBoundingClientRect().top > innerHeight) {
+    sieve.classList.add('wait');
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      sieve.classList.remove('wait');
+      // Les places du fond se remplissent d'abord ; un point bloqué arrive tous les neuf.
+      const passed = [...sieve.querySelectorAll('.ok circle')].sort((a, b) => b.cx.baseVal.value - a.cx.baseVal.value);
+      const order = [...sieve.querySelectorAll('.ko circle')].flatMap((c, i) => [...passed.slice(8 * i, 8 * i + 5), c, ...passed.slice(8 * i + 5, 8 * i + 8)]);
+      order.forEach((c, i) => c.animate(
+        [{ transform: `translateX(${4 - c.cx.baseVal.value}px)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }],
+        { duration: 900, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
+    }, { threshold: .9 }).observe(sieve);
+  }
+
   // Schéma : des points circulent sur les liaisons, tant que le schéma est à l'écran et sans pause demandée.
   const schema = document.querySelector('.schema');
   const live = new IntersectionObserver(([e]) => schema.classList.toggle('live', e.isIntersecting));
@@ -208,12 +225,13 @@ document.querySelectorAll('.scroll').forEach(d => {
   zoomable([d.firstElementChild], d.firstElementChild.alt);
 });
 
-// Tableau des services : le chemin survolé ressort dans le schéma large.
-const wide = document.querySelector('.schema .wide');
-const parts = [...wide.querySelectorAll('[data-p]')];
+// Le chemin choisi dans la légende, ou survolé dans le tableau des services, ressort dans le schéma.
+const maps = [...document.querySelectorAll('.schema .wide, .schema .tall')];
+const parts = maps.flatMap(m => [...m.querySelectorAll('[data-p]')]);
 const body = document.querySelector('.services tbody');
+let chosen = [];
 const light = paths => {
-  wide.classList.toggle('dim', paths.length > 0);
+  maps.forEach(m => m.classList.toggle('dim', paths.length > 0));
   parts.forEach(el => el.classList.toggle('on', el.dataset.p.split(' ').some(p => paths.includes(p))));
 };
 body.addEventListener('pointerover', e => {
@@ -221,4 +239,22 @@ body.addEventListener('pointerover', e => {
   const badges = badge ? [badge] : [...e.target.closest('tr').querySelectorAll('.acc')];
   light(badges.flatMap(b => b.dataset.p.split(' ')));
 });
-body.addEventListener('pointerleave', () => light([]));
+body.addEventListener('pointerleave', () => light(chosen));
+const keys = [...document.querySelectorAll('.legend [data-p]')].map(span => {
+  const b = document.createElement('button');
+  const paths = span.dataset.p.split(' ');
+  b.type = 'button';
+  b.className = 'path';
+  b.setAttribute('aria-pressed', 'false');
+  b.append(...span.childNodes);
+  span.replaceWith(b);
+  b.addEventListener('pointerenter', () => light(paths));
+  b.addEventListener('pointerleave', () => light(chosen));
+  b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    keys.forEach(k => k.setAttribute('aria-pressed', on && k === b));
+    chosen = on ? paths : [];
+    light(chosen);
+  });
+  return b;
+});
