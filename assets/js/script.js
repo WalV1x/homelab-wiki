@@ -134,27 +134,24 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   pause.addEventListener('click', () => setPause(!schema.classList.contains('paused')));
   schema.querySelector('.legend').append(pause);
 
-  // Favicon : le L devient trois serveurs dont les voyants s'allument, puis se reforme.
+  // Favicon : le L devient trois serveurs dont les voyants s'allument, puis revient.
   // Joué au chargement, au retour sur l'onglet, puis toutes les 8 secondes.
+  // Edge n'affiche pas plus d'une icône d'onglet toutes les 200 ms environ : au-delà, il saute des images.
   const icon = document.querySelector('link[type="image/svg+xml"]');
   const still = icon.href;
-  const bar = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
-  const rack = t => {
-    const k = Math.min(1, t / .18, (1 - t) / .2);
-    const a = k * k * (3 - 2 * k); // 0 : le L, 1 : les trois serveurs
-    const servers = bar(7, 21, 18, 5) + bar(7, 6 + 15 * a, 5, 20 - 15 * a) + bar(7, 6, 18 * a, 5) + bar(7, 13.5, 18 * a, 5);
-    const lights = bar(18 + 3.5 * a, 9 - 2 * a, 7 - 4 * a, 7 - 4 * a) + (t > .38 && t < .82 ? bar(21.5, 14.5, 3, 3) : '') + (t > .54 && t < .86 ? bar(21.5, 22, 3, 3) : '');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1A2027"/><path fill="#E9EDF2" d="${servers}"/><path fill="#F0A868" d="${lights}"/></svg>`;
-  };
+  const rect = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+  // a : 0 pour le L, 1 pour les trois serveurs ; lit : voyants allumés
+  const rack = (a, lit = 1) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1A2027"/><path fill="#E9EDF2" d="${rect(7, 21, 18, 5) + rect(7, 6 + 15 * a, 5, 20 - 15 * a) + rect(7, 6, 18 * a, 5) + rect(7, 13.5, 18 * a, 5)}"/><path fill="#F0A868" d="${rect(18 + 3 * a, 9 - 2.5 * a, 7 - 3 * a, 7 - 3 * a) + (lit > 1 ? rect(21, 14, 4, 4) : '') + (lit > 2 ? rect(21, 21.5, 4, 4) : '')}"/></svg>`);
+  const frames = [rack(.2), rack(.5), rack(.8), rack(1), rack(1, 2), rack(1, 3), rack(1, 3), rack(.8), rack(.5), rack(.2)];
   let playing = false;
   const playIcon = () => {
     if (playing || document.hidden) return;
     playing = true;
     let i = 0;
     const timer = setInterval(() => {
-      if (++i === 30) { clearInterval(timer); playing = false; icon.href = still; return; }
-      icon.href = 'data:image/svg+xml,' + encodeURIComponent(rack(i / 30));
-    }, 80);
+      if (i === frames.length) { clearInterval(timer); playing = false; icon.href = still; return; }
+      icon.href = frames[i++];
+    }, 240);
   };
   playIcon();
   setInterval(playIcon, 8000);
