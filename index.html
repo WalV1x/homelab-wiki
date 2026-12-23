@@ -117,67 +117,67 @@
     <svg class="wide" viewBox="0 -28 1100 568" aria-hidden="true" focusable="false">
       <g class="lane"><rect y="-28" width="1100" height="228" rx="10"/><rect y="212" width="1100" height="140" rx="10"/><rect y="364" width="1100" height="176" rx="10"/></g>
       <g class="lane-t"><text x="22" y="6">Visiteurs</text><text x="22" y="245">Administration à distance</text><text x="22" y="397">Réseau local</text></g>
-      <g class="host"><rect x="600" y="-14" width="272" height="354" rx="12"/><rect class="pi" x="600" y="394" width="272" height="132" rx="12"/></g>
-      <g class="host-t"><text x="616" y="11">Serveur Proxmox <tspan class="s">11 conteneurs LXC</tspan></text><text x="616" y="419">Orange Pi Zero 3 <tspan class="s off">arrêté</tspan></text></g>
+      <g class="host"><rect data-down="srv" x="600" y="-14" width="272" height="354" rx="12"/><rect data-down="pi" x="600" y="394" width="272" height="132" rx="12"/></g>
+      <g class="host-t"><text x="616" y="11">Serveur Proxmox <tspan class="s" data-not="srv">11 conteneurs LXC</tspan><tspan class="s" data-if="srv">arrêté</tspan></text><text x="616" y="419">Orange Pi Zero 3 <tspan class="s" data-if="pi">arrêté</tspan></text></g>
 
       <g class="e pub">
-        <path data-p="cf" d="M212 106H256V68H299"/><path data-p="jeu" d="M212 106H256V144H299"/>
-        <path data-p="cf" d="M512 68H615"/><path data-p="jeu" d="M512 144H615"/>
+        <path data-p="cf" data-down="srv net" d="M212 106H256V68H299"/><path data-p="jeu" data-down="srv net" d="M212 106H256V144H299"/>
+        <path data-p="cf" data-down="srv net" d="M512 68H615"/><path data-p="jeu" data-down="srv net" d="M512 144H615"/>
       </g>
       <g class="e lan">
-        <path data-p="lan" data-via="npm" d="M212 468H540V314H615"/><path data-p="lan" data-via="dns" d="M212 484H615"/><path data-p="vpn lan" data-go="dns" d="M856 476H913"/>
+        <path data-p="lan" data-down="srv" data-via="npm" d="M212 468H540V314H615"/><path data-p="lan" data-down="pi" data-via="dns req" d="M212 484H615"/><path data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" d="M856 476H913"/>
       </g>
       <path class="halo" d="M566 306V322"/>
       <g class="e vpn">
-        <path data-p="vpn" data-via="dns npm" d="M212 292H299"/><path data-p="vpn" data-via="npm" d="M512 282H615"/><path data-p="vpn" data-via="dns" d="M512 300H566V466H615"/>
+        <path data-p="vpn" data-down="net" data-via="dns npm" d="M212 292H299"/><path data-p="vpn" data-down="srv net" data-via="npm" d="M512 282H615"/><path data-p="vpn" data-down="pi net" data-via="dns" d="M512 300H566V466H615"/>
       </g>
 
       <g class="n">
-        <rect data-p="cf jeu" x="22" y="76" width="190" height="60" rx="8"/><rect data-p="cf" x="300" y="38" width="212" height="60" rx="8"/><rect data-p="jeu" x="300" y="114" width="212" height="60" rx="8"/>
-        <rect data-p="cf" x="616" y="38" width="240" height="60" rx="8"/><rect data-p="jeu" x="616" y="114" width="240" height="60" rx="8"/>
-        <rect data-p="vpn" data-via="dns npm" x="22" y="262" width="190" height="60" rx="8"/><rect data-p="vpn" data-via="dns npm" x="300" y="262" width="212" height="60" rx="8"/><rect data-p="vpn lan" data-go="npm" x="616" y="268" width="240" height="60" rx="8"/>
-        <rect data-p="lan" data-via="dns npm" x="22" y="446" width="190" height="60" rx="8"/><rect data-p="vpn lan" data-go="dns" x="616" y="446" width="240" height="60" rx="8"/><rect data-p="vpn lan" data-go="dns" x="914" y="446" width="164" height="60" rx="8"/>
+        <rect data-p="cf jeu" data-down="net" x="22" y="76" width="190" height="60" rx="8"/><rect data-p="cf" data-down="srv net" x="300" y="38" width="212" height="60" rx="8"/><rect data-p="jeu" data-down="srv net" x="300" y="114" width="212" height="60" rx="8"/>
+        <rect data-p="cf" data-down="srv" x="616" y="38" width="240" height="60" rx="8"/><rect data-p="jeu" data-down="srv" x="616" y="114" width="240" height="60" rx="8"/>
+        <rect data-p="vpn" data-down="net" data-via="dns npm" x="22" y="262" width="190" height="60" rx="8"/><rect data-p="vpn" data-down="net" data-via="dns npm" x="300" y="262" width="212" height="60" rx="8"/><rect data-p="vpn lan" data-down="srv" data-go="npm" x="616" y="268" width="240" height="60" rx="8"/>
+        <rect data-p="lan" data-via="dns npm req" x="22" y="446" width="190" height="60" rx="8"/><rect data-p="vpn lan" data-down="pi" data-go="dns" data-via="req" x="616" y="446" width="240" height="60" rx="8"/><rect data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" x="914" y="446" width="164" height="60" rx="8"/>
       </g>
       <g class="t">
-        <text data-p="cf jeu" x="38" y="102">Internet</text><text data-p="cf jeu" class="s" x="38" y="122">Sites et jeux</text>
-        <text data-p="cf" x="316" y="64">Tunnel Cloudflare</text><text data-p="cf" class="s" x="316" y="84">Sites web</text>
-        <text data-p="jeu" x="316" y="140">playit.gg</text><text data-p="jeu" class="s" x="316" y="160">Tunnel de jeu</text>
-        <text data-p="cf" x="632" y="64">WordPress, FigCraft</text><text data-p="cf" class="s" x="632" y="84">Sites et outil de design</text>
-        <text data-p="jeu" x="632" y="140">Minecraft, Satisfactory</text><text data-p="jeu" class="s" x="632" y="160">Serveurs de jeux</text>
-        <text data-p="vpn" data-via="dns npm" x="38" y="288">Mes appareils</text><text data-p="vpn" data-via="dns npm" class="s" x="38" y="308">Hors du foyer</text>
-        <text data-p="vpn" data-via="dns npm" x="316" y="288">Tailscale</text><text data-p="vpn" data-via="dns npm" class="s" x="316" y="308">VPN WireGuard</text>
-        <text data-p="vpn lan" data-go="npm" x="632" y="294">Nginx Proxy Manager</text><text data-p="vpn lan" data-go="npm" class="s" x="632" y="314">13 hôtes web privés</text>
-        <text data-p="lan" data-via="dns npm" x="38" y="472">Appareils du foyer</text><text data-p="lan" data-via="dns npm" class="s up" x="38" y="492">PC, mobiles, TV</text><text data-p="lan" data-via="dns npm" class="s off" x="38" y="492">Sans DNS ni DHCP</text>
-        <text data-p="vpn lan" data-go="dns" x="632" y="472">AdGuard Home</text><text data-p="vpn lan" data-go="dns" class="s" x="632" y="492">Filtrage DNS et DHCP</text>
-        <text data-p="vpn lan" data-go="dns" x="930" y="472">Cloudflare, Quad9</text><text data-p="vpn lan" data-go="dns" class="s" x="930" y="492">Résolveurs publics</text>
+        <text data-p="cf jeu" data-down="net" x="38" y="102">Internet</text><text data-p="cf jeu" data-down="net" class="s" data-not="net" x="38" y="122">Sites et jeux</text><text data-p="cf jeu" data-down="net" class="s" data-if="net" x="38" y="122">Connexion coupée</text>
+        <text data-p="cf" data-down="srv net" x="316" y="64">Tunnel Cloudflare</text><text data-p="cf" data-down="srv net" class="s" x="316" y="84">Sites web</text>
+        <text data-p="jeu" data-down="srv net" x="316" y="140">playit.gg</text><text data-p="jeu" data-down="srv net" class="s" x="316" y="160">Tunnel de jeu</text>
+        <text data-p="cf" data-down="srv" x="632" y="64">WordPress, FigCraft</text><text data-p="cf" data-down="srv" class="s" x="632" y="84">Sites et outil de design</text>
+        <text data-p="jeu" data-down="srv" x="632" y="140">Minecraft, Satisfactory</text><text data-p="jeu" data-down="srv" class="s" x="632" y="160">Serveurs de jeux</text>
+        <text data-p="vpn" data-down="net" data-via="dns npm" x="38" y="288">Mes appareils</text><text data-p="vpn" data-down="net" data-via="dns npm" class="s" x="38" y="308">Hors du foyer</text>
+        <text data-p="vpn" data-down="net" data-via="dns npm" x="316" y="288">Tailscale</text><text data-p="vpn" data-down="net" data-via="dns npm" class="s" x="316" y="308">VPN WireGuard</text>
+        <text data-p="vpn lan" data-down="srv" data-go="npm" x="632" y="294">Nginx Proxy Manager</text><text data-p="vpn lan" data-down="srv" data-go="npm" class="s" x="632" y="314">13 hôtes web privés</text>
+        <text data-p="lan" data-via="dns npm req" x="38" y="472">Appareils du foyer</text><text data-p="lan" data-via="dns npm req" class="s" data-not="pi net" x="38" y="492">PC, mobiles, TV</text><text data-p="lan" data-via="dns npm req" class="s" data-if="pi" x="38" y="492">Sans DNS ni DHCP</text><text data-p="lan" data-via="dns npm req" class="s" data-if="net" x="38" y="492">Sans Internet</text>
+        <text data-p="vpn lan" data-down="pi" data-go="dns" data-via="req" x="632" y="472">AdGuard Home</text><text data-p="vpn lan" data-down="pi" data-go="dns" data-via="req" class="s" x="632" y="492">Filtrage DNS et DHCP</text>
+        <text data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" x="930" y="472">Cloudflare, Quad9</text><text data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" class="s" x="930" y="492">Résolveurs publics</text>
       </g>
     </svg>
 
     <svg class="tall" viewBox="0 0 350 742" aria-hidden="true" focusable="false">
-      <g class="host"><rect x="1" y="196" width="348" height="196" rx="12"/><rect class="pi" x="1" y="536" width="348" height="104" rx="12"/></g>
-      <g class="host-t"><text x="14" y="221">Serveur Proxmox</text><text x="14" y="561">Orange Pi Zero 3 <tspan x="166" class="s off">arrêté</tspan></text></g>
+      <g class="host"><rect data-down="srv" x="1" y="196" width="348" height="196" rx="12"/><rect data-down="pi" x="1" y="536" width="348" height="104" rx="12"/></g>
+      <g class="host-t"><text x="14" y="221">Serveur Proxmox <tspan x="166" class="s" data-if="srv">arrêté</tspan></text><text x="14" y="561">Orange Pi Zero 3 <tspan x="166" class="s" data-if="pi">arrêté</tspan></text></g>
       <g class="lane-t"><text x="1" y="14">Visiteurs</text><text x="1" y="432">À distance</text><text x="183" y="432">Réseau local</text></g>
-      <g class="e pub"><path data-p="cf" d="M150 80V113"/><path data-p="jeu" d="M320 80V113"/><path data-p="cf" d="M150 170V235"/><path data-p="jeu" d="M320 170V235"/></g>
-      <g class="e vpn"><path data-p="vpn" data-via="npm" d="M150 446V381"/><path data-p="vpn" data-via="dns" d="M150 502V573"/></g>
-      <g class="e lan"><path data-p="lan" data-via="npm" d="M320 446V381"/><path data-p="lan" data-via="dns" d="M320 502V573"/><path data-p="vpn lan" data-go="dns" d="M175 628V685"/></g>
+      <g class="e pub"><path data-p="cf" data-down="srv net" d="M150 80V113"/><path data-p="jeu" data-down="srv net" d="M320 80V113"/><path data-p="cf" data-down="srv net" d="M150 170V235"/><path data-p="jeu" data-down="srv net" d="M320 170V235"/></g>
+      <g class="e vpn"><path data-p="vpn" data-down="srv net" data-via="npm" d="M150 446V381"/><path data-p="vpn" data-down="pi net" data-via="dns" d="M150 502V573"/></g>
+      <g class="e lan"><path data-p="lan" data-down="srv" data-via="npm" d="M320 446V381"/><path data-p="lan" data-down="pi" data-via="dns req" d="M320 502V573"/><path data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" d="M175 628V685"/></g>
       <g class="n">
-        <rect data-p="cf jeu" x="1" y="26" width="348" height="54" rx="8"/><rect data-p="cf" x="1" y="114" width="166" height="56" rx="8"/><rect data-p="jeu" x="183" y="114" width="166" height="56" rx="8"/>
-        <rect data-p="cf" x="13" y="236" width="154" height="56" rx="8"/><rect data-p="jeu" x="183" y="236" width="154" height="56" rx="8"/>
-        <rect data-p="vpn lan" data-go="npm" x="13" y="324" width="324" height="56" rx="8"/>
-        <rect data-p="vpn" data-via="dns npm" x="1" y="446" width="166" height="56" rx="8"/><rect data-p="lan" data-via="dns npm" x="183" y="446" width="166" height="56" rx="8"/>
-        <rect data-p="vpn lan" data-go="dns" x="13" y="574" width="324" height="54" rx="8"/><rect data-p="vpn lan" data-go="dns" x="1" y="686" width="348" height="54" rx="8"/>
+        <rect data-p="cf jeu" data-down="net" x="1" y="26" width="348" height="54" rx="8"/><rect data-p="cf" data-down="srv net" x="1" y="114" width="166" height="56" rx="8"/><rect data-p="jeu" data-down="srv net" x="183" y="114" width="166" height="56" rx="8"/>
+        <rect data-p="cf" data-down="srv" x="13" y="236" width="154" height="56" rx="8"/><rect data-p="jeu" data-down="srv" x="183" y="236" width="154" height="56" rx="8"/>
+        <rect data-p="vpn lan" data-down="srv" data-go="npm" x="13" y="324" width="324" height="56" rx="8"/>
+        <rect data-p="vpn" data-down="net" data-via="dns npm" x="1" y="446" width="166" height="56" rx="8"/><rect data-p="lan" data-via="dns npm req" x="183" y="446" width="166" height="56" rx="8"/>
+        <rect data-p="vpn lan" data-down="pi" data-go="dns" data-via="req" x="13" y="574" width="324" height="54" rx="8"/><rect data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" x="1" y="686" width="348" height="54" rx="8"/>
       </g>
       <g class="t">
-        <text data-p="cf jeu" x="14" y="49">Internet</text><text data-p="cf jeu" class="s" x="14" y="68">Sites et jeux</text>
-        <text data-p="cf" x="14" y="138">Tunnel Cloudflare</text><text data-p="cf" class="s" x="14" y="157">Sites web</text>
-        <text data-p="jeu" x="196" y="138">playit.gg</text><text data-p="jeu" class="s" x="196" y="157">Tunnel de jeu</text>
-        <text data-p="cf" x="26" y="260">WordPress</text><text data-p="cf" class="s" x="26" y="279">et FigCraft</text>
-        <text data-p="jeu" x="196" y="260">Minecraft</text><text data-p="jeu" class="s" x="196" y="279">et Satisfactory</text>
-        <text data-p="vpn lan" data-go="npm" x="26" y="348">Nginx Proxy Manager</text><text data-p="vpn lan" data-go="npm" class="s" x="26" y="367">13 hôtes web privés</text>
-        <text data-p="vpn" data-via="dns npm" x="14" y="470">Tailscale</text><text data-p="vpn" data-via="dns npm" class="s" x="14" y="489">Mes appareils</text>
-        <text data-p="lan" data-via="dns npm" x="196" y="470">Appareils</text><text data-p="lan" data-via="dns npm" class="s up" x="196" y="489">du foyer</text><text data-p="lan" data-via="dns npm" class="s off" x="196" y="489">sans DNS ni DHCP</text>
-        <text data-p="vpn lan" data-go="dns" x="26" y="597">AdGuard Home</text><text data-p="vpn lan" data-go="dns" class="s" x="26" y="616">Filtrage DNS et DHCP</text>
-        <text data-p="vpn lan" data-go="dns" x="14" y="709">Cloudflare, Quad9</text><text data-p="vpn lan" data-go="dns" class="s" x="14" y="728">Résolveurs publics</text>
+        <text data-p="cf jeu" data-down="net" x="14" y="49">Internet</text><text data-p="cf jeu" data-down="net" class="s" data-not="net" x="14" y="68">Sites et jeux</text><text data-p="cf jeu" data-down="net" class="s" data-if="net" x="14" y="68">Connexion coupée</text>
+        <text data-p="cf" data-down="srv net" x="14" y="138">Tunnel Cloudflare</text><text data-p="cf" data-down="srv net" class="s" x="14" y="157">Sites web</text>
+        <text data-p="jeu" data-down="srv net" x="196" y="138">playit.gg</text><text data-p="jeu" data-down="srv net" class="s" x="196" y="157">Tunnel de jeu</text>
+        <text data-p="cf" data-down="srv" x="26" y="260">WordPress</text><text data-p="cf" data-down="srv" class="s" x="26" y="279">et FigCraft</text>
+        <text data-p="jeu" data-down="srv" x="196" y="260">Minecraft</text><text data-p="jeu" data-down="srv" class="s" x="196" y="279">et Satisfactory</text>
+        <text data-p="vpn lan" data-down="srv" data-go="npm" x="26" y="348">Nginx Proxy Manager</text><text data-p="vpn lan" data-down="srv" data-go="npm" class="s" x="26" y="367">13 hôtes web privés</text>
+        <text data-p="vpn" data-down="net" data-via="dns npm" x="14" y="470">Tailscale</text><text data-p="vpn" data-down="net" data-via="dns npm" class="s" x="14" y="489">Mes appareils</text>
+        <text data-p="lan" data-via="dns npm req" x="196" y="470">Appareils</text><text data-p="lan" data-via="dns npm req" class="s" data-not="pi net" x="196" y="489">du foyer</text><text data-p="lan" data-via="dns npm req" class="s" data-if="pi" x="196" y="489">sans DNS ni DHCP</text><text data-p="lan" data-via="dns npm req" class="s" data-if="net" x="196" y="489">sans Internet</text>
+        <text data-p="vpn lan" data-down="pi" data-go="dns" data-via="req" x="26" y="597">AdGuard Home</text><text data-p="vpn lan" data-down="pi" data-go="dns" data-via="req" class="s" x="26" y="616">Filtrage DNS et DHCP</text>
+        <text data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" x="14" y="709">Cloudflare, Quad9</text><text data-p="vpn lan" data-down="pi net" data-go="dns" data-via="req" class="s" x="14" y="728">Résolveurs publics</text>
       </g>
     </svg>
 
@@ -205,6 +205,12 @@
       <tr role="row"><th role="rowheader" scope="row">Disque utilisé par le conteneur <small class="src">Part de son espace · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>68,7 %</td><td role="cell" class="now"><span class="lab">Après</span>21,6 %</td></tr>
     </tbody>
   </table>
+
+  <div class="race">
+    <p>Page d’état des services, à la vitesse réelle</p>
+    <div aria-hidden="true"><span>Avant</span><span class="bar"><i data-ms="3000"></i></span><b>3,0 s</b></div>
+    <div aria-hidden="true"><span>Après</span><span class="bar"><i class="now" data-ms="1500"></i></span><b>1,2 à 1,5 s</b></div>
+  </div>
 
   <h3 class="sub">La connexion et le serveur</h3>
   <dl class="metrics">
@@ -374,9 +380,9 @@
       <p>Proxmox Backup Server enregistre seulement ce qui a changé. En décembre 2026, j’ai testé la restauration d’un conteneur entier et de six fichiers de configuration. Les photos d’Immich ne sont pas incluses.</p>
     </div>
     <dl class="keep">
-      <div><dt>jours</dt><dd>7</dd></div>
-      <div><dt>semaines</dt><dd>4</dd></div>
-      <div><dt>mois</dt><dd>3</dd></div>
+      <div><dt>jours</dt><dd>7</dd><dd class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></dd></div>
+      <div><dt>semaines</dt><dd>4</dd><dd class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></dd></div>
+      <div><dt>mois</dt><dd>3</dd><dd class="slots" aria-hidden="true"><i></i><i></i><i></i></dd></div>
     </dl>
   </div>
 </section>

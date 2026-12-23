@@ -57,22 +57,62 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   enter('main > section:not(.hero, .overview) > *', 'fade');
   enter('.ablock .bar', 'fill');
 
-  // Filtre DNS : 36 requêtes arrivent une fois, 6 s'arrêtent sur la barrière (17 %).
-  const sieve = document.querySelector('.sieve svg');
-  if (sieve.getBoundingClientRect().top > innerHeight) {
-    sieve.classList.add('wait');
+  // Joue une fois, quand l'élément entre à l'écran. Ce qui est déjà visible ou dépassé ne bouge pas.
+  const firstView = (el, play) => {
+    if (el.getBoundingClientRect().top <= innerHeight) return;
+    el.classList.add('wait');
     new IntersectionObserver(([e], io) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      sieve.classList.remove('wait');
-      // Les places du fond se remplissent d'abord ; un point bloqué arrive tous les six.
-      const passed = [...sieve.querySelectorAll('.ok circle')].sort((a, b) => b.cx.baseVal.value - a.cx.baseVal.value);
-      const order = [...sieve.querySelectorAll('.ko circle')].flatMap((c, i) => [...passed.slice(5 * i, 5 * i + 3), c, ...passed.slice(5 * i + 3, 5 * i + 5)]);
-      order.forEach((c, i) => c.animate(
-        [{ transform: `translateX(${4 - c.cx.baseVal.value}px)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }],
-        { duration: 900, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
-    }, { threshold: .9 }).observe(sieve);
-  }
+      el.classList.remove('wait');
+      play();
+    }, { threshold: .9 }).observe(el);
+  };
+
+  // Filtre DNS : 36 requêtes arrivent une fois, 6 s'arrêtent sur la barrière (17 %).
+  const sieve = document.querySelector('.sieve svg');
+  firstView(sieve, () => {
+    // Les places du fond se remplissent d'abord ; un point bloqué arrive tous les six.
+    const passed = [...sieve.querySelectorAll('.ok circle')].sort((a, b) => b.cx.baseVal.value - a.cx.baseVal.value);
+    const order = [...sieve.querySelectorAll('.ko circle')].flatMap((c, i) => [...passed.slice(5 * i, 5 * i + 3), c, ...passed.slice(5 * i + 3, 5 * i + 5)]);
+    order.forEach((c, i) => c.animate(
+      [{ transform: `translateX(${4 - c.cx.baseVal.value}px)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }],
+      { duration: 900, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
+  });
+
+  // Glance : les deux barres se remplissent en temps réel.
+  const race = document.querySelector('.race');
+  const run = () => race.querySelectorAll('i').forEach(i => {
+    i.getAnimations().forEach(a => a.cancel());
+    i.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], +i.dataset.ms);
+  });
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.textContent = 'Rejouer';
+  again.addEventListener('click', run);
+  race.append(again);
+  firstView(race, run);
+
+  // Sauvegardes : une copie arrive, la plus ancienne disparaît ; les jours, puis les semaines, puis les mois.
+  const keep = document.querySelector('.keep');
+  firstView(keep, () => keep.querySelectorAll('.slots').forEach((row, n) => {
+    const t = { duration: 600, delay: 300 + n * 700, easing: 'ease-in-out', fill: 'backwards' };
+    const old = document.createElement('i');
+    old.className = 'old';
+    [...row.children].forEach((c, i, all) => c.animate(
+      [{ transform: 'translateX(16px)', opacity: i === all.length - 1 ? 0 : 1 }, { transform: 'none', opacity: 1 }], t));
+    row.prepend(old);
+    old.animate([{ opacity: 1 }, { transform: 'translateX(-16px)', opacity: 0 }], t).onfinish = () => old.remove();
+  }));
+
+  // Incidents : le fil avance d'une étape à chaque étape lue.
+  const reading = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('done'); reading.unobserve(e.target); }
+  }), { rootMargin: '99999px 0px -30% 0px' });
+  document.querySelectorAll('.case dl').forEach(dl => {
+    dl.classList.add('trail');
+    [...dl.children].forEach(step => reading.observe(step));
+  });
 
   // Schéma : des points circulent sur les liaisons, tant que le schéma est à l'écran et sans pause demandée.
   const schema = document.querySelector('.schema');
@@ -245,22 +285,85 @@ maps.forEach(m => {
   m.addEventListener('click', e => choose(pathsAt(e) || []));
 });
 
-// Panne simulée : couper l'Orange Pi éteint le DNS et tout ce qui y mène.
+// Sous le schéma : trois pannes à simuler et une requête DNS à suivre.
 const plan = document.querySelector('.schema');
-const outage = document.createElement('div');
-outage.className = 'outage';
-outage.innerHTML = '<button type="button">Couper l’Orange Pi</button><p><span role="status">Simuler sa panne, pour voir ce qui en dépend.</span></p>';
-plan.after(outage);
-const cutBtn = outage.firstChild;
-const effect = outage.querySelector('span');
+const faults = {
+  pi: ['Couper l’Orange Pi', 'Rallumer l’Orange Pi', 'Le foyer perd le DNS et le DHCP. Mes appareils à distance perdent le filtrage. Les visiteurs ne passent pas par l’Orange Pi : leurs chemins restent en place.'],
+  srv: ['Couper le serveur', 'Rallumer le serveur', 'Les 11 conteneurs s’arrêtent : sites, jeux, outils privés et sauvegardes. Le foyer garde le DNS et le DHCP, assurés par l’Orange Pi.'],
+  net: ['Couper Internet', 'Rétablir Internet', 'Les sites, les jeux et l’accès à distance ne sont plus joignables. À la maison, les appareils joignent toujours les deux machines.'],
+};
+const demo = document.createElement('div');
+demo.className = 'demo';
+demo.innerHTML = `<div>${Object.entries(faults).map(([k, [name]]) => `<button type="button" data-k="${k}">${name}</button>`).join('')}<button type="button">Envoyer une requête DNS</button></div><p data-fit="${faults.pi[2]}"><span role="status">Simuler une panne, ou suivre une requête DNS jusqu’à sa réponse.</span></p>`;
+plan.after(demo);
+const effect = demo.querySelector('span');
 const idle = effect.textContent;
-const down = 'Le foyer perd le DNS et le DHCP. Mes appareils à distance perdent le filtrage. Les visiteurs ne passent pas par l’Orange Pi : leurs chemins restent en place.';
-effect.parentNode.dataset.fit = down; // réserve la hauteur du texte le plus long
-cutBtn.addEventListener('click', () => {
-  const off = plan.classList.toggle('cut');
+const setCut = key => {
+  if (key) plan.dataset.cut = key; else delete plan.dataset.cut;
+  demo.querySelectorAll('[data-k]').forEach(b => {
+    const on = b.dataset.k === key;
+    b.classList.toggle('on', on);
+    b.textContent = faults[b.dataset.k][+on];
+  });
+  effect.textContent = key ? faults[key][2] : idle;
+};
+
+// La requête part d'un appareil du foyer : un site obtient sa réponse, une publicité s'arrête à AdGuard Home.
+let stopAsk = () => {};
+const ask = async () => {
+  setCut();
   if (chosen.length) choose(chosen);
-  cutBtn.textContent = off ? 'Rallumer l’Orange Pi' : 'Couper l’Orange Pi';
-  effect.textContent = off ? down : idle;
+  chosen = ['req'];
+  light(chosen);
+  plan.classList.add('ask');
+  const map = maps.find(m => m.getBoundingClientRect().width);
+  const ends = [...map.querySelectorAll('.e path[data-via~=req]:not(.flow)')].map(p => [p.getPointAtLength(0), p.getPointAtLength(p.getTotalLength())]);
+  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  const side = map.matches('.wide') ? 'x="-4" y="22" text-anchor="end"' : 'x="-13" y="5" text-anchor="end"';
+  let live = true;
+  stopAsk = () => {
+    live = false;
+    stopAsk = () => {};
+    dot.remove();
+    plan.classList.remove('ask');
+    if (chosen[0] === 'req') chosen = [];
+    light(chosen);
+  };
+  const move = (from, to, ms) => dot.animate([from, to].map(p => ({ transform: `translate(${p.x}px, ${p.y}px)` })), { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished;
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const [[home, filter], [out, resolver]] = ends;
+  const send = (name, kind) => {
+    dot.setAttribute('class', 'dot ' + kind);
+    dot.innerHTML = `<circle r="6"/><text ${side}>${name}</text>`;
+    map.append(dot);
+  };
+  const steps = matchMedia('(prefers-reduced-motion: no-preference)').matches ? [
+    () => { effect.textContent = 'Un site est demandé : AdGuard Home l’accepte.'; send('site', ''); return move(home, filter, 2200); },
+    () => wait(800),
+    () => move(out, resolver, 1200),
+    () => { effect.textContent = 'Un résolveur public répond.'; return move(resolver, out, 1200); },
+    () => move(filter, home, 2000),
+    () => wait(700),
+    () => { effect.textContent = 'Une publicité est demandée : AdGuard Home la bloque.'; send('publicité', 'ad'); return move(home, filter, 2200); },
+    () => wait(600),
+    () => dot.firstChild.animate([{}, { transform: 'scale(2.6)', opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }).finished,
+  ] : [() => wait(3000)];
+  if (steps.length === 1) effect.textContent = answer;
+  for (const step of steps) {
+    await step();
+    if (!live) return;
+  }
+  effect.textContent = answer;
+  stopAsk();
+};
+const answer = 'Le site a reçu sa réponse d’un résolveur public. La publicité s’est arrêtée à AdGuard Home : rien n’est sorti du réseau.';
+demo.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  stopAsk();
+  if (!b.dataset.k) return void ask();
+  if (chosen.length) choose(chosen);
+  setCut(plan.dataset.cut === b.dataset.k ? undefined : b.dataset.k);
 });
 
 body.addEventListener('pointerover', e => {
