@@ -1039,6 +1039,12 @@ figcaption {
   transform-origin: top;
 }
 
+/* La leçon suit le résultat, hors du fil des étapes */
+.case dl .lesson::before,
+.case dl .lesson::after {
+  display: none;
+}
+
 #securite h2 {
   margin-bottom: clamp(28px, 4vw, 44px);
 }
