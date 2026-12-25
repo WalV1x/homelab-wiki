@@ -436,7 +436,8 @@ function initZoom() {
 
   const open = image => {
     const copy = image.cloneNode();
-    const width = image.naturalWidth;
+    // Sur téléphone, l'image affichée est la version étroite : l'agrandissement prend la grande.
+    const width = Number(image.getAttribute('width'));
     copy.style.width = `max(${width}px, min(96vw - 34px, ${width * 1.8}px))`;
     view.setAttribute('aria-label', image.alt);
     view.replaceChildren(copy);
@@ -446,13 +447,13 @@ function initZoom() {
   };
 
   $$('.scroll').forEach(frame => {
-    const image = frame.firstElementChild;
+    const picture = frame.firstElementChild;
+    const image = $('img', picture);
     const button = createButton('', 'zoom');
     button.setAttribute('aria-label', `Agrandir : ${image.alt}`);
     button.addEventListener('click', () => open(image));
-    frame.removeAttribute('tabindex');
-    image.before(button);
-    button.append(image);
+    picture.before(button);
+    button.append(picture);
   });
 }
 

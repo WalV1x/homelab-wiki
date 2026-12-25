@@ -37,13 +37,12 @@
   <nav id="sommaire" aria-label="Sommaire">
     <ul>
       <li><a href="#apercu">Aperçu</a></li>
-      <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#resultats">Résultats</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#dns">Filtrage DNS</a></li>
+      <li><a href="#pratique">Compétences</a></li>
+      <li><a href="#machines">Architecture</a></li>
       <li><a href="#incidents">Incidents</a></li>
-      <li><a href="#securite">Sécurité</a></li>
-      <li><a href="#sauvegardes">Sauvegardes</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#securite">Sécurité et sauvegardes</a></li>
+      <li><a href="#resultats">Résultats</a></li>
       <li><a href="#choix">Choix et limites</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -56,8 +55,9 @@
   <div>
     <h1 id="titre">Deux machines, <br>onze conteneurs, <br>aucun port ouvert.</h1>
     <p class="lead">Depuis janvier 2026, je monte ce homelab Proxmox et ce site avec l’aide de l’IA, pour apprendre l’administration système et réseau par la pratique.</p>
-    <p class="job">Étudiant à la HEG-Genève, je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion. <a class="nw" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a></p>
-    <p class="job">Disponible dès le 28 janvier 2027, à environ 30 %, dans les régions de Lausanne, Genève et Yverdon.</p>
+    <p class="job">Étudiant à la HEG-Genève, je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion.</p>
+    <p class="avail">Disponible dès le 28 janvier 2027, à environ 30 %, dans les régions de Lausanne, Genève et Yverdon</p>
+    <p class="actions"><a class="btn" href="#contact">Me contacter</a><a class="btn ghost" href="assets/cv-liandro-gameiro-da-silva.pdf">Mon CV</a></p>
   </div>
   <figure class="hero-photo">
     <div class="photo"><img src="assets/images/web/mini-pc.webp" width="1040" height="780" alt="Mini PC noir posé sur un meuble en bois, voyant d’alimentation allumé : c’est le serveur Proxmox." fetchpriority="high"></div>
@@ -65,12 +65,50 @@
   </figure>
 </section>
 
+<section id="pratique" aria-labelledby="h-prat">
+  <div class="head">
+    <h2 id="h-prat">Ce que ce projet m’a fait pratiquer</h2>
+  </div>
+  <ul class="skills">
+    <li class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/></svg>
+      <h3>Virtualisation</h3>
+      <p>11 conteneurs LXC non privilégiés sous Proxmox.</p>
+      <a href="#machines">Voir les machines</a>
+    </li>
+    <li class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4 M6 16v-4h12v4"/></svg>
+      <h3>Réseau</h3>
+      <p>DNS et DHCP du foyer, VPN Tailscale, reverse proxy.</p>
+      <a href="#architecture">Voir le schéma</a>
+    </li>
+    <li class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6z M9 12l2 2 4-4"/></svg>
+      <h3>Sécurité</h3>
+      <p>Un pare-feu par conteneur, usurpation d’adresse testée puis bloquée.</p>
+      <a href="#usurpation">Voir le test</a>
+    </li>
+    <li class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v5H4z M5 9v11h14V9 M9.5 13h5"/></svg>
+      <h3>Sauvegarde</h3>
+      <p>Restauration d’un conteneur testée.</p>
+      <a href="#sauvegardes">Voir les sauvegardes</a>
+    </li>
+    <li class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      <h3>Diagnostic</h3>
+      <p>Quatre incidents documentés, de la cause au contrôle.</p>
+      <a href="#incidents">Voir les incidents</a>
+    </li>
+  </ul>
+</section>
+
 <section class="overview" id="machines" aria-labelledby="h-machines">
   <h2 id="h-machines">Une machine pour les services, une pour le réseau</h2>
   <div class="bento">
     <article class="tile t-server">
       <h3>Serveur Proxmox</h3>
-      <p>Il héberge tous les services. Il n’est pas allumé en permanence : les tâches planifiées manquées se rattrapent au démarrage.</p>
+      <p>Il héberge les onze conteneurs. Il n’est pas allumé en permanence : les tâches planifiées manquées se rattrapent au démarrage.</p>
       <dl class="specs">
         <div><dt>Modèle</dt><dd>BOSGAME P4 Plus</dd></div>
         <div><dt>Processeur</dt><dd>AMD Ryzen 7 5700U, 8 cœurs, 16 threads</dd></div>
@@ -84,7 +122,7 @@
       <div class="photo"><img src="assets/images/web/orange-pi.webp" width="1040" height="780" loading="lazy" alt="Orange Pi Zero 3 sous son dissipateur noir, avec un câble réseau et une petite antenne."></div>
       <div>
         <h3>Orange Pi Zero 3</h3>
-        <p>Il assure le DNS et le DHCP du foyer. Il reste allumé en continu.</p>
+        <p>Il assure le DNS et le DHCP du foyer. WatchYourLAN recense les appareils du réseau. Il reste allumé en continu.</p>
         <dl class="specs">
           <div><dt>Processeur</dt><dd>Allwinner H618, 4 cœurs</dd></div>
           <div><dt>Mémoire</dt><dd>1 Go</dd></div>
@@ -191,154 +229,6 @@
   <p class="note">Les tunnels masquent mon adresse IP publique. Ils remplacent le VPS relais que j’avais prévu pour cela.</p>
 </section>
 
-<section id="resultats" aria-labelledby="h-res">
-  <div class="head">
-    <h2 id="h-res">Résultats mesurés</h2>
-    <p>Glance, mon tableau de bord, avant et après une optimisation.</p>
-  </div>
-  <table role="table" class="shift">
-    <caption class="sr">Tableau de bord Glance, avant et après optimisation</caption>
-    <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Mesure</th><th role="columnheader" scope="col">Avant</th><th role="columnheader" scope="col">Après</th></tr></thead>
-    <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">Première ouverture du tableau de bord <small class="src">Temps de chargement · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>1,6 s</td><td role="cell" class="now"><span class="lab">Après</span>0,7 à 1,2 s</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Page d’état des services <small class="src">Temps de chargement · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>3,0 s</td><td role="cell" class="now"><span class="lab">Après</span>1,2 à 1,5 s</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Écritures sur le disque <small class="src">Moyenne sur une semaine · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>690 Ko/s</td><td role="cell" class="now"><span class="lab">Après</span>Presque 0</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Disque utilisé par le conteneur <small class="src">Part de son espace · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>68,7 %</td><td role="cell" class="now"><span class="lab">Après</span>21,6 %</td></tr>
-    </tbody>
-  </table>
-
-  <div class="race">
-    <p>Page d’état des services, à la vitesse réelle</p>
-    <div aria-hidden="true"><span>Avant</span><span class="bar"><i data-ms="3000"></i></span><b>3,0 s</b></div>
-    <div aria-hidden="true"><span>Après</span><span class="bar"><i class="now" data-ms="1500"></i></span><b>1,2 à 1,5 s</b></div>
-  </div>
-  <figure class="shot">
-    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/glance-services.webp" width="976" height="286" loading="lazy" alt="Page d’état dans Glance : plusieurs services, dont AdGuard Home, Nginx Proxy Manager, Proxmox VE, Immich et Beszel, tous en ligne avec leur temps de réponse."></div>
-    <figcaption>Un extrait de cette page, avec le temps de réponse de chaque service. <span class="src">Glance · 25 déc. 2026</span></figcaption>
-  </figure>
-
-  <h3 class="sub">La connexion et le serveur</h3>
-  <dl class="metrics">
-    <div class="big"><dt>Débit Internet, réception</dt><dd>~1,4 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker, moyenne de 58 tests · 25 déc. 2026</dd></div>
-    <div><dt>Débit Internet, envoi</dt><dd>~1,8 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker, moyenne de 58 tests · 25 déc. 2026</dd></div>
-    <div><dt>Latence Internet</dt><dd>2 <span>ms</span></dd><dd class="src">Speedtest Tracker · 23 déc. 2026</dd></div>
-    <div><dt>Débit entre mon PC et le serveur</dt><dd>~2,3 <span>Gb/s</span></dd><dd class="src">Mesure · <span class="nw">21-22 déc. 2026</span></dd></div>
-    <div><dt>Mémoire disponible</dt><dd>~26 <span>Go sur 32</span></dd><dd class="src">free -m · 23 déc. 2026</dd></div>
-    <div><dt>Processeur utilisé</dt><dd>1,3 <span>%</span></dd><dd class="src">Moyenne sur une semaine · déc. 2026</dd></div>
-    <div><dt>Température au repos</dt><dd>~40 <span>°C</span></dd><dd class="src">Relevé · <span class="nw">21-22 déc. 2026</span></dd></div>
-  </dl>
-  <figure class="shot small">
-    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/beszel-noeuds.webp" width="559" height="168" loading="lazy" alt="Tableau Beszel. Serveur : processeur 1,08 %, mémoire 14,3 %, disque 8,88 %. Orange Pi Zero 3 : processeur 4,54 %, mémoire 33,6 %, disque 3,05 %."></div>
-    <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src" data-tip="beszel">Beszel · 23 déc. 2026</span></figcaption>
-  </figure>
-</section>
-
-<section id="pratique" aria-labelledby="h-prat">
-  <div class="head">
-    <h2 id="h-prat">Ce que ce projet m’a fait pratiquer</h2>
-  </div>
-  <dl class="rows two">
-    <div><dt>Virtualisation</dt><dd>11 conteneurs LXC non privilégiés sous Proxmox.</dd></div>
-    <div><dt>Réseau</dt><dd>DNS et DHCP du foyer, VPN Tailscale, reverse proxy.</dd></div>
-    <div><dt>Sécurité</dt><dd>Un pare-feu par conteneur, usurpation d’adresse testée puis bloquée.</dd></div>
-    <div><dt>Sauvegarde</dt><dd>Restauration d’un conteneur testée.</dd></div>
-    <div><dt>Diagnostic</dt><dd>Quatre incidents documentés, de la cause au contrôle.</dd></div>
-  </dl>
-</section>
-
-<section id="services" aria-labelledby="h-serv">
-  <div class="head">
-    <h2 id="h-serv">Onze services, et qui peut les joindre</h2>
-    <p>Chaque outil a son conteneur LXC. Seule exception : les sites WordPress partagent le même, sous Docker.</p>
-  </div>
-  <div class="filters" role="group" aria-label="Filtrer les services par accès" hidden>
-    <button type="button" aria-pressed="true" data-f="">Tous</button>
-    <button type="button" aria-pressed="false" data-f="cf jeu">Tunnels</button>
-    <button type="button" aria-pressed="false" data-f="lan vpn">Local et VPN</button>
-    <span class="sr" role="status"></span>
-  </div>
-  <table role="table" class="services">
-    <caption class="sr">Services hébergés, rôle et mode d’accès</caption>
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Service</th><th role="columnheader" scope="col">Rôle</th><th role="columnheader" scope="col">Accès</th></tr></thead>
-    <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell">Sites pour des clients, mes amis et moi, gérés avec Dockge</td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare. Administration ou site entier protégé par Cloudflare Access</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">FigCraft</th><td role="cell">Alternative à Figma sans abonnement, pour deux amis et moi. Projet open source, installé à partir de sa <a href="https://craft.wiki/apps/figcraft/live-sessions/">documentation</a></td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare, publication protégée par clé</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Pelican Wings</th><td role="cell">Exécution des serveurs Minecraft et Satisfactory</td><td role="cell"><span class="acc" data-p="jeu"><i class="ln pub"></i>Jeux : playit.gg</span><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Agent : local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Pelican Panel</th><td role="cell">Administration des serveurs de jeux</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Nginx Proxy Manager</th><td role="cell">Reverse proxy des interfaces privées, certificats Let’s Encrypt automatisés</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Proxmox Backup Server</th><td role="cell">Sauvegarde des conteneurs</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Beszel</th><td role="cell">Supervision des deux machines</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Glance</th><td role="cell">Tableau de bord, page d’accueil du homelab</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell">Photos auto-hébergées</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Filebrowser</th><td role="cell">Gestion et partage de fichiers</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell">Historique du débit de la connexion Internet</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-    </tbody>
-  </table>
-  <figure class="shot">
-    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/nginx-hotes.webp" width="944" height="171" loading="lazy" alt="Trois hôtes dans Nginx Proxy Manager : certificat Let’s Encrypt, accès local uniquement, statut en ligne. Domaines et destinations masqués."></div>
-    <figcaption>Trois des 13 hôtes web, domaines et destinations masqués. Certains hôtes pointent vers Proxmox ou l’Orange Pi, pas vers un conteneur. <span class="src">Nginx Proxy Manager · 22 déc. 2026</span></figcaption>
-  </figure>
-</section>
-
-<section id="dns" aria-labelledby="h-dns">
-  <div class="head">
-    <h2 id="h-dns">Un DNS qui filtre pour le foyer</h2>
-    <p>AdGuard Home bloque publicités, traceurs et domaines malveillants, sans rien installer sur les appareils.</p>
-  </div>
-  <div class="dns">
-    <dl class="rows">
-      <div><dt>Listes de blocage</dt><dd>Quatre listes HaGeZi : Pro++, TIF Mini, Apple Tracker et LG webOS. Mises à jour automatiques.</dd></div>
-      <div><dt>Faux positifs</dt><dd>Une liste d’autorisation HaGeZi (966 règles) en corrige une partie.</dd></div>
-      <div><dt>Résolveurs</dt><dd>Cloudflare et Quad9, interrogés en parallèle. DNSSEC actif.</dd></div>
-      <div><dt>DHCP</dt><dd>15 adresses fixes.</dd></div>
-      <div><dt>Hors du foyer</dt><dd>Mes appareils gardent ce DNS à travers Tailscale.</dd></div>
-    </dl>
-    <dl class="figures">
-      <div><dt>Requêtes en 24 h</dt><dd>27 304</dd><dd class="src"><span data-tip="adguard">AdGuard Home · 23 déc. 2026</span></dd></div>
-      <div><dt>Requêtes bloquées en 24 h</dt><dd>4 552 <span>(17 %)</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 23 déc. 2026</span></dd><dd class="sieve"><svg viewBox="0 0 320 92" role="img" aria-label="En proportion, sur 36 requêtes, 30 passent le filtre et 6 sont bloquées."><path class="lanes" d="M1 11H319M1 25H319M1 39H319M1 53H319M1 67H319M1 81H319"/><path d="M86 2V90"/><g class="ok"><circle cx="104" cy="11" r="4"/><circle cx="153" cy="11" r="4"/><circle cx="202" cy="11" r="4"/><circle cx="251" cy="11" r="4"/><circle cx="300" cy="11" r="4"/><circle cx="104" cy="25" r="4"/><circle cx="153" cy="25" r="4"/><circle cx="202" cy="25" r="4"/><circle cx="251" cy="25" r="4"/><circle cx="300" cy="25" r="4"/><circle cx="104" cy="39" r="4"/><circle cx="153" cy="39" r="4"/><circle cx="202" cy="39" r="4"/><circle cx="251" cy="39" r="4"/><circle cx="300" cy="39" r="4"/><circle cx="104" cy="53" r="4"/><circle cx="153" cy="53" r="4"/><circle cx="202" cy="53" r="4"/><circle cx="251" cy="53" r="4"/><circle cx="300" cy="53" r="4"/><circle cx="104" cy="67" r="4"/><circle cx="153" cy="67" r="4"/><circle cx="202" cy="67" r="4"/><circle cx="251" cy="67" r="4"/><circle cx="300" cy="67" r="4"/><circle cx="104" cy="81" r="4"/><circle cx="153" cy="81" r="4"/><circle cx="202" cy="81" r="4"/><circle cx="251" cy="81" r="4"/><circle cx="300" cy="81" r="4"/></g><g class="ko"><circle cx="68" cy="11" r="4"/><circle cx="68" cy="25" r="4"/><circle cx="68" cy="39" r="4"/><circle cx="68" cy="53" r="4"/><circle cx="68" cy="67" r="4"/><circle cx="68" cy="81" r="4"/></g></svg></dd></div>
-      <div><dt>Temps moyen de traitement</dt><dd>32 <span>ms</span></dd><dd class="src"><span data-tip="adguard">AdGuard Home · 23 déc. 2026</span></dd></div>
-      <div><dt>Mémoire d’AdGuard Home</dt><dd>environ 150 <span>Mo</span></dd><dd class="src">Toutes règles chargées · nov. 2026</dd></div>
-    </dl>
-  </div>
-  <div class="lists">
-    <h3 class="sub">Deux listes font presque tout</h3>
-    <div class="split" aria-hidden="true"><i class="l1" style="flex-grow:266727"></i><i class="l2" style="flex-grow:125247"></i><i class="l3" style="flex-grow:464"></i><i class="l3" style="flex-grow:97"></i></div>
-    <dl><div><dt><i class="l1"></i>Pro++</dt><dd>266 727 règles</dd></div><div><dt><i class="l2"></i>TIF Mini</dt><dd>125 247 règles</dd></div><div><dt><i class="l3"></i>LG webOS</dt><dd>464 règles</dd></div><div><dt><i class="l3"></i>Apple Tracker</dt><dd>97 règles</dd></div></dl>
-  </div>
-  <figure class="shot">
-    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/adguard-lists.webp" width="910" height="220" loading="lazy" alt="Listes actives dans AdGuard Home : TIF Mini 125 247 règles, Apple Tracker 97, LG webOS 464, Pro++ 266 727."></div>
-    <figcaption>Les quatre listes totalisent 392 535 règles. <span class="src" data-tip="adguard">AdGuard Home · 23 déc. 2026</span></figcaption>
-  </figure>
-
-  <div class="ablock">
-    <div class="ablock-text">
-      <h3>Ce que le filtre arrête</h3>
-      <p class="score"><b>443/482</b> contrôles bloqués, soit 92 %</p>
-      <p>Le filtrage laisse passer surtout la gestion du consentement, le suivi de courriels et l’affiliation.</p>
-      <p>Super Adblock Test donne aussi un score de protection de 89 %, calculé autrement que ce ratio.</p>
-      <p class="src"><a href="https://superadblocktest.com/">Super Adblock Test</a> · 23 déc. 2026</p>
-    </div>
-    <table role="table" class="bars">
-      <caption class="sr">Contrôles bloqués par catégorie, Super Adblock Test, 23 décembre 2026</caption>
-      <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Catégorie</th><th role="columnheader" scope="col">Proportion</th><th role="columnheader" scope="col">Bloqués</th></tr></thead>
-      <tbody role="rowgroup">
-        <tr role="row"><th role="rowheader" scope="row">Mesure d’audience</th><td role="cell"><span class="bar" role="img" aria-label="67 contrôles bloqués sur 67, soit 100 %"><i style="width:100.0%"></i></span></td><td role="cell"><b>100 %</b> <span>67/67</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Suivi d’erreurs</th><td role="cell"><span class="bar" role="img" aria-label="15 contrôles bloqués sur 15, soit 100 %"><i style="width:100.0%"></i></span></td><td role="cell"><b>100 %</b> <span>15/15</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Hôtes à risque</th><td role="cell"><span class="bar" role="img" aria-label="14 contrôles bloqués sur 14, soit 100 %"><i style="width:100.0%"></i></span></td><td role="cell"><b>100 %</b> <span>14/14</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Télémétrie constructeurs</th><td role="cell"><span class="bar" role="img" aria-label="68 contrôles bloqués sur 69, soit 99 %"><i style="width:98.6%"></i></span></td><td role="cell"><b>99 %</b> <span>68/69</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Publicité</th><td role="cell"><span class="bar" role="img" aria-label="156 contrôles bloqués sur 160, soit 98 %"><i style="width:97.5%"></i></span></td><td role="cell"><b>98 %</b> <span>156/160</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Traceurs sociaux</th><td role="cell"><span class="bar" role="img" aria-label="47 contrôles bloqués sur 49, soit 96 %"><i style="width:95.9%"></i></span></td><td role="cell"><b>96 %</b> <span>47/49</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Pistage et empreinte</th><td role="cell"><span class="bar" role="img" aria-label="30 contrôles bloqués sur 32, soit 94 %"><i style="width:93.8%"></i></span></td><td role="cell"><b>94 %</b> <span>30/32</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Tests A/B</th><td role="cell"><span class="bar" role="img" aria-label="6 contrôles bloqués sur 7, soit 86 %"><i style="width:85.7%"></i></span></td><td role="cell"><b>86 %</b> <span>6/7</span></td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Publicité vidéo</th><td role="cell"><span class="bar" role="img" aria-label="14 contrôles bloqués sur 17, soit 82 %"><i style="width:82.4%"></i></span></td><td role="cell"><b>82 %</b> <span>14/17</span></td></tr>
-        <tr role="row" class="weak"><th role="rowheader" scope="row">Réseaux d’affiliation</th><td role="cell"><span class="bar" role="img" aria-label="15 contrôles bloqués sur 23, soit 65 %"><i style="width:65.2%"></i></span></td><td role="cell"><b>65 %</b> <span>15/23</span></td></tr>
-        <tr role="row" class="weak"><th role="rowheader" scope="row">Suivi de courriels et chat</th><td role="cell"><span class="bar" role="img" aria-label="9 contrôles bloqués sur 14, soit 64 %"><i style="width:64.3%"></i></span></td><td role="cell"><b>64 %</b> <span>9/14</span></td></tr>
-        <tr role="row" class="weak"><th role="rowheader" scope="row">Gestion du consentement</th><td role="cell"><span class="bar" role="img" aria-label="2 contrôles bloqués sur 15, soit 13 %"><i style="width:13.3%"></i></span></td><td role="cell"><b>13 %</b> <span>2/15</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
 <section id="incidents" aria-labelledby="h-inc">
   <div class="head">
     <h2 id="h-inc">Quatre incidents, du constat au contrôle</h2>
@@ -385,6 +275,95 @@
   </article>
 </section>
 
+<section id="services" aria-labelledby="h-serv">
+  <div class="head">
+    <h2 id="h-serv">Onze services, et qui peut les joindre</h2>
+    <p>Chaque outil a son conteneur LXC. Seule exception : les sites WordPress partagent le même, sous Docker. Parmi les 13 hôtes web, certains pointent vers Proxmox ou l’Orange Pi.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filtrer les services par accès" hidden>
+    <button type="button" aria-pressed="true" data-f="">Tous</button>
+    <button type="button" aria-pressed="false" data-f="cf jeu">Tunnels</button>
+    <button type="button" aria-pressed="false" data-f="lan vpn">Local et VPN</button>
+    <span class="sr" role="status"></span>
+  </div>
+  <table role="table" class="services">
+    <caption class="sr">Services hébergés, rôle et mode d’accès</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Service</th><th role="columnheader" scope="col">Rôle</th><th role="columnheader" scope="col">Accès</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell">Sites pour des clients, mes amis et moi, gérés avec Dockge</td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare. Administration ou site entier protégé par Cloudflare Access</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">FigCraft</th><td role="cell">Alternative à Figma sans abonnement, pour deux amis et moi. Projet open source, installé à partir de sa <a href="https://craft.wiki/apps/figcraft/live-sessions/">documentation</a></td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare, publication protégée par clé</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Pelican Wings</th><td role="cell">Exécution des serveurs Minecraft et Satisfactory</td><td role="cell"><span class="acc" data-p="jeu"><i class="ln pub"></i>Jeux : playit.gg</span><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Agent : local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Pelican Panel</th><td role="cell">Administration des serveurs de jeux</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Nginx Proxy Manager</th><td role="cell">Reverse proxy des interfaces privées, certificats Let’s Encrypt automatisés</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Proxmox Backup Server</th><td role="cell">Sauvegarde des conteneurs</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Beszel</th><td role="cell">Supervision des deux machines</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Glance</th><td role="cell">Tableau de bord, page d’accueil du homelab</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell">Photos auto-hébergées</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Filebrowser</th><td role="cell">Gestion et partage de fichiers</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell">Historique du débit de la connexion Internet</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="dns" aria-labelledby="h-dns">
+  <div class="head">
+    <h2 id="h-dns">Un DNS qui filtre pour le foyer</h2>
+    <p>AdGuard Home bloque publicités, traceurs et domaines malveillants, sans rien installer sur les appareils.</p>
+  </div>
+  <div class="dns">
+    <dl class="rows">
+      <div><dt>Listes de blocage</dt><dd>Quatre listes HaGeZi : Pro++, TIF Mini, Apple Tracker et LG webOS. Mises à jour automatiques.</dd></div>
+      <div><dt>Faux positifs</dt><dd>Une liste d’autorisation HaGeZi (966 règles) en corrige une partie.</dd></div>
+      <div><dt>Résolveurs</dt><dd>Cloudflare et Quad9, interrogés en parallèle. DNSSEC actif.</dd></div>
+      <div><dt>DHCP</dt><dd>15 adresses fixes.</dd></div>
+      <div><dt>Hors du foyer</dt><dd>Mes appareils gardent ce DNS à travers Tailscale.</dd></div>
+    </dl>
+    <dl class="figures">
+      <div><dt>Requêtes en 24 h</dt><dd>27 304</dd></div>
+      <div><dt>Requêtes bloquées en 24 h</dt><dd>4 552 <span>(17 %)</span></dd><dd class="sieve"><svg viewBox="0 0 320 92" role="img" aria-label="En proportion, sur 36 requêtes, 30 passent le filtre et 6 sont bloquées."><path class="lanes" d="M1 11H319M1 25H319M1 39H319M1 53H319M1 67H319M1 81H319"/><path d="M86 2V90"/><g class="ok"><circle cx="104" cy="11" r="4"/><circle cx="153" cy="11" r="4"/><circle cx="202" cy="11" r="4"/><circle cx="251" cy="11" r="4"/><circle cx="300" cy="11" r="4"/><circle cx="104" cy="25" r="4"/><circle cx="153" cy="25" r="4"/><circle cx="202" cy="25" r="4"/><circle cx="251" cy="25" r="4"/><circle cx="300" cy="25" r="4"/><circle cx="104" cy="39" r="4"/><circle cx="153" cy="39" r="4"/><circle cx="202" cy="39" r="4"/><circle cx="251" cy="39" r="4"/><circle cx="300" cy="39" r="4"/><circle cx="104" cy="53" r="4"/><circle cx="153" cy="53" r="4"/><circle cx="202" cy="53" r="4"/><circle cx="251" cy="53" r="4"/><circle cx="300" cy="53" r="4"/><circle cx="104" cy="67" r="4"/><circle cx="153" cy="67" r="4"/><circle cx="202" cy="67" r="4"/><circle cx="251" cy="67" r="4"/><circle cx="300" cy="67" r="4"/><circle cx="104" cy="81" r="4"/><circle cx="153" cy="81" r="4"/><circle cx="202" cy="81" r="4"/><circle cx="251" cy="81" r="4"/><circle cx="300" cy="81" r="4"/></g><g class="ko"><circle cx="68" cy="11" r="4"/><circle cx="68" cy="25" r="4"/><circle cx="68" cy="39" r="4"/><circle cx="68" cy="53" r="4"/><circle cx="68" cy="67" r="4"/><circle cx="68" cy="81" r="4"/></g></svg></dd></div>
+      <div><dt>Temps moyen de traitement</dt><dd>32 <span>ms</span></dd></div>
+      <div><dt>Mémoire d’AdGuard Home</dt><dd>environ 150 <span>Mo</span></dd><dd class="src">Beszel · 25 déc. 2026</dd></div>
+    </dl>
+  </div>
+  <div class="lists">
+    <h3 class="sub">Deux listes font presque tout</h3>
+    <div class="split" aria-hidden="true"><i class="l1" style="flex-grow:266727"></i><i class="l2" style="flex-grow:125247"></i><i class="l3" style="flex-grow:464"></i><i class="l3" style="flex-grow:97"></i></div>
+    <dl><div><dt><i class="l1"></i>Pro++</dt><dd>266 727 règles</dd></div><div><dt><i class="l2"></i>TIF Mini</dt><dd>125 247 règles</dd></div><div><dt><i class="l3"></i>LG webOS</dt><dd>464 règles</dd></div><div><dt><i class="l3"></i>Apple Tracker</dt><dd>97 règles</dd></div></dl>
+  </div>
+  <p class="src">Les quatre listes totalisent 392 535 règles. Requêtes, temps de traitement et listes : <span data-tip="adguard">AdGuard Home · 23 déc. 2026</span></p>
+
+  <div class="ablock">
+    <div class="ablock-text">
+      <h3>Ce que le filtre arrête</h3>
+      <p class="score"><b>443/482</b> contrôles bloqués, soit 92 %</p>
+      <p>Le filtrage laisse passer surtout la gestion du consentement, le suivi de courriels et l’affiliation.</p>
+      <p>Super Adblock Test donne aussi un score de protection de 89 %, calculé autrement que ce ratio.</p>
+      <p class="src"><a href="https://superadblocktest.com/">Super Adblock Test</a> · 23 déc. 2026</p>
+    </div>
+    <details class="detail">
+      <summary>Voir le détail des 12 catégories</summary>
+    <table role="table" class="bars">
+      <caption class="sr">Contrôles bloqués par catégorie, Super Adblock Test, 23 décembre 2026</caption>
+      <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Catégorie</th><th role="columnheader" scope="col">Proportion</th><th role="columnheader" scope="col">Bloqués</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Mesure d’audience</th><td role="cell"><span class="bar" role="img" aria-label="67 contrôles bloqués sur 67, soit 100 %"><i style="width:100.0%"></i></span></td><td role="cell"><b>100 %</b> <span>67/67</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Suivi d’erreurs</th><td role="cell"><span class="bar" role="img" aria-label="15 contrôles bloqués sur 15, soit 100 %"><i style="width:100.0%"></i></span></td><td role="cell"><b>100 %</b> <span>15/15</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Hôtes à risque</th><td role="cell"><span class="bar" role="img" aria-label="14 contrôles bloqués sur 14, soit 100 %"><i style="width:100.0%"></i></span></td><td role="cell"><b>100 %</b> <span>14/14</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Télémétrie constructeurs</th><td role="cell"><span class="bar" role="img" aria-label="68 contrôles bloqués sur 69, soit 99 %"><i style="width:98.6%"></i></span></td><td role="cell"><b>99 %</b> <span>68/69</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Publicité</th><td role="cell"><span class="bar" role="img" aria-label="156 contrôles bloqués sur 160, soit 98 %"><i style="width:97.5%"></i></span></td><td role="cell"><b>98 %</b> <span>156/160</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Traceurs sociaux</th><td role="cell"><span class="bar" role="img" aria-label="47 contrôles bloqués sur 49, soit 96 %"><i style="width:95.9%"></i></span></td><td role="cell"><b>96 %</b> <span>47/49</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Pistage et empreinte</th><td role="cell"><span class="bar" role="img" aria-label="30 contrôles bloqués sur 32, soit 94 %"><i style="width:93.8%"></i></span></td><td role="cell"><b>94 %</b> <span>30/32</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Tests A/B</th><td role="cell"><span class="bar" role="img" aria-label="6 contrôles bloqués sur 7, soit 86 %"><i style="width:85.7%"></i></span></td><td role="cell"><b>86 %</b> <span>6/7</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Publicité vidéo</th><td role="cell"><span class="bar" role="img" aria-label="14 contrôles bloqués sur 17, soit 82 %"><i style="width:82.4%"></i></span></td><td role="cell"><b>82 %</b> <span>14/17</span></td></tr>
+        <tr role="row" class="weak"><th role="rowheader" scope="row">Réseaux d’affiliation</th><td role="cell"><span class="bar" role="img" aria-label="15 contrôles bloqués sur 23, soit 65 %"><i style="width:65.2%"></i></span></td><td role="cell"><b>65 %</b> <span>15/23</span></td></tr>
+        <tr role="row" class="weak"><th role="rowheader" scope="row">Suivi de courriels et chat</th><td role="cell"><span class="bar" role="img" aria-label="9 contrôles bloqués sur 14, soit 64 %"><i style="width:64.3%"></i></span></td><td role="cell"><b>64 %</b> <span>9/14</span></td></tr>
+        <tr role="row" class="weak"><th role="rowheader" scope="row">Gestion du consentement</th><td role="cell"><span class="bar" role="img" aria-label="2 contrôles bloqués sur 15, soit 13 %"><i style="width:13.3%"></i></span></td><td role="cell"><b>13 %</b> <span>2/15</span></td></tr>
+      </tbody>
+    </table>
+    </details>
+  </div>
+</section>
+
 <section id="securite" aria-labelledby="h-sec">
   <h2 id="h-sec">Sécurité : fermer par défaut</h2>
   <dl class="rows two">
@@ -402,8 +381,8 @@
 <section id="sauvegardes" aria-labelledby="h-sauv">
   <div class="backup">
     <div>
-      <h2 id="h-sauv">Une sauvegarde par jour, vérifiée chaque semaine</h2>
-      <p>Proxmox Backup Server enregistre seulement ce qui a changé. En décembre 2026, j’ai testé la restauration d’un conteneur entier et de six fichiers de configuration. Les photos d’Immich ne sont pas incluses.</p>
+      <h2 id="h-sauv">Des sauvegardes planifiées chaque jour, rattrapées au démarrage</h2>
+      <p>Proxmox Backup Server enregistre seulement ce qui a changé et vérifie les copies chaque semaine. En décembre 2026, j’ai testé la restauration d’un conteneur entier et de six fichiers de configuration. Les photos d’Immich ne sont pas incluses.</p>
     </div>
     <dl class="keep">
       <div><dt>jours</dt><dd>7</dd><dd class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></dd></div>
@@ -411,6 +390,49 @@
       <div><dt>mois</dt><dd>3</dd><dd class="slots" aria-hidden="true"><i></i><i></i><i></i></dd></div>
     </dl>
   </div>
+</section>
+
+<section id="resultats" aria-labelledby="h-res">
+  <div class="head">
+    <h2 id="h-res">Résultats mesurés</h2>
+    <p>Glance, mon tableau de bord, avant et après une optimisation.</p>
+  </div>
+  <table role="table" class="shift">
+    <caption class="sr">Tableau de bord Glance, avant et après optimisation</caption>
+    <thead role="rowgroup" class="sr"><tr role="row"><th role="columnheader" scope="col">Mesure</th><th role="columnheader" scope="col">Avant</th><th role="columnheader" scope="col">Après</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Première ouverture du tableau de bord <small class="src">Temps de chargement · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>1,6 s</td><td role="cell" class="now"><span class="lab">Après</span>0,7 à 1,2 s</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Page d’état des services <small class="src">Temps de chargement · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>3,0 s</td><td role="cell" class="now"><span class="lab">Après</span>1,2 à 1,5 s</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Écritures sur le disque <small class="src">Moyenne sur une semaine · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>690 Ko/s</td><td role="cell" class="now"><span class="lab">Après</span>Presque 0</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Disque utilisé par le conteneur <small class="src">Part de son espace · déc. 2026</small></th><td role="cell" class="was"><span class="lab">Avant</span>68,7 %</td><td role="cell" class="now"><span class="lab">Après</span>21,6 %</td></tr>
+    </tbody>
+  </table>
+
+  <div class="race">
+    <p>Page d’état des services, à la vitesse réelle</p>
+    <div aria-hidden="true"><span>Avant</span><span class="bar"><i data-ms="3000"></i></span><b>3,0 s</b></div>
+    <div aria-hidden="true"><span>Après</span><span class="bar"><i class="now" data-ms="1500"></i></span><b>1,2 à 1,5 s</b></div>
+  </div>
+  <figure class="shot">
+    <div class="scroll"><picture><source media="(max-width: 719px)" srcset="assets/images/web/glance-services-mobile.webp" width="336" height="620"><img src="assets/images/web/glance-services.webp" width="976" height="286" loading="lazy" alt="Page d’état dans Glance : douze éléments surveillés, dont AdGuard Home, Nginx Proxy Manager, Proxmox VE, Immich et Beszel, tous en ligne avec leur temps de réponse."></picture></div>
+    <figcaption>Douze éléments surveillés : les services des deux machines et ce site. <span class="src">Glance · 25 déc. 2026</span></figcaption>
+  </figure>
+
+  <h3 class="sub">La connexion et le serveur</h3>
+  <p class="src">Débits et latence : Speedtest Tracker, moyenne de 58 tests · 25 déc. 2026</p>
+  <dl class="metrics">
+    <div class="big"><dt>Débit Internet, réception</dt><dd>~1,4 <span>Gb/s</span></dd></div>
+    <div><dt>Débit Internet, envoi</dt><dd>~1,8 <span>Gb/s</span></dd></div>
+    <div><dt>Latence Internet</dt><dd>~5 <span>ms</span></dd></div>
+    <div><dt>Débit entre mon PC et le serveur</dt><dd>~2,3 <span>Gb/s</span></dd><dd class="src">Mesure · <span class="nw">21-22 déc. 2026</span></dd></div>
+    <div><dt>Mémoire disponible</dt><dd>~26 <span>Go sur 32</span></dd><dd class="src">free -m · 23 déc. 2026</dd></div>
+    <div><dt>Processeur utilisé</dt><dd>1,3 <span>%</span></dd><dd class="src">Moyenne sur une semaine · déc. 2026</dd></div>
+    <div><dt>Température au repos</dt><dd>~40 <span>°C</span></dd><dd class="src">Relevé · <span class="nw">21-22 déc. 2026</span></dd></div>
+  </dl>
+  <figure class="shot small">
+    <div class="scroll"><picture><source media="(max-width: 719px)" srcset="assets/images/web/beszel-noeuds-mobile.webp" width="483" height="168"><img src="assets/images/web/beszel-noeuds.webp" width="559" height="168" loading="lazy" alt="Tableau Beszel. Serveur : processeur 1,08 %, mémoire 14,3 %, disque 8,88 %. Orange Pi Zero 3 : processeur 4,54 %, mémoire 33,6 %, disque 3,05 %."></picture></div>
+    <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src" data-tip="beszel">Beszel · 23 déc. 2026</span></figcaption>
+  </figure>
 </section>
 
 <section id="choix" aria-labelledby="h-choix">
@@ -455,7 +477,7 @@
   <p>Je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion (HEG-Genève, 2024-2028).</p>
   <p>Certification SAP : <span lang="en">SAP Certified - Implementation Consultant - End-to-End Business Processes for SAP Business Suite</span>, avril 2026.</p>
   <p>Autres projets : routage RIPv2 sécurisé (Cisco, Python) et MySneaker, comparateur de prix (C#, PHP).</p>
-  <p class="links"><a class="btn" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a><a class="btn ghost" href="mailto:dasilvaliandro@gmail.com">dasilvaliandro@gmail.com</a><a class="btn ghost" href="assets/cv-liandro-gameiro-da-silva.pdf">Mon CV (PDF, 1 page)</a><a class="btn ghost" href="https://github.com/WalV1x/">Mon profil GitHub</a></p>
+  <p class="links"><a class="btn" href="mailto:dasilvaliandro@gmail.com">dasilvaliandro@gmail.com</a><a class="btn ghost" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a><a class="btn ghost" href="assets/cv-liandro-gameiro-da-silva.pdf">Mon CV (PDF, 1 page)</a><a class="btn ghost" href="https://github.com/WalV1x/">Mon profil GitHub</a></p>
 </section>
 
 </main>
