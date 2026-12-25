@@ -255,8 +255,6 @@
   </article>
   <article class="case">
     <h3>Un accès SSH perdu, sans écran</h3>
-    <details class="detail">
-      <summary>Voir comment j’ai rétabli l’accès</summary>
     <dl>
       <div><dt>Problème</dt><dd>L’Orange Pi, qui gère le DNS et le DHCP du foyer, refusait la clé de mon PC. Sans câble micro-HDMI, impossible d’y brancher un écran. <span class="src">Connexion SSH · 22 déc. 2026</span></dd></div>
       <div><dt>Cause</dt><dd>La liste des clés autorisées contenait encore une ancienne clé.</dd></div>
@@ -264,12 +262,9 @@
       <div class="ok"><dt>Résultat</dt><dd>Accès rétabli sans réactiver les mots de passe. Services vérifiés au redémarrage. <span class="src">Test depuis le PC · 22 déc. 2026</span></dd></div>
       <div class="lesson"><dt>Leçon</dt><dd>Prévoir un accès de secours avant d’en avoir besoin.</dd></div>
     </dl>
-    </details>
   </article>
   <article class="case">
     <h3>Un service cassé qui écrivait sans arrêt sur le disque</h3>
-    <details class="detail">
-      <summary>Voir comment je l’ai corrigé</summary>
     <dl>
       <div><dt>Problème</dt><dd>Le conteneur de Glance écrivait 690 Ko/s en moyenne sur une semaine. <span class="src">Audit · 23 déc. 2026</span></dd></div>
       <div><dt>Cause</dt><dd>Le script d’un service annexe, l’image du jour de la NASA, n’existait plus. Le service échouait et redémarrait toutes les 3 secondes. Il a laissé 103 735 lignes dans les journaux.</dd></div>
@@ -277,7 +272,6 @@
       <div class="ok"><dt>Résultat</dt><dd>Écritures presque nulles. <span class="src">Contrôle · 23 déc. 2026</span></dd></div>
       <div class="lesson"><dt>Leçon</dt><dd>Mesurer avant d’optimiser.</dd></div>
     </dl>
-    </details>
   </article>
 </section>
 
