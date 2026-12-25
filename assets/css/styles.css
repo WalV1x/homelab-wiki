@@ -300,6 +300,24 @@ h1 {
   color: var(--soft);
 }
 
+.avail {
+  width: fit-content;
+  max-width: 36em;
+  margin-top: 24px;
+  padding: 10px 16px;
+  color: var(--copper);
+  border: 1px solid var(--copper);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
 .hero-photo img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -318,6 +336,59 @@ figcaption {
   margin-top: 12px;
   color: var(--soft);
   font-size: .95rem;
+}
+
+/* Fond plus clair, étendu à toute la largeur */
+main > :is(#pratique, #incidents) {
+  margin-top: var(--gap);
+  padding-top: clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+  background: var(--s1);
+  box-shadow: 0 0 0 100vmax var(--s1);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Compétences */
+.skills {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.skills .tile {
+  display: grid;
+  align-content: start;
+  background: var(--s2);
+}
+
+.skills svg {
+  width: 28px;
+  margin-bottom: 18px;
+  fill: none;
+  stroke: var(--pale);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.skills a {
+  width: fit-content;
+  margin-top: 16px;
+}
+
+@media (min-width: 720px) {
+  .skills {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .skills .tile {
+    grid-column: span 2;
+  }
+
+  .skills .tile:nth-child(n + 4) {
+    grid-column: span 3;
+  }
 }
 
 /* Aperçu */
@@ -640,6 +711,14 @@ figcaption {
   font-size: clamp(3.4rem, 8vw, 6rem);
 }
 
+.lists + .src {
+  margin-top: 20px;
+}
+
+.sub + .src {
+  margin: -8px 0 28px;
+}
+
 .metrics .big dd:not(.src) span {
   font-size: .4em;
 }
@@ -657,8 +736,8 @@ figcaption {
 }
 
 @media (max-width: 719px) {
-  .scroll img {
-    max-width: none;
+  .shot :is(.scroll, .zoom, img) {
+    width: 100%;
   }
 }
 
@@ -887,6 +966,27 @@ figcaption {
   font-size: 1.6rem;
 }
 
+.ablock-text p {
+  max-width: 60ch;
+}
+
+.detail summary {
+  width: fit-content;
+  padding: 10px 16px;
+  font-weight: 500;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.detail summary:hover {
+  background: var(--s1);
+}
+
+.detail[open] summary {
+  margin-bottom: 20px;
+}
+
 .score b {
   display: block;
   color: var(--text);
@@ -1043,6 +1143,18 @@ figcaption {
 .case dl .lesson::before,
 .case dl .lesson::after {
   display: none;
+}
+
+.case dl .lesson {
+  margin: 6px 0 0 -28px;
+  padding: 16px 20px 16px 28px;
+  background: var(--s2);
+  border-radius: 10px;
+}
+
+.lesson dt {
+  color: var(--text);
+  font-weight: 600;
 }
 
 #securite h2 {
@@ -1387,7 +1499,6 @@ footer {
     font-size: clamp(4rem, 6.4vw, 5.6rem);
   }
 
-  .ablock,
   .case {
     grid-template-columns: 1fr 1.75fr;
     gap: 64px;
@@ -1481,11 +1592,6 @@ body::before {
   cursor: zoom-in;
 }
 
-@media (max-width: 719px) {
-  .scroll .zoom {
-    max-width: none;
-  }
-}
 
 .box {
   max-width: 96vw;
