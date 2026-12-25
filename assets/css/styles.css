@@ -160,7 +160,6 @@ th {
 .menu-btn,
 .race button,
 .demo button,
-.spoof button,
 .filters button {
   min-height: 44px;
   padding: 0 16px;
@@ -983,8 +982,8 @@ main > :is(#pratique, #incidents) {
   background: var(--s1);
 }
 
-.detail[open] summary {
-  margin-bottom: 20px;
+.detail summary + * {
+  margin-top: 20px;
 }
 
 .score b {
@@ -1847,87 +1846,6 @@ body::before {
   background: var(--copper);
 }
 
-/* Usurpation d'adresse, avant et après le filtre */
-.spoof {
-  padding: 22px;
-  background: var(--s1);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.spoof > div {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  margin-bottom: 22px;
-}
-
-.spoof h4 {
-  grid-column: 1 / -1;
-  margin: 0 0 10px;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.spoof b {
-  padding: 9px 12px;
-  font-size: .95rem;
-  font-weight: 500;
-  background: var(--s2);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.wire {
-  position: relative;
-  height: 40px;
-  background: linear-gradient(var(--lan), var(--lan)) center / 100% 1px no-repeat;
-}
-
-.wire i {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 13px;
-  height: 13px;
-  margin: -6.5px;
-  background: var(--copper);
-  border-radius: 50%;
-}
-
-.wire .gate {
-  left: 55%;
-  width: 4px;
-  height: 36px;
-  margin: -18px -2px;
-  background: var(--text);
-  border-radius: 2px;
-}
-
-.spoof .hit {
-  border-color: var(--copper);
-}
-
-.spoof button {
-  background: var(--s2);
-  border-color: var(--edge);
-}
-
-.spoof button:hover {
-  border-color: var(--soft);
-}
-
-.spoof p {
-  margin-top: 14px;
-  color: var(--soft);
-}
-
-@media (min-width: 1080px) {
-  .spoof {
-    grid-column: 2;
-  }
-}
-
 /* Voyant du serveur : un cache sombre posé sur la photo, qui s'efface */
 .hero-photo .photo {
   position: relative;
@@ -2005,6 +1923,23 @@ body::before {
     scroll-behavior: smooth;
   }
 
+  /* Sans interpolate-size, le navigateur garde seulement le fondu. */
+  .detail {
+    interpolate-size: allow-keywords;
+  }
+
+  .detail::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height .4s ease-out, opacity .4s ease-out, content-visibility .4s allow-discrete;
+  }
+
+  .detail[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
   a,
   .menu-btn,
   .tile,
@@ -2015,8 +1950,7 @@ body::before {
   .box button,
   .filters button,
   .demo button,
-  .race button,
-  .spoof button {
+  .race button {
     transition: color .15s, background-color .15s, border-color .15s, opacity .15s;
   }
 

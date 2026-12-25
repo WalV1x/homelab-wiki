@@ -457,63 +457,6 @@ function initZoom() {
   });
 }
 
-// Usurpation : le même faux paquet, sans puis avec le filtre d'adresses.
-function initSpoofing() {
-  const PASSED = 'Avant : le pare-feu se fie à l’adresse affichée, le faux paquet passe.';
-  const BLOCKED = 'Avant, le faux paquet passait. Après, le filtre voit que l’adresse n’est pas celle du conteneur A : il est bloqué.';
-
-  const lane = (title, gate = '') => `
-    <div>
-      <h4>${title}</h4>
-      <b>Conteneur A</b>
-      <span class="wire" aria-hidden="true">${gate}<i></i></span>
-      <b>Conteneur B</b>
-    </div>`;
-  const panel = document.createElement('div');
-  panel.className = 'spoof';
-  panel.innerHTML = `
-    ${lane('Avant')}
-    ${lane('Après, avec le filtre d’adresses', '<i class="gate"></i>')}
-    <button type="button">Tenter l’usurpation</button>
-    <p data-fit="${BLOCKED}"><span role="status">Le conteneur A envoie un paquet avec l’adresse d’un autre conteneur.</span></p>`;
-  document.getElementById('usurpation').append(panel);
-
-  const button = $('button', panel);
-  const status = $('[role=status]', panel);
-  const target = $('b:last-child', panel);
-  const [freePacket, filteredPacket] = $$('.wire i:last-child', panel);
-
-  button.addEventListener('click', async () => {
-    if (button.ariaDisabled === 'true') return;
-    button.ariaDisabled = 'true';
-    const animated = motionAllowed();
-    const send = (packet, stop) => packet.animate(
-      [{ left: 0 }, { left: stop }],
-      { duration: animated ? 1800 : 1, easing: 'ease-in-out', fill: 'forwards' },
-    ).finished;
-
-    [freePacket, filteredPacket].forEach(packet => {
-      packet.getAnimations().forEach(animation => animation.cancel());
-    });
-    target.classList.remove('hit');
-
-    await send(freePacket, '100%');
-    target.classList.add('hit');
-    status.textContent = PASSED;
-    if (animated) await wait(900);
-
-    await send(filteredPacket, 'calc(55% - 10px)');
-    if (animated) {
-      filteredPacket.animate([
-        { boxShadow: '0 0 0 0 #F0A868' },
-        { boxShadow: '0 0 0 14px #F0A86800' },
-      ], 600);
-    }
-    status.textContent = BLOCKED;
-    button.ariaDisabled = 'false';
-  });
-}
-
 /* ---------- Schéma : chemins, pannes et requête DNS ---------- */
 
 // Un chemin ressort au survol du schéma, de sa légende ou du tableau des services.
@@ -738,5 +681,4 @@ if (motionAllowed()) {
 initTooltips();
 initSectionLinks();
 initZoom();
-initSpoofing();
 initSimulations(initPaths());
