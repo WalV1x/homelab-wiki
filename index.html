@@ -57,6 +57,7 @@
     <h1 id="titre">Deux machines, <br>onze conteneurs, <br>aucun port ouvert.</h1>
     <p class="lead">Depuis janvier 2026, je monte ce homelab Proxmox et ce site avec l’aide de l’IA, pour apprendre l’administration système et réseau par la pratique.</p>
     <p class="job">Étudiant à la HEG-Genève, je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion. <a class="nw" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a></p>
+    <p class="job">Disponible dès le 28 janvier 2027, à environ 30 %, dans les régions de Lausanne, Genève et Yverdon.</p>
   </div>
   <figure class="hero-photo">
     <div class="photo"><img src="assets/images/web/mini-pc.webp" width="1040" height="780" alt="Mini PC noir posé sur un meuble en bois, voyant d’alimentation allumé : c’est le serveur Proxmox." fetchpriority="high"></div>
@@ -193,7 +194,7 @@
 <section id="resultats" aria-labelledby="h-res">
   <div class="head">
     <h2 id="h-res">Résultats mesurés</h2>
-    <p>Glance, mon tableau de bord, avant et après une optimisation faite avec l’aide de l’IA.</p>
+    <p>Glance, mon tableau de bord, avant et après une optimisation.</p>
   </div>
   <table role="table" class="shift">
     <caption class="sr">Tableau de bord Glance, avant et après optimisation</caption>
@@ -211,11 +212,15 @@
     <div aria-hidden="true"><span>Avant</span><span class="bar"><i data-ms="3000"></i></span><b>3,0 s</b></div>
     <div aria-hidden="true"><span>Après</span><span class="bar"><i class="now" data-ms="1500"></i></span><b>1,2 à 1,5 s</b></div>
   </div>
+  <figure class="shot">
+    <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/glance-services.webp" width="976" height="286" loading="lazy" alt="Page d’état dans Glance : douze services, dont AdGuard Home, Nginx Proxy Manager, Proxmox VE, Immich et Beszel, tous en ligne avec leur temps de réponse."></div>
+    <figcaption>Un extrait de cette page : douze services et leur temps de réponse. <span class="src">Glance · 25 déc. 2026</span></figcaption>
+  </figure>
 
   <h3 class="sub">La connexion et le serveur</h3>
   <dl class="metrics">
-    <div class="big"><dt>Débit Internet, réception</dt><dd>2,33 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker · 23 déc. 2026</dd></div>
-    <div><dt>Débit Internet, envoi</dt><dd>2,35 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker · 23 déc. 2026</dd></div>
+    <div class="big"><dt>Débit Internet, réception</dt><dd>~1,4 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker, moyenne de 58 tests · 25 déc. 2026</dd></div>
+    <div><dt>Débit Internet, envoi</dt><dd>~1,8 <span>Gb/s</span></dd><dd class="src">Speedtest Tracker, moyenne de 58 tests · 25 déc. 2026</dd></div>
     <div><dt>Latence Internet</dt><dd>2 <span>ms</span></dd><dd class="src">Speedtest Tracker · 23 déc. 2026</dd></div>
     <div><dt>Débit entre mon PC et le serveur</dt><dd>~2,3 <span>Gb/s</span></dd><dd class="src">Mesure · <span class="nw">21-22 déc. 2026</span></dd></div>
     <div><dt>Mémoire disponible</dt><dd>~26 <span>Go sur 32</span></dd><dd class="src">free -m · 23 déc. 2026</dd></div>
@@ -226,6 +231,19 @@
     <div class="scroll" tabindex="0" role="region" aria-label="Capture, à faire défiler sur petit écran"><img src="assets/images/web/beszel-noeuds.webp" width="559" height="168" loading="lazy" alt="Tableau Beszel. Serveur : processeur 1,08 %, mémoire 14,3 %, disque 8,88 %. Orange Pi Zero 3 : processeur 4,54 %, mémoire 33,6 %, disque 3,05 %."></div>
     <figcaption>Les deux machines dans Beszel, à un instant donné <span class="src" data-tip="beszel">Beszel · 23 déc. 2026</span></figcaption>
   </figure>
+</section>
+
+<section id="pratique" aria-labelledby="h-prat">
+  <div class="head">
+    <h2 id="h-prat">Ce que ce projet m’a fait pratiquer</h2>
+  </div>
+  <dl class="rows two">
+    <div><dt>Virtualisation</dt><dd>11 conteneurs LXC non privilégiés sous Proxmox.</dd></div>
+    <div><dt>Réseau</dt><dd>DNS et DHCP du foyer, VPN Tailscale, reverse proxy.</dd></div>
+    <div><dt>Sécurité</dt><dd>Un pare-feu par conteneur, usurpation d’adresse testée puis bloquée.</dd></div>
+    <div><dt>Sauvegarde</dt><dd>Restauration d’un conteneur testée.</dd></div>
+    <div><dt>Diagnostic</dt><dd>Quatre incidents documentés, de la cause au contrôle.</dd></div>
+  </dl>
 </section>
 
 <section id="services" aria-labelledby="h-serv">
@@ -243,7 +261,7 @@
     <caption class="sr">Services hébergés, rôle et mode d’accès</caption>
     <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Service</th><th role="columnheader" scope="col">Rôle</th><th role="columnheader" scope="col">Accès</th></tr></thead>
     <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell">Sites pour des clients, mes amis et moi, gérés avec Dockge</td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare, restreint par Cloudflare Access</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">WordPress</th><td role="cell">Sites pour des clients, mes amis et moi, gérés avec Dockge</td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare. Administration ou site entier protégé par Cloudflare Access</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row">FigCraft</th><td role="cell">Alternative à Figma sans abonnement, pour deux amis et moi. Projet open source, installé à partir de sa <a href="https://craft.wiki/apps/figcraft/live-sessions/">documentation</a></td><td role="cell"><span class="acc" data-p="cf" data-tip="cloudflare"><i class="ln pub"></i>Tunnel Cloudflare, publication protégée par clé</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row">Pelican Wings</th><td role="cell">Exécution des serveurs Minecraft et Satisfactory</td><td role="cell"><span class="acc" data-p="jeu"><i class="ln pub"></i>Jeux : playit.gg</span><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Agent : local et VPN</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row">Pelican Panel</th><td role="cell">Administration des serveurs de jeux</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
@@ -251,7 +269,7 @@
       <tr role="row"><th role="rowheader" scope="row">Proxmox Backup Server</th><td role="cell">Sauvegarde des conteneurs</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row">Beszel</th><td role="cell">Supervision des deux machines</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row">Glance</th><td role="cell">Tableau de bord, page d’accueil du homelab</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell">Photos auto-hébergées, environ 190 Go</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Immich</th><td role="cell">Photos auto-hébergées</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row">Filebrowser</th><td role="cell">Gestion et partage de fichiers</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row">Speedtest Tracker</th><td role="cell">Historique du débit de la connexion Internet</td><td role="cell"><span class="acc" data-p="lan vpn" data-tip="tailscale"><i class="ln lan"></i><i class="ln vpn"></i>Local et VPN</span></td></tr>
     </tbody>
@@ -324,7 +342,7 @@
 <section id="incidents" aria-labelledby="h-inc">
   <div class="head">
     <h2 id="h-inc">Quatre incidents, du constat au contrôle</h2>
-    <p>Diagnostiqués et corrigés avec l’aide de l’IA, puis testés.</p>
+    <p>Diagnostiqués, corrigés, puis testés.</p>
   </div>
   <article class="case">
     <h3>Des sauvegardes qui ne tournaient pas</h3>
@@ -333,6 +351,7 @@
       <div><dt>Cause</dt><dd>L’adresse du serveur de sauvegarde était obsolète dans Proxmox, et le serveur était éteint au moment prévu.</dd></div>
       <div><dt>Action</dt><dd>Adresse corrigée, rattrapage au démarrage activé, puis un conteneur restauré sous un numéro temporaire.</dd></div>
       <div class="ok"><dt>Résultat</dt><dd>Restauration réussie. Les sauvegardes restent sur le même disque que les conteneurs. <span class="src">Test de restauration · <span class="nw">21-22 déc. 2026</span></span></dd></div>
+      <div class="lesson"><dt>Leçon</dt><dd>Une sauvegarde planifiée ne prouve rien tant qu’on n’a pas testé la restauration.</dd></div>
     </dl>
   </article>
   <article class="case" id="usurpation">
@@ -341,6 +360,7 @@
       <div><dt>Problème</dt><dd>Les règles de pare-feu se fiaient aux adresses IP, mais un conteneur pouvait usurper celle d’un autre. <span class="src">Test d’usurpation · <span class="nw">21-22 déc. 2026</span></span></dd></div>
       <div><dt>Action</dt><dd>Filtre d’adresses posé sur les 11 conteneurs et accès sortants réduits, puis nouveau test.</dd></div>
       <div class="ok"><dt>Résultat</dt><dd>L’usurpation est bloquée et tous les services répondent. <span class="src">Second test · <span class="nw">21-22 déc. 2026</span></span></dd></div>
+      <div class="lesson"><dt>Leçon</dt><dd>Une règle fondée sur l’adresse IP ne suffit pas si cette adresse peut être usurpée.</dd></div>
     </dl>
   </article>
   <article class="case">
@@ -350,6 +370,7 @@
       <div><dt>Cause</dt><dd>La liste des clés autorisées contenait encore une ancienne clé.</dd></div>
       <div><dt>Action</dt><dd>Réglages sauvegardés et DNS du PC basculé ailleurs. Carte microSD copiée en entier depuis le serveur, clé ajoutée, système de fichiers contrôlé.</dd></div>
       <div class="ok"><dt>Résultat</dt><dd>Accès rétabli sans réactiver les mots de passe. Services vérifiés au redémarrage. <span class="src">Test depuis le PC · 22 déc. 2026</span></dd></div>
+      <div class="lesson"><dt>Leçon</dt><dd>Prévoir un accès de secours avant d’en avoir besoin.</dd></div>
     </dl>
   </article>
   <article class="case">
@@ -359,6 +380,7 @@
       <div><dt>Cause</dt><dd>Le script d’un service annexe, l’image du jour de la NASA, n’existait plus. Le service échouait et redémarrait toutes les 3 secondes. Il a laissé 103 735 lignes dans les journaux.</dd></div>
       <div><dt>Action</dt><dd>Service désactivé et retiré.</dd></div>
       <div class="ok"><dt>Résultat</dt><dd>Écritures presque nulles. <span class="src">Contrôle · 23 déc. 2026</span></dd></div>
+      <div class="lesson"><dt>Leçon</dt><dd>Mesurer avant d’optimiser.</dd></div>
     </dl>
   </article>
 </section>
@@ -431,13 +453,15 @@
 <section id="contact" aria-labelledby="h-contact">
   <h2 id="h-contact">Un emploi étudiant à proposer, ou une question ?</h2>
   <p>Je cherche un emploi étudiant en lien avec mon bachelor en informatique de gestion (HEG-Genève, 2024-2028).</p>
-  <p class="links"><a class="btn" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a><a href="assets/cv-liandro-gameiro-da-silva.pdf">Mon CV (PDF, 1 page)</a><a href="https://github.com/WalV1x/">Mon profil GitHub</a></p>
+  <p>Certification SAP : <span lang="en">SAP Certified - Implementation Consultant - End-to-End Business Processes for SAP Business Suite</span>, avril 2026.</p>
+  <p>Autres projets : routage RIPv2 sécurisé (Cisco, Python) et MySneaker, comparateur de prix (C#, PHP).</p>
+  <p class="links"><a class="btn" href="https://www.linkedin.com/in/lndr/">M’écrire sur LinkedIn</a><a href="mailto:dasilvaliandro@gmail.com">dasilvaliandro@gmail.com</a><a href="assets/cv-liandro-gameiro-da-silva.pdf">Mon CV (PDF, 1 page)</a><a href="https://github.com/WalV1x/">Mon profil GitHub</a></p>
 </section>
 
 </main>
 
 <footer>
-  <p>Homelab et site réalisés avec l’aide de l’IA. État au 23 décembre 2026.</p>
+  <p>Homelab et site réalisés avec l’aide de l’IA. État au 25 décembre 2026.</p>
   <p><a href="https://github.com/WalV1x/homelab-wiki">Code source du site</a></p>
 </footer>
 <div class="tip" role="tooltip" id="tip-cloudflare" hidden>Accès : par le tunnel Cloudflare, sans port ouvert sur la box. <span class="src">État au 23 déc. 2026</span></div>
