@@ -1932,7 +1932,7 @@ body::before {
     height: 0;
     overflow: clip;
     opacity: 0;
-    transition: height .4s ease-out, opacity .4s ease-out, content-visibility .4s allow-discrete;
+    transition: height .3s ease-out, opacity .3s ease-out, content-visibility .3s allow-discrete;
   }
 
   .detail[open]::details-content {
